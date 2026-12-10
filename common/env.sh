@@ -12,6 +12,16 @@ set -e
 source "common/arch.sh"
 
 BWRAP="/pkg/main/sys-apps.bubblewrap.core.linux.${ARCH}/bin/bwrap"
+# bwrap runs on the host: when building for another arch (e.g. setarch i686 for
+# 386) without a bwrap of that arch, use the host's 64-bit one
+if [ ! -x "$BWRAP" ]; then
+	for foo in amd64 arm64; do
+		if [ -x "/pkg/main/sys-apps.bubblewrap.core.linux.$foo/bin/bwrap" ]; then
+			BWRAP="/pkg/main/sys-apps.bubblewrap.core.linux.$foo/bin/bwrap"
+			break
+		fi
+	done
+fi
 if [ ! -x "$BWRAP" ]; then
 	echo "bubblewrap not found at $BWRAP"
 	echo "Build it first: ./build.sh sys-apps/bubblewrap"
