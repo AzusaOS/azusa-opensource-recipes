@@ -6,7 +6,8 @@ acheck
 
 cd "${T}"
 
-meson --prefix="/pkg/main/${PKG}.core.${PVRF}" -Ddocs=false "${CHPATH}/${P}"
+# vapi off: old vapigen chokes on current gir doc:format
+meson setup --prefix="/pkg/main/${PKG}.core.${PVRF}" -Ddocs=false -Dvapi=false "${CHPATH}/${P}"
 
 ninja
 DESTDIR="${D}" ninja install
