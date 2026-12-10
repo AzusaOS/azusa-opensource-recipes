@@ -6,7 +6,7 @@ acheck
 
 cd "${P}"
 
-importpkg X zlib libpng libjpeg fontconfig media-libs/mesa x11-libs/cairo x11-libs/pixman
+importpkg dev-libs/wayland x11-libs/libxkbcommon X zlib libpng libjpeg fontconfig media-libs/mesa media-libs/libglvnd media-libs/glu x11-libs/cairo x11-libs/pixman
 
 CONF=(
 	--enable-cairo
