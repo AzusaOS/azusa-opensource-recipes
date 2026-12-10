@@ -10,7 +10,7 @@ aautoreconf
 
 cd "${T}"
 
-doconf
+doconf --disable-werror
 
 make
 make install DESTDIR="${D}"
