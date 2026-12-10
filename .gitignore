@@ -1,1 +1,3 @@
 .*.swp
+.repology_cache.json
+.version_cache.json
