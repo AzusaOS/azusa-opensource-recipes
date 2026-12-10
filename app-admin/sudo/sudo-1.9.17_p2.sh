@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://www.sudo.ws/dist/${P}.tar.gz
+get https://www.sudo.ws/dist/${PN}-${PV/_p/p}.tar.gz
 acheck
 
 cd "${T}"
