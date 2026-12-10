@@ -18,7 +18,7 @@ cd "${S}"
 
 # JDK 8's hotspot/native code does not build with gcc 15; use gcc 10 (the oldest
 # gcc available). PATH-prepend rather than switchgcc (which writes to /pkg/main).
-export PATH="/pkg/main/sys-devel.gcc.core.10/bin:$PATH"
+export PATH="/pkg/main/sys-devel.gcc.core.10.${OS}.${ARCH}/bin:$PATH"
 
 # hotspot hard-codes -Werror (make/linux/makefiles/gcc.make); a newer gcc emits
 # new warnings that would abort the build - drop it.
@@ -40,14 +40,14 @@ bash configure \
 	--with-stdc++lib=dynamic \
 	--with-zlib=system \
 	--with-giflib=system \
-	--with-freetype-include="/pkg/main/media-libs.freetype.dev/include/freetype2" \
-	--with-freetype-lib="/pkg/main/media-libs.freetype.libs/lib$LIB_SUFFIX" \
-	--with-alsa-include="/pkg/main/media-libs.alsa-lib.dev/include" \
-	--with-alsa-lib="/pkg/main/media-libs.alsa-lib.libs/lib$LIB_SUFFIX" \
-	--with-cups-include="/pkg/main/net-print.cups.dev/include" \
-	--with-fontconfig-include="/pkg/main/media-libs.fontconfig.dev/include" \
-	--x-includes="/pkg/main/azusa.symlinks.core/full/include" \
-	--x-libraries="/pkg/main/azusa.symlinks.core/full/lib$LIB_SUFFIX" \
+	--with-freetype-include="/pkg/main/media-libs.freetype.dev.${OS}.${ARCH}/include/freetype2" \
+	--with-freetype-lib="/pkg/main/media-libs.freetype.libs.${OS}.${ARCH}/lib$LIB_SUFFIX" \
+	--with-alsa-include="/pkg/main/media-libs.alsa-lib.dev.${OS}.${ARCH}/include" \
+	--with-alsa-lib="/pkg/main/media-libs.alsa-lib.libs.${OS}.${ARCH}/lib$LIB_SUFFIX" \
+	--with-cups-include="/pkg/main/net-print.cups.dev.${OS}.${ARCH}/include" \
+	--with-fontconfig-include="/pkg/main/media-libs.fontconfig.dev.${OS}.${ARCH}/include" \
+	--x-includes="/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/include" \
+	--x-libraries="/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/lib$LIB_SUFFIX" \
 	--with-extra-cflags="$CPPFLAGS" --with-extra-cxxflags="$CPPFLAGS" --with-extra-ldflags="$LDFLAGS"
 
 make images

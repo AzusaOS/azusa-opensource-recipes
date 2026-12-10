@@ -6,6 +6,6 @@ acheck
 
 cd "${T}"
 
-docmake -DBUILD_SHARED_LIBS=ON -DZLIB_ROOT=/pkg/main/sys-libs.zlib.dev -DCMAKE_PREFIX_PATH=/pkg/main/app-arch.bzip2.dev
+docmake -DBUILD_SHARED_LIBS=ON -DZLIB_ROOT=/pkg/main/sys-libs.zlib.dev.${OS}.${ARCH} -DCMAKE_PREFIX_PATH=/pkg/main/app-arch.bzip2.dev.${OS}.${ARCH}
 
 finalize

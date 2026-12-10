@@ -8,11 +8,11 @@ acheck
 
 importpkg sys-devel/lld:$LLVM_VERSION sys-devel/clang:$LLVM_VERSION
 
-export PATH="/pkg/main/sys-devel.llvm.core.16/bin:$PATH"
+export PATH="/pkg/main/sys-devel.llvm.core.16.${OS}.${ARCH}/bin:$PATH"
 
 cd "${T}"
 
 # for some reason, zig is unable to find clang so we have to help it
-docmake -DCLANG_LIBRARIES=/pkg/main/sys-devel.clang.libs.$LLVM_VERSION/lib/libclang-cpp.so.$LLVM_VERSION -DCLANG_INCLUDE_DIRS=/pkg/main/sys-devel.clang.dev.$LLVM_VERSION/include
+docmake -DCLANG_LIBRARIES=/pkg/main/sys-devel.clang.libs.$LLVM_VERSION.${OS}.${ARCH}/lib/libclang-cpp.so.$LLVM_VERSION -DCLANG_INCLUDE_DIRS=/pkg/main/sys-devel.clang.dev.$LLVM_VERSION.${OS}.${ARCH}/include
 
 finalize

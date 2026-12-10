@@ -11,7 +11,7 @@ export CFLAGS="${CFLAGS} -std=gnu17"
 
 importpkg zlib libcrypt
 
-doconf --with-dblib=gdbm --with-gdbm=/pkg/main/sys-libs.gdbm.dev --with-openssl=/pkg/main/dev-libs.openssl.dev --with-pam=/pkg/main/sys-libs.pam.dev --with-mysql=/pkg/main/dev-db.mariadb.dev --with-pgsql=/pkg/main/dev-db.postgres.dev --with-sqlite3=/pkg/main/dev-db.sqlite.dev
+doconf --with-dblib=gdbm --with-gdbm=/pkg/main/sys-libs.gdbm.dev.${OS}.${ARCH} --with-openssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH} --with-pam=/pkg/main/sys-libs.pam.dev.${OS}.${ARCH} --with-mysql=/pkg/main/dev-db.mariadb.dev.${OS}.${ARCH} --with-pgsql=/pkg/main/dev-db.postgres.dev.${OS}.${ARCH} --with-sqlite3=/pkg/main/dev-db.sqlite.dev.${OS}.${ARCH}
 
 make
 make install DESTDIR="${D}"

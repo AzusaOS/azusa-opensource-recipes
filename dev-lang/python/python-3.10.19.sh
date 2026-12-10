@@ -13,7 +13,7 @@ MODDIR="/pkg/main/dev-lang.python-modules.core.${PV}.${OS}.${ARCH}"
 
 callconf --prefix="$MODDIR" --exec-prefix="/pkg/main/${PKG}.core.${PVRF}" --sysconfdir=/etc --localstatedir=/var --includedir="\${exec_prefix}/include" --datarootdir="\${exec_prefix}/share" \
 	--infodir="/pkg/main/${PKG}.doc.${PVRF}/info" --mandir="/pkg/main/${PKG}.doc.${PVRF}/man" --docdir="/pkg/main/${PKG}.doc.${PVRF}" \
-	--with-tzpath=/pkg/main/sys-libs.timezone-data.core \
+	--with-tzpath=/pkg/main/sys-libs.timezone-data.core.${OS}.${ARCH} \
 	--enable-shared --with-system-expat --with-system-ffi --enable-optimizations --with-computed-gotos --with-dbmliborder=gdbm:bdb --with-libc= --enable-loadable-sqlite-extensions --without-ensurepip
 
 make

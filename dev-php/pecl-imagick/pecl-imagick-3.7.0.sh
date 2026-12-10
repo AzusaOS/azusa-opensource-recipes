@@ -7,7 +7,7 @@ acheck
 importpkg ImageMagick
 # pecl-imagick will look for MagickWand.h into IM_PREFIX/include instead of listening to pkg-config
 # let's help
-ln -vsnf /pkg/main/media-gfx.imagemagick.dev/include /pkg/main/media-gfx.imagemagick.core/
+ln -vsnf /pkg/main/media-gfx.imagemagick.dev.${OS}.${ARCH}/include /pkg/main/media-gfx.imagemagick.core.${OS}.${ARCH}/
 
 VERSIONS="8.1.28 8.2.18 8.3.6"
 SAPIS="cli cgi fpm embed phpdbg"
@@ -16,13 +16,13 @@ cd "${S}"
 
 for VERSION in $VERSIONS; do
 	for SAPI in $SAPIS; do
-		PHP_PATH="/pkg/main/dev-lang.php.core.${SAPI}.${VERSION}"
+		PHP_PATH="/pkg/main/dev-lang.php.core.${SAPI}.${VERSION}.${OS}.${ARCH}"
 		PHP_SUFFIX=""
 		if [ $SAPI != cli ]; then
 			PHP_SUFFIX="-${SAPI}"
 		fi
 		${PHP_PATH}/bin/phpize${PHP_SUFFIX}
-		./configure --with-php-config=${PHP_PATH}/bin/php-config${PHP_SUFFIX} --with-imagick=/pkg/main/media-gfx.imagemagick.core --disable-static
+		./configure --with-php-config=${PHP_PATH}/bin/php-config${PHP_SUFFIX} --with-imagick=/pkg/main/media-gfx.imagemagick.core.${OS}.${ARCH} --disable-static
 		make
 		make install INSTALL_ROOT=/tmp/x
 		DIR="/pkg/main/${PKG}.mod.php-${SAPI}.${VERSION}.${PVRF}"

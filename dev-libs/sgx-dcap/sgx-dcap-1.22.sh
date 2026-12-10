@@ -20,7 +20,7 @@ acheck
 
 cd "${S}/QuoteGeneration"
 
-. /pkg/main/dev-libs.sgx-sdk-bin.dev/environment
+. /pkg/main/dev-libs.sgx-sdk-bin.dev.${OS}.${ARCH}/environment
 importpkg dev-libs/boost net-misc/curl
 
 # inject LDFLAGS
@@ -29,7 +29,7 @@ sed -i -e "56i QGS_LFLAGS += $LDFLAGS" quote_wrapper/qgs/Makefile
 # ugly hack to make the build work
 mkdir -p "/usr/include/bits"
 echo "#include <unistd.h>" >"/usr/include/bits/confname.h"
-echo "#include \"/pkg/main/sys-libs.glibc.dev/include/bits/confname.h\"" >>"/usr/include/bits/confname.h"
+echo "#include \"/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include/bits/confname.h\"" >>"/usr/include/bits/confname.h"
 # _SC_PAGESIZE
 
 make dcap

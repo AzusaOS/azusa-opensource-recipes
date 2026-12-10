@@ -31,7 +31,7 @@ CMAKEOPTS=(
 	-DBUILD_SHARED_LIBS=ON
 	-DSTRICT_Z3_VERSION=OFF
 
-	-DBoost_ROOT=/pkg/main/dev-libs.boost.dev
+	-DBoost_ROOT=/pkg/main/dev-libs.boost.dev.${OS}.${ARCH}
 	-DBoost_NO_WARN_NEW_VERSIONS=1
 	-DBoost_USE_STATIC_LIBS=OFF
 )

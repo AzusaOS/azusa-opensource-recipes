@@ -6,7 +6,7 @@ acheck
 
 cd "${T}"
 
-doconf --with-pkg-config-dir=/pkg/main/azusa.symlinks.core/lib/pkgconfig/
+doconf --with-pkg-config-dir=/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/lib/pkgconfig/
 
 make
 make install DESTDIR="${D}"

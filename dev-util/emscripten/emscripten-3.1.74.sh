@@ -17,8 +17,8 @@ import os
 
 # this helps projects using emscripten find it
 EMSCRIPTEN_ROOT = os.path.expanduser(os.getenv('EMSCRIPTEN') or '/pkg/main/${PKG}.core.${PVRF}') # directory
-BINARYEN_ROOT = os.path.expanduser(os.getenv('BINARYEN_ROOT') or '/pkg/main/dev-util.binaryen.core')
-LLVM_ROOT = os.path.expanduser(os.getenv('LLVM') or '/pkg/main/sys-devel.llvm-git.data/bin') # directory
+BINARYEN_ROOT = os.path.expanduser(os.getenv('BINARYEN_ROOT') or '/pkg/main/dev-util.binaryen.core.${OS}.${ARCH}')
+LLVM_ROOT = os.path.expanduser(os.getenv('LLVM') or '/pkg/main/sys-devel.llvm-git.data.${OS}.${ARCH}/bin') # directory
 CACHE = os.path.expanduser(os.getenv('EM_CACHE') or '/tmp/.emscripten')
 
 # If not specified, defaults to sys.executable.
@@ -29,7 +29,7 @@ CACHE = os.path.expanduser(os.getenv('EM_CACHE') or '/tmp/.emscripten')
 # EMSCRIPTEN_NATIVE_OPTIMIZER='/path/to/custom/optimizer(.exe)'
 
 # See below for notes on which JS engine(s) you need
-NODE_JS = os.path.expanduser(os.getenv('NODE') or '/pkg/main/net-libs.nodejs.core/bin/node') # executable
+NODE_JS = os.path.expanduser(os.getenv('NODE') or '/pkg/main/net-libs.nodejs.core.${OS}.${ARCH}/bin/node') # executable
 SPIDERMONKEY_ENGINE = [os.path.expanduser(os.getenv('SPIDERMONKEY') or 'js')] # executable
 V8_ENGINE = os.path.expanduser(os.getenv('V8') or 'd8') # executable
 
@@ -78,7 +78,7 @@ for foo in emcc emcmake emsize emstrip emscons emrun emranlib emnm emdwp emconfi
 	cat >bin/$foo <<EOF
 #!/bin/sh
 export EM_CONFIG=/pkg/main/${PKG}.core.${PVRF}/emscripten.config
-export EMSDK_PYTHON=/pkg/main/dev-lang.python.core/bin/python
+export EMSDK_PYTHON=/pkg/main/dev-lang.python.core.${OS}.${ARCH}/bin/python
 exec "/pkg/main/${PKG}.core.${PVRF}/$foo" "\$@"
 EOF
 	chmod +x bin/$foo

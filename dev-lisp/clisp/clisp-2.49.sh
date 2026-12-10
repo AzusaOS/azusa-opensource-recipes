@@ -13,7 +13,7 @@ importpkg dev-libs/libsigsegv ncurses libffi
 
 cd "${T}"
 
-doconflight --srcdir="${CHPATH}/${P}" --with-threads=POSIX_THREADS --with-ffcall --without-dynamic-modules --with-libffcall-prefix=/pkg/main/dev-libs.libffcall.dev --with-module=wildcard --with-module=rawsock --with-module=bindings/glibc --with-module=postgresql --with-module=clx/new-clx --with-module=berkeley-db --with-module=dbus --with-module=fastcgi --with-module=gdbm --with-module=gtk2 --with-module=pcre --with-module=zlib --with-unicode --with-readline 
+doconflight --srcdir="${CHPATH}/${P}" --with-threads=POSIX_THREADS --with-ffcall --without-dynamic-modules --with-libffcall-prefix=/pkg/main/dev-libs.libffcall.dev.${OS}.${ARCH} --with-module=wildcard --with-module=rawsock --with-module=bindings/glibc --with-module=postgresql --with-module=clx/new-clx --with-module=berkeley-db --with-module=dbus --with-module=fastcgi --with-module=gdbm --with-module=gtk2 --with-module=pcre --with-module=zlib --with-unicode --with-readline 
 # --with-libsigsegv-prefix=/pkg/main/dev-libs.libsigsegv.dev
 
 # increase stack size during build

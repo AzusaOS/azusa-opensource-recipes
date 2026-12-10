@@ -40,25 +40,25 @@ CONFIGURE=(
 
 	-pkg-config
 	-glib
-	-icu ICU_PREFIX=/pkg/main/dev-libs.icu.dev
+	-icu ICU_PREFIX=/pkg/main/dev-libs.icu.dev.${OS}.${ARCH}
 	-ssl
-	-openssl-linked OPENSSL_PREFIX=/pkg/main/dev-libs.openssl.dev
+	-openssl-linked OPENSSL_PREFIX=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}
 	-dbus-linked
 
 	# Third-Party Libraries
-	-system-zlib ZLIB_PREFIX=/pkg/main/sys-libs.zlib.dev
+	-system-zlib ZLIB_PREFIX=/pkg/main/sys-libs.zlib.dev.${OS}.${ARCH}
 
 	# required for -gtk
-	-L/pkg/main/x11-libs.libX11.libs/lib$LIB_SUFFIX
-	-L/pkg/main/x11-libs.libXext.libs/lib$LIB_SUFFIX
+	-L/pkg/main/x11-libs.libX11.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
+	-L/pkg/main/x11-libs.libXext.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 
 
 	-system-libjpeg
 	-system-libpng
 	-system-freetype
 	-system-pcre
-	-system-harfbuzz HARFBUZZ_PREFIX=/pkg/main/media-libs.harfbuzz.dev
-	-system-doubleconversion DOUBLECONVERSION_PREFIX=/pkg/main/dev-libs.double-conversion.dev
+	-system-harfbuzz HARFBUZZ_PREFIX=/pkg/main/media-libs.harfbuzz.dev.${OS}.${ARCH}
+	-system-doubleconversion DOUBLECONVERSION_PREFIX=/pkg/main/dev-libs.double-conversion.dev.${OS}.${ARCH}
 	-system-sqlite # db
 )
 

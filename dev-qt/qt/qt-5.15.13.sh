@@ -45,8 +45,8 @@ export LDFLAGS="${LDFLAGS} -fuse-ld=gold"
 #mv /pkg/main/sys-libs.glibc.dev/include /pkg/main/sys-libs.glibc.dev/include.orig
 #ln -snfT /pkg/main/azusa.symlinks.core/full/include /pkg/main/sys-libs.glibc.dev/include
 #rsync -a --force /pkg/main/sys-libs.glibc.dev/include.orig/ /pkg/main/azusa.symlinks.core/full/include/
-rsync --ignore-existing -a /pkg/main/azusa.symlinks.core/full/include/ /pkg/main/sys-libs.glibc.dev/include/
-rsync --ignore-existing -a /pkg/main/azusa.symlinks.core/full/lib$LIB_SUFFIX/ /pkg/main/sys-libs.glibc.dev/lib$LIB_SUFFIX/
+rsync --ignore-existing -a /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/include/ /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include/
+rsync --ignore-existing -a /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/lib$LIB_SUFFIX/ /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/lib$LIB_SUFFIX/
 
 cd "${T}"
 
@@ -97,44 +97,44 @@ CONFIGURE=(
 	-webengine-webrtc
 
 	# required for -gtk
-	-L/pkg/main/sys-libs.zlib.libs/lib$LIB_SUFFIX
-	-L/pkg/main/x11-libs.libX11.libs/lib$LIB_SUFFIX
-	-L/pkg/main/x11-libs.libXext.libs/lib$LIB_SUFFIX
+	-L/pkg/main/sys-libs.zlib.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
+	-L/pkg/main/x11-libs.libX11.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
+	-L/pkg/main/x11-libs.libXext.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 
 	# required for qtmultimedia:
 	# /pkg/main/media-libs.gst-plugins-base.core.1.16.2.linux.amd64/include/gstreamer-1.0/gst/gl/wayland/gstgldisplay_wayland.h:26:10: fatal error: wayland-client.h: No such file or directory
-	-I/pkg/main/dev-libs.wayland.dev/include
+	-I/pkg/main/dev-libs.wayland.dev.${OS}.${ARCH}/include
 
 	# libs, etc: qtbase
-	DBUS_PREFIX=/pkg/main/sys-apps.dbus.dev
-	LIBUDEV_PREFIX=/pkg/main/sys-fs.udev.dev
-	ZLIB_PREFIX=/pkg/main/sys-libs.zlib.dev
-	ZSTD_PREFIX=/pkg/main/app-arch.zstd.dev
-	DOUBLECONVERSION_PREFIX=/pkg/main/dev-libs.double-conversion.dev
-	ICU_PREFIX=/pkg/main/dev-libs.icu.dev
-	PCRE2_PREFIX=/pkg/main/dev-libs.libpcre2.dev
-	OPENSSL_PREFIX=/pkg/main/dev-libs.openssl.dev
-	ASSIMP_PREFIX=/pkg/main/media-libs.assimp.dev
+	DBUS_PREFIX=/pkg/main/sys-apps.dbus.dev.${OS}.${ARCH}
+	LIBUDEV_PREFIX=/pkg/main/sys-fs.udev.dev.${OS}.${ARCH}
+	ZLIB_PREFIX=/pkg/main/sys-libs.zlib.dev.${OS}.${ARCH}
+	ZSTD_PREFIX=/pkg/main/app-arch.zstd.dev.${OS}.${ARCH}
+	DOUBLECONVERSION_PREFIX=/pkg/main/dev-libs.double-conversion.dev.${OS}.${ARCH}
+	ICU_PREFIX=/pkg/main/dev-libs.icu.dev.${OS}.${ARCH}
+	PCRE2_PREFIX=/pkg/main/dev-libs.libpcre2.dev.${OS}.${ARCH}
+	OPENSSL_PREFIX=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}
+	ASSIMP_PREFIX=/pkg/main/media-libs.assimp.dev.${OS}.${ARCH}
 
 	# gui
-	HARFBUZZ_PREFIX=/pkg/main/media-libs.harfbuzz.dev
+	HARFBUZZ_PREFIX=/pkg/main/media-libs.harfbuzz.dev.${OS}.${ARCH}
 	# LIBMD4C_PREFIX
 	# OpenVG → mesa?
-	OPENGL_PREFIX=/pkg/main/media-libs.mesa.dev # ?
+	OPENGL_PREFIX=/pkg/main/media-libs.mesa.dev.${OS}.${ARCH} # ?
 	# vulkan
-	LIBINPUT_PREFIX=/pkg/main/dev-libs.libinput.dev
+	LIBINPUT_PREFIX=/pkg/main/dev-libs.libinput.dev.${OS}.${ARCH}
 	# TSLIB_PREFIX → x11-libs/tslib
 
 	# sqldrivers
-	MYSQL_PREFIX=/pkg/main/dev-db.mariadb.dev
+	MYSQL_PREFIX=/pkg/main/dev-db.mariadb.dev.${OS}.${ARCH}
 
-	ALSA_PREFIX=/pkg/main/media-libs.alsa-lib.dev
+	ALSA_PREFIX=/pkg/main/media-libs.alsa-lib.dev.${OS}.${ARCH}
 
 	# WEBENGINE_RE2_PREFIX → dev-libs/re2
-	WEBENGINE_OPUS_PREFIX=/pkg/main/media-libs.opus.dev
+	WEBENGINE_OPUS_PREFIX=/pkg/main/media-libs.opus.dev.${OS}.${ARCH}
 	#WEBENGINE_FFMPEG_PREFIX=/pkg/main/media-video.ffmpeg.dev
-	WEBENGINE_SNAPPY_PREFIX=/pkg/main/app-arch.snappy.dev
-	WEBENGINE_LIBEVENT_PREFIX=/pkg/main/dev-libs.libevent.dev
+	WEBENGINE_SNAPPY_PREFIX=/pkg/main/app-arch.snappy.dev.${OS}.${ARCH}
+	WEBENGINE_LIBEVENT_PREFIX=/pkg/main/dev-libs.libevent.dev.${OS}.${ARCH}
 )
 
 callconf "${CONFIGURE[@]}" | tee configure.log

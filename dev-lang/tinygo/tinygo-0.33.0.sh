@@ -4,7 +4,7 @@ source "../../common/init.sh"
 fetchgit https://github.com/tinygo-org/tinygo.git v${PV}
 envcheck
 
-export PATH="/pkg/main/dev-lang.go.dev/bin:$PATH"
+export PATH="/pkg/main/dev-lang.go.dev.${OS}.${ARCH}/bin:$PATH"
 
 echo -n "Using: "
 go version

@@ -24,11 +24,11 @@ CMAKEOPTS=(
 )
 
 # jsoncpp and zstd depend on cmake, so might not be installed when we're building cmake
-if [ -d /pkg/main/dev-libs.jsoncpp.core ]; then
+if [ -d /pkg/main/dev-libs.jsoncpp.core.${OS}.${ARCH} ]; then
 	importpkg dev-libs/jsoncpp
 	CMAKEOPTS+=(-DCMAKE_USE_SYSTEM_JSONCPP:BOOL=ON)
 fi
-if [ -d /pkg/main/app-arch.zstd.core ]; then
+if [ -d /pkg/main/app-arch.zstd.core.${OS}.${ARCH} ]; then
 	CMAKEOPTS+=(-DCMAKE_USE_SYSTEM_ZSTD:BOOL=ON)
 fi
 

@@ -3,7 +3,7 @@ source "../../common/init.sh"
 
 get https://github.com/openjdk/jdk${PV/.*}u/archive/jdk-${PV}-ga.tar.gz
 
-BOOT_JDK="/pkg/main/dev-java.openjdk.core"
+BOOT_JDK="/pkg/main/dev-java.openjdk.core.${OS}.${ARCH}"
 
 if [ -f "$BOOT_JDK/bin/java" ]; then
 	VERSION="$("$BOOT_JDK/bin/java" --version | head -n1 | awk '{ print $2 }')" # 15.0.2
@@ -49,10 +49,10 @@ bash configure --enable-unlimited-crypto \
 	--with-version-pre="" \
 	--with-version-opt="" \
 	--with-boot-jdk="$BOOT_JDK" \
-	--x-includes="/pkg/main/azusa.symlinks.core/full/include" \
-	--x-libraries="/pkg/main/azusa.symlinks.core/full/lib$LIB_SUFFIX" \
-	--with-cups-include="/pkg/main/net-print.cups.dev/include" \
-	--with-fontconfig-include="/pkg/main/media-libs.fontconfig.dev/include" \
+	--x-includes="/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/include" \
+	--x-libraries="/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/lib$LIB_SUFFIX" \
+	--with-cups-include="/pkg/main/net-print.cups.dev.${OS}.${ARCH}/include" \
+	--with-fontconfig-include="/pkg/main/media-libs.fontconfig.dev.${OS}.${ARCH}/include" \
 	--with-extra-cflags="$CPPFLAGS" --with-extra-cxxflags="$CPPFLAGS" --with-extra-ldflags="$LDFLAGS"
 #	--x-includes="/pkg/main/x11-libs.libX11.dev/include"
 #	--x-libraries="/pkg/main/x11-libs.libX11.dev/lib$LIB_SUFFIX"

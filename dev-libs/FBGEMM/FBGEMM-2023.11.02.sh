@@ -9,7 +9,7 @@ acheck
 
 # for caffe2 linking, use gcc13
 GCC_VERSION=13
-export PATH="/pkg/main/sys-devel.gcc.core.$GCC_VERSION/bin:$PATH"
+export PATH="/pkg/main/sys-devel.gcc.core.$GCC_VERSION.${OS}.${ARCH}/bin:$PATH"
 rm -f /usr/bin/gcc /usr/bin/g++
 
 importpkg dev-libs/asmjit dev-libs/cpuinfo dev-cpp/gtest

@@ -26,7 +26,7 @@ for sapi in $SAPIS; do
 
 	case $sapi in
 		apache2)
-			CONFIGURE+=("--with-apxs2=/pkg/main/www-servers.apache.core/bin/apxs")
+			CONFIGURE+=("--with-apxs2=/pkg/main/www-servers.apache.core.${OS}.${ARCH}/bin/apxs")
 			;;
 		*)
 			CONFIGURE+=("--enable-$sapi")
@@ -43,40 +43,40 @@ for sapi in $SAPIS; do
 		CONFIGURE+=("--disable-phpdbg")
 	fi
 
-	CONFIGURE+=("--with-libxml=shared,/pkg/main/dev-libs.libxml2.dev")
-	CONFIGURE+=("--with-password-argon2=/pkg/main/app-crypt.argon2.dev")
+	CONFIGURE+=("--with-libxml=shared,/pkg/main/dev-libs.libxml2.dev.${OS}.${ARCH}")
+	CONFIGURE+=("--with-password-argon2=/pkg/main/app-crypt.argon2.dev.${OS}.${ARCH}")
 	# compression
-	CONFIGURE+=("--with-zlib=shared,/pkg/main/sys-libs.zlib.dev")
-	CONFIGURE+=("--with-bz2=shared,/pkg/main/app-arch.bzip2.dev")
+	CONFIGURE+=("--with-zlib=shared,/pkg/main/sys-libs.zlib.dev.${OS}.${ARCH}")
+	CONFIGURE+=("--with-bz2=shared,/pkg/main/app-arch.bzip2.dev.${OS}.${ARCH}")
 	#CONFIGURE+=("--enable-zip=/pkg/main/dev-libs.libzip.dev") # TODO configure: error: could not find usable libzip
 	CONFIGURE+=("--with-openssl=shared")
 	CONFIGURE+=("--with-sodium")
-	CONFIGURE+=("--with-sqlite3=shared,/pkg/main/dev-db.sqlite.dev")
+	CONFIGURE+=("--with-sqlite3=shared,/pkg/main/dev-db.sqlite.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-bcmath=shared")
 	CONFIGURE+=("--enable-calendar")
 	CONFIGURE+=("--enable-ctype")
 	CONFIGURE+=("--with-ffi")
-	CONFIGURE+=("--with-curl=shared,/pkg/main/net-misc.curl.dev")
-	CONFIGURE+=("--enable-dba=shared" "--with-gdbm=/pkg/main/sys-libs.gdbm.dev") # TODO implement more dba libs
+	CONFIGURE+=("--with-curl=shared,/pkg/main/net-misc.curl.dev.${OS}.${ARCH}")
+	CONFIGURE+=("--enable-dba=shared" "--with-gdbm=/pkg/main/sys-libs.gdbm.dev.${OS}.${ARCH}") # TODO implement more dba libs
 	CONFIGURE+=("--enable-dom=shared")
-	CONFIGURE+=("--with-enchant=shared,/pkg/main/app-text.enchant.dev")
+	CONFIGURE+=("--with-enchant=shared,/pkg/main/app-text.enchant.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-exif=shared")
 	CONFIGURE+=("--enable-fileinfo=shared")
 	CONFIGURE+=("--enable-filter")
 	CONFIGURE+=("--enable-ftp=shared")
 	CONFIGURE+=("--enable-gd=shared" "--enable-gd-jis-conv")
-	CONFIGURE+=("--with-gettext=shared,/pkg/main/sys-libs.glibc.dev")
-	CONFIGURE+=("--with-gmp=shared,/pkg/main/dev-libs.gmp.dev")
+	CONFIGURE+=("--with-gettext=shared,/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}")
+	CONFIGURE+=("--with-gmp=shared,/pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--with-mhash")
 	CONFIGURE+=("--with-iconv")
-	CONFIGURE+=("--with-imap=shared,/pkg/main/net-libs.c-client.dev" "--with-imap-ssl")
-	CONFIGURE+=("--enable-intl=shared,/pkg/main/dev-libs.icu.core")
+	CONFIGURE+=("--with-imap=shared,/pkg/main/net-libs.c-client.dev.${OS}.${ARCH}" "--with-imap-ssl")
+	CONFIGURE+=("--enable-intl=shared,/pkg/main/dev-libs.icu.core.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-mbstring")
 	CONFIGURE+=("--with-mysqli=shared,mysqlnd")
 	CONFIGURE+=("--enable-opcache" "--enable-huge-code-pages")
 	CONFIGURE+=("--enable-pcntl=shared")
-	CONFIGURE+=("--enable-pdo=shared" "--with-pdo-mysql=shared,mysqlnd" "--with-pdo-pgsql=shared,/pkg/main/dev-db.postgresql.dev" "--with-pdo-sqlite=shared,/pkg/main/dev-db.sqlite.dev")
-	CONFIGURE+=("--with-pgsql=shared,/pkg/main/dev-db.postgresql.dev")
+	CONFIGURE+=("--enable-pdo=shared" "--with-pdo-mysql=shared,mysqlnd" "--with-pdo-pgsql=shared,/pkg/main/dev-db.postgresql.dev.${OS}.${ARCH}" "--with-pdo-sqlite=shared,/pkg/main/dev-db.sqlite.dev.${OS}.${ARCH}")
+	CONFIGURE+=("--with-pgsql=shared,/pkg/main/dev-db.postgresql.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-phar")
 	CONFIGURE+=("--enable-posix=shared")
 	CONFIGURE+=("--enable-session")
@@ -85,19 +85,19 @@ for sapi in $SAPIS; do
 	CONFIGURE+=("--enable-soap=shared")
 	CONFIGURE+=("--enable-sockets=shared")
 	CONFIGURE+=("--enable-sysvmsg=shared" "--enable-sysvsem=shared" "--enable-sysvshm=shared")
-	CONFIGURE+=("--with-tidy=shared,/pkg/main/app-text.tidy-html5.dev")
+	CONFIGURE+=("--with-tidy=shared,/pkg/main/app-text.tidy-html5.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-tokenizer")
 	CONFIGURE+=("--enable-xml=shared")
 	CONFIGURE+=("--enable-xmlreader=shared")
 	CONFIGURE+=("--enable-xmlwriter=shared")
-	CONFIGURE+=("--with-xsl=shared,/pkg/main/dev-libs.libxslt.dev")
+	CONFIGURE+=("--with-xsl=shared,/pkg/main/dev-libs.libxslt.dev.${OS}.${ARCH}")
 	CONFIGURE+=("--enable-mysqlnd")
 
 	# cgi/cli: readline/libedit support
 	case $sapi in
 		cli|cgi)
 			CONFIGURE+=("--without-pear")
-			CONFIGURE+=("--with-readline=/pkg/main/sys-libs.readline.dev")
+			CONFIGURE+=("--with-readline=/pkg/main/sys-libs.readline.dev.${OS}.${ARCH}")
 			export LIBS="-ltinfo" # link php against libtinfo so ncurses/readline works
 			;;
 		*)

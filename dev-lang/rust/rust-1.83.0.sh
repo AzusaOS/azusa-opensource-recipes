@@ -12,9 +12,9 @@ cd "rustc-${PV}-src"
 # AArch64;AMDGPU;ARM;AVR;BPF;Hexagon;Lanai;LoongArch;Mips;MSP430;NVPTX;PowerPC;RISCV;Sparc;SystemZ;VE;WebAssembly;X86;XCore
 #
 # We use sys-devel/llvm-full since it should be easier
-export PATH="/pkg/main/sys-devel.llvm-full.core/bin:$PATH"
+export PATH="/pkg/main/sys-devel.llvm-full.core.${OS}.${ARCH}/bin:$PATH"
 
-export WASI_SDK_PATH="/pkg/main/sys-devel.wasi-sdk.data"
+export WASI_SDK_PATH="/pkg/main/sys-devel.wasi-sdk.data.${OS}.${ARCH}"
 
 cat << EOF > config.toml
 change-id = 118703
@@ -124,13 +124,13 @@ compression-formats = ["xz"]
 EOF
 
 export LLVM_LINK_SHARED=1
-export RUSTFLAGS="$RUSTFLAGS -C link-arg=-fuse-ld=lld -C link-arg=-lffi -Lnative=$(/pkg/main/sys-devel.llvm-full.core/bin/llvm-config --libdir)"
+export RUSTFLAGS="$RUSTFLAGS -C link-arg=-fuse-ld=lld -C link-arg=-lffi -Lnative=$(/pkg/main/sys-devel.llvm-full.core.${OS}.${ARCH}/bin/llvm-config --libdir)"
 export LIBGIT2_NO_VENDOR=1
 
 # this is a literally magic variable that gets through cargo cache, without it some
 # crates ignore RUSTFLAGS.
 # this variable can not contain leading space.
-export MAGIC_EXTRA_RUSTFLAGS="-L/pkg/main/sys-libs.llvm-libunwind.libs/lib$LIB_SUFFIX"
+export MAGIC_EXTRA_RUSTFLAGS="-L/pkg/main/sys-libs.llvm-libunwind.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
 echo "Using RUSTFLAGS = $RUSTFLAGS"
 

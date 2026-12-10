@@ -8,5 +8,5 @@ acheck
 cd "${P}"
 importpkg openssl zlib
 
-perlsetup OPTIMIZE="$CPPFLAGS -O2" OPENSSL_PREFIX="/pkg/main/dev-libs.openssl.dev"
+perlsetup OPTIMIZE="$CPPFLAGS -O2" OPENSSL_PREFIX="/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}"
 finalize

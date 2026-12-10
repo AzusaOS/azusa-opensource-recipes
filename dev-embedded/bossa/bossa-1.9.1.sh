@@ -7,7 +7,7 @@ acheck
 cd "${S}"
 
 # requires wxgtk 3.0
-export PATH="/pkg/main/x11-libs.wxGTK.core.3.0/bin:$PATH"
+export PATH="/pkg/main/x11-libs.wxGTK.core.3.0.${OS}.${ARCH}/bin:$PATH"
 
 importpkg X sys-libs/readline
 

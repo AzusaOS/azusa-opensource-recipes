@@ -19,14 +19,14 @@ CMAKEOPTS=(
 	-DARROW_WITH_SNAPPY=ON
 	-DARROW_WITH_ZLIB=ON
 	-DARROW_WITH_ZSTD=ON
-	-DBOOST_INCLUDEDIR=/pkg/main/dev-libs.boost.dev/include
+	-DBOOST_INCLUDEDIR=/pkg/main/dev-libs.boost.dev.${OS}.${ARCH}/include
 	-DBOOST_LIBRARYDIR=
 	-DARROW_WITH_UTF8PROC=ON
 	-DARROW_BUILD_UTILITIES=ON
 	-DARROW_CSV=ON
 	-DARROW_FILESYSTEM=ON
 
-	-Dxsimd_DIR=/pkg/main/dev-libs.xsimd.dev/cmake/xsimd
+	-Dxsimd_DIR=/pkg/main/dev-libs.xsimd.dev.${OS}.${ARCH}/cmake/xsimd
 )
 
 CMAKE_ROOT="${S}/cpp" docmake -DBUILD_SHARED_LIBS=YES "${CMAKEOPTS[@]}"

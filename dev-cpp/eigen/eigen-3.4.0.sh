@@ -9,29 +9,29 @@ cd "${T}"
 importpkg dev-libs/boost dev-util/nvidia-cuda-toolkit:11.7 sci-libs/klu
 
 OPTS=(
-	-DCHOLMOD_INCLUDES="/pkg/main/sci-libs.cholmod.dev/include"
-	-DCHOLMOD_LIBRARIES="/pkg/main/sci-libs.cholmod.libs/lib$LIB_SUFFIX"
+	-DCHOLMOD_INCLUDES="/pkg/main/sci-libs.cholmod.dev.${OS}.${ARCH}/include"
+	-DCHOLMOD_LIBRARIES="/pkg/main/sci-libs.cholmod.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DUMFPACK_INCLUDES="/pkg/main/sci-libs.umfpack.dev/include"
-	-DUMFPACK_LIBRARIES="/pkg/main/sci-libs.umfpack.libs/lib$LIB_SUFFIX"
+	-DUMFPACK_INCLUDES="/pkg/main/sci-libs.umfpack.dev.${OS}.${ARCH}/include"
+	-DUMFPACK_LIBRARIES="/pkg/main/sci-libs.umfpack.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DKLU_INCLUDES="/pkg/main/sci-libs.klu.dev/include"
-	-DKLU_LIBRARIES="/pkg/main/sci-libs.klu.libs/lib$LIB_SUFFIX"
+	-DKLU_INCLUDES="/pkg/main/sci-libs.klu.dev.${OS}.${ARCH}/include"
+	-DKLU_LIBRARIES="/pkg/main/sci-libs.klu.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DSPQR_INCLUDES="/pkg/main/sci-libs.spqr.dev/include"
-	-DSPQR_LIBRARIES="/pkg/main/sci-libs.spqr.libs/lib$LIB_SUFFIX"
+	-DSPQR_INCLUDES="/pkg/main/sci-libs.spqr.dev.${OS}.${ARCH}/include"
+	-DSPQR_LIBRARIES="/pkg/main/sci-libs.spqr.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DSUPERLU_INCLUDES="/pkg/main/sci-libs.superlu.dev/include"
-	-DSUPERLU_LIBRARIES="/pkg/main/sci-libs.superlu.libs/lib$LIB_SUFFIX"
+	-DSUPERLU_INCLUDES="/pkg/main/sci-libs.superlu.dev.${OS}.${ARCH}/include"
+	-DSUPERLU_LIBRARIES="/pkg/main/sci-libs.superlu.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DMPFR_INCLUDES="/pkg/main/dev-libs.mpfr.dev/include"
-	-DMPFR_LIBRARIES="/pkg/main/dev-libs.mpfr.libs/lib$LIB_SUFFIX"
+	-DMPFR_INCLUDES="/pkg/main/dev-libs.mpfr.dev.${OS}.${ARCH}/include"
+	-DMPFR_LIBRARIES="/pkg/main/dev-libs.mpfr.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DGMP_INCLUDES="/pkg/main/dev-libs.gmp.dev/include"
-	-DGMP_LIBRARIES="/pkg/main/dev-libs.gmp.libs/lib$LIB_SUFFIX"
+	-DGMP_INCLUDES="/pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}/include"
+	-DGMP_LIBRARIES="/pkg/main/dev-libs.gmp.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DADOLC_INCLUDES="/pkg/main/sci-libs.adolc.dev/include"
-	-DADOLC_LIBRARIES="/pkg/main/sci-libs.adolc.libs/lib$LIB_SUFFIX"
+	-DADOLC_INCLUDES="/pkg/main/sci-libs.adolc.dev.${OS}.${ARCH}/include"
+	-DADOLC_LIBRARIES="/pkg/main/sci-libs.adolc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
 	# GOOGLEHASH_INCLUDES GOOGLEHASH_COMPILE
 

@@ -7,5 +7,5 @@ acheck
 
 cd "${P}"
 
-perlsetup EXPATLIBPATH="/pkg/main/dev-libs.expat.libs/lib$LIB_SUFFIX" EXPATINCPATH="/pkg/main/dev-libs.expat.dev/include"
+perlsetup EXPATLIBPATH="/pkg/main/dev-libs.expat.libs.${OS}.${ARCH}/lib$LIB_SUFFIX" EXPATINCPATH="/pkg/main/dev-libs.expat.dev.${OS}.${ARCH}/include"
 finalize

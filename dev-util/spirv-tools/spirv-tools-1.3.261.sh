@@ -7,6 +7,6 @@ acheck
 
 cd "${T}"
 
-docmake -DSPIRV-Headers_SOURCE_DIR=/pkg/main/dev-util.spirv-headers.dev -DSPIRV_WERROR=OFF -DSPIRV_TOOLS_BUILD_STATIC=OFF
+docmake -DSPIRV-Headers_SOURCE_DIR=/pkg/main/dev-util.spirv-headers.dev.${OS}.${ARCH} -DSPIRV_WERROR=OFF -DSPIRV_TOOLS_BUILD_STATIC=OFF
 
 finalize

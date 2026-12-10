@@ -49,7 +49,7 @@ CMAKEOPTS=(
 	# gcc 15 trips -Werror=maybe-uninitialized (false positive) in libevmasm/Inliner.cpp
 	-DPEDANTIC=OFF
 
-	-DBoost_ROOT=/pkg/main/dev-libs.boost.dev
+	-DBoost_ROOT=/pkg/main/dev-libs.boost.dev.${OS}.${ARCH}
 	-DBoost_NO_WARN_NEW_VERSIONS=1
 	-DBoost_USE_STATIC_LIBS=OFF
 )

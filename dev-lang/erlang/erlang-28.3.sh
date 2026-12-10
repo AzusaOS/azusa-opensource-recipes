@@ -23,7 +23,7 @@ myconf=(
 	--with-javac
 	--with-odbc
 	--enable-sctp
-	--with-ssl=/pkg/main/dev-libs.openssl.dev
+	--with-ssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}
 	--enable-dynamic-ssl-lib
 	#--with-wx-config=/pkg/main/x11-libs.wxGTK.core/bin/wx-config
 	#--with-wxdir=/dev/null
