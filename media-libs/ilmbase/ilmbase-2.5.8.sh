@@ -4,6 +4,9 @@ source "../../common/init.sh"
 get https://github.com/AcademySoftwareFoundation/openexr/archive/v${PV}.tar.gz
 acheck
 
+# gcc 15: IlmImf uses uint*_t without <cstdint>
+sed -i '1i #include <cstdint>' "${S}"/OpenEXR/IlmImf/*.cpp
+
 cd "${T}"
 
 importpkg zlib
