@@ -6,6 +6,7 @@ acheck
 
 cd "${T}"
 
-domeson
+# tests need python libevdev/pyudev/pytest
+domeson -Dtests=disabled
 
 finalize
