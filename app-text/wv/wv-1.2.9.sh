@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.abisource.com/downloads/wv/${PV}/${P}.tar.gz
+get "$(gentoo_distfile ${P}.tar.gz)"
 acheck
 
 cd "${T}"

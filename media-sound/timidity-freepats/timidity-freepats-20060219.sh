@@ -5,7 +5,7 @@ OS=any
 ARCH=any
 
 MY_PN="${PN/timidity-/}"
-get http://freepats.opensrc.org/${MY_PN}-${PV}.tar.bz2
+get "$(gentoo_distfile ${MY_PN}-${PV}.tar.bz2)"
 acheck
 
 cd "${S}"

@@ -1,12 +1,13 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://fcron.free.fr/archives/${P}.src.tar.gz
+get https://github.com/yo8192/fcron/archive/refs/tags/ver${PV//./_}.tar.gz ${P}.tar.gz
 acheck
 
 cd "${S}"
 
 sed -i -e '/LIBS/ s/CFLAGS/LDFLAGS/' Makefile.in
+aautoreconf
 
 cd "${T}"
 

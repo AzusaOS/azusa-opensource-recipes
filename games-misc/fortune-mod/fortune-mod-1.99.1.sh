@@ -1,7 +1,8 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.redellipse.net/code/downloads/${P}.tar.xz
+get https://github.com/shlomif/fortune-mod/archive/refs/tags/${P}.tar.gz ${P}.tar.gz
+S="${WORKDIR}/${PN}-${P}/${PN}"
 acheck
 
 importpkg app-text/recode

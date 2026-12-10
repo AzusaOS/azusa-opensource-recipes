@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://david.freetype.org/jam/${P}.tar.bz2
+get "$(gentoo_distfile ${P}.tar.bz2)"
 acheck
 
 cd "${P}"

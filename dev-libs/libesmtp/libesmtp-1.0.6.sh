@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://brianstafford.info/libesmtp/${P}.tar.bz2
+get https://github.com/libesmtp/libESMTP/archive/refs/tags/v${PV}.tar.gz ${P}.tar.gz
 acheck
 
 importpkg openssl

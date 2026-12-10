@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://mirror.postfix.jp/postfix-release/official/${P}.tar.gz
+get https://postfix-mirror.horus-it.com/postfix-release/official/${P}.tar.gz
 acheck
 
 cd "${P}"

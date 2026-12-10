@@ -100,6 +100,14 @@ extract() {
 	esac
 }
 
+# HTTPS URL of a file on the Gentoo distfiles mirror (hashed layout), for
+# sources whose upstream site is gone or only serves plain http
+gentoo_distfile() {
+	local FILEHASH
+	FILEHASH="$(echo -n "$1" | b2sum)"
+	echo "https://distfiles.gentoo.org/distfiles/${FILEHASH:0:2}/$1"
+}
+
 get() {
 	if [ "x$2" = x"" ]; then
 		BN=$(basename "$1")

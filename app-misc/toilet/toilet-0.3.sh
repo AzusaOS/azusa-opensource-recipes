@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://caca.zoy.org/raw-attachment/wiki/${PN}/${P}.tar.gz
+get "$(gentoo_distfile ${P}.tar.gz)"
 acheck
 
 cd "${P}"
