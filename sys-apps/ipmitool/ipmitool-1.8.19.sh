@@ -53,9 +53,11 @@ cp -al "${WORKDIR}/enterprise-numbers.2020-10-21" "${S}"/enterprise-numbers
 
 cd "${T}"
 
+export CFLAGS="${CFLAGS} -O2 -fpermissive"
+
 importpkg tinfo sys-libs/readline openssl sys-libs/freeipmi
 
-doconf --enable-intf-lan --enable-intf-usb --enable-intf-lanplus --enable-intf-serial --with-kerneldir=/pkg/main/sys-kernel.linux.dev --enable-intf-free --enable-intf-open --enable-intf-imb --enable-ipmishell --enable-file-security
+doconf --enable-intf-lan --enable-intf-usb --enable-intf-lanplus --enable-intf-serial --with-kerneldir=/pkg/main/sys-kernel.linux.dev.${OS}.${ARCH} --enable-intf-free --enable-intf-open --enable-intf-imb --enable-ipmishell --enable-file-security
 
 make
 make install DESTDIR="${D}"
