@@ -621,6 +621,11 @@ importpkg() {
 			if [ -d "/pkg/main/${foo/\//.}.dev${vers}/pkgconfig" ]; then
 				export PKG_CONFIG_PATH="/pkg/main/${foo/\//.}.dev${vers}/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 			fi
+			# same for CMake package configs: <prefix>/lib*/cmake/<name>* is
+			# searched, and fixdev links libs/lib*/cmake to the dev package
+			if [ -d "/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX/cmake" ]; then
+				export CMAKE_PREFIX_PATH="/pkg/main/${foo/\//.}.libs${vers}${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+			fi
 			if [ -d "/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX" ]; then
 				# -rpath-link: let ld resolve indirect deps (DT_NEEDED of other
 				# libs) here too, not from the azusa.symlinks snapshot
