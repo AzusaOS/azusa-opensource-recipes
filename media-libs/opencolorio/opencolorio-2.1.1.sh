@@ -22,7 +22,7 @@ CMAKEOPTS=(
 	-DOCIO_INSTALL_EXT_PACKAGES=NONE
 )
 
-if [ -d /pkg/main/media-libs.openimageio.core ]; then
+if [ -d /pkg/main/media-libs.openimageio.core.${OS}.${ARCH} ]; then
 	# openimageio is required to build apps, but typically openimageio requires this package
 	CMAKEOPTS+=(-DOCIO_BUILD_APPS=ON)
 fi

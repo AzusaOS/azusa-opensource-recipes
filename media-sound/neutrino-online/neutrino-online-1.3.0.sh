@@ -14,7 +14,7 @@ cd "${D}/pkg/main/${PKG}.core.${PVRF}"
 rm -fr model
 mkdir model
 for m in itako jsut kiritan merrow metan nakumo seven yoko zundamon zunko; do
-	ln -snfv "/pkg/main/media-sound.neutrino-data.data.${m}.${PV}/model" "model/$(echo $m | tr a-z A-Z)"
+	ln -snfv "/pkg/main/media-sound.neutrino-data.data.${m}.${PV}.${OS}.${ARCH}/model" "model/$(echo $m | tr a-z A-Z)"
 done
 
 # cleanup libs

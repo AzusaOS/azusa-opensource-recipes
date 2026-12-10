@@ -14,7 +14,7 @@ importpkg zlib sys-libs/llvm-libunwind
 rm /bin/rustc
 cat >/bin/rustc <<EOF
 #!/bin/sh
-exec /pkg/main/dev-lang.rust.core/bin/rustc $RUSTFLAGS "\$@"
+exec /pkg/main/dev-lang.rust.core.${OS}.${ARCH}/bin/rustc $RUSTFLAGS "\$@"
 EOF
 chmod +x /bin/rustc
 

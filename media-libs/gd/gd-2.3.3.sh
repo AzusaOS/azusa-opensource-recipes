@@ -8,7 +8,7 @@ cd "${T}"
 
 importpkg libjpeg libwebp uuid app-arch/bzip2 liblzma libbsd
 
-doconf --disable-static --disable-werror --without-x --without-liq --with-zlib --with-png --with-freetype --with-fontconfig --with-jpeg=/pkg/main/media-libs.libjpeg-turbo.dev --with-xpm --with-tiff --with-webp
+doconf --disable-static --disable-werror --without-x --without-liq --with-zlib --with-png --with-freetype --with-fontconfig --with-jpeg=/pkg/main/media-libs.libjpeg-turbo.dev.${OS}.${ARCH} --with-xpm --with-tiff --with-webp
 
 make
 make install DESTDIR="${D}"

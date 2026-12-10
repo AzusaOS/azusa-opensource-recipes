@@ -23,7 +23,7 @@ CMAKEOPTS=(
 	-DALSOFT_EXAMPLES=OFF # avoid ffmpeg dep
 	-DALSOFT_CPUEXT_SSE4_1=OFF # TODO if this is on, is the runtime able to run on order cpu (runtime switch?)
 
-	-DSDL2_INCLUDE_DIR=/pkg/main/media-libs.libsdl2.dev/include
+	-DSDL2_INCLUDE_DIR=/pkg/main/media-libs.libsdl2.dev.${OS}.${ARCH}/include
 )
 
 # -DALSOFT_CPUEXT_SSE= -DALSOFT_CPUEXT_SSE2= -DALSOFT_CPUEXT_SSE4_1= -DALSOFT_CPUEXT_NEON=

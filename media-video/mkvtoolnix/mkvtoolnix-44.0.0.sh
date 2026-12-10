@@ -8,7 +8,7 @@ cd "${P}"
 
 importpkg ogg vorbis dev-libs/boost zlib
 
-for DOCBOOK in /pkg/main/app-text.docbook-xsl-nons-stylesheets.sgml/docbook/xsl-stylesheets-nons-*; do
+for DOCBOOK in /pkg/main/app-text.docbook-xsl-nons-stylesheets.sgml.${OS}.${ARCH}/docbook/xsl-stylesheets-nons-*; do
 	:
 done
 
@@ -18,7 +18,7 @@ export CFLAGS="${CPPFLAGS} -O2"
 #   * FLAC audio
 #   * libMagic file type detection
 
-doconf --disable-update-check --disable-optimization --with-gettext --with-words=little --with-boost=/pkg/main/dev-libs.boost.core --with-docbook_xsl_root="$DOCBOOK" || /bin/bash -i
+doconf --disable-update-check --disable-optimization --with-gettext --with-words=little --with-boost=/pkg/main/dev-libs.boost.core.${OS}.${ARCH} --with-docbook_xsl_root="$DOCBOOK" || /bin/bash -i
 
 rake
 DESTDIR="${D}" rake install

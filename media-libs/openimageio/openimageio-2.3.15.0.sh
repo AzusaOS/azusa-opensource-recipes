@@ -37,7 +37,7 @@ cd "${T}"
 
 CMAKEOPTS=(
 	-DVERBOSE=ON
-	-DOpenJPEG_ROOT=/pkg/main/media-libs.openjpeg.dev # somehow not picking up openjpeg via importpkg
+	-DOpenJPEG_ROOT=/pkg/main/media-libs.openjpeg.dev.${OS}.${ARCH} # somehow not picking up openjpeg via importpkg
 	-DCMAKE_CXX_STANDARD=14 # OpenVDB 8.0+ requires C++14 or higher
 	-DOIIO_BUILD_TESTS=OFF
 	-DINSTALL_FONTS=ON

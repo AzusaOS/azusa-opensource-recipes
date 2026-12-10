@@ -83,9 +83,9 @@ importpkg "${PKGS[@]}"
 
 CMAKEOPTS=(
 	-DBUILD_SHARED_LIBS=OFF # to avoid inter-target dependency graph issues
-	-DEigen3_ROOT=/pkg/main/dev-cpp.eigen.dev
-	-DPYTHON_INCLUDE_DIR=/pkg/main/dev-lang.python.dev.$PYTHON_LATEST/include/python${PYTHON_LATEST%.*}
-	-DPYTHON_LIBRARY=/pkg/main/dev-lang.python.libs.$PYTHON_LATEST/lib$LIB_SUFFIX/libpython${PYTHON_LATEST%.*}.so
+	-DEigen3_ROOT=/pkg/main/dev-cpp.eigen.dev.${OS}.${ARCH}
+	-DPYTHON_INCLUDE_DIR=/pkg/main/dev-lang.python.dev.$PYTHON_LATEST.${OS}.${ARCH}/include/python${PYTHON_LATEST%.*}
+	-DPYTHON_LIBRARY=/pkg/main/dev-lang.python.libs.$PYTHON_LATEST.${OS}.${ARCH}/lib$LIB_SUFFIX/libpython${PYTHON_LATEST%.*}.so
 	-DPYTHON_VERSION=${PYTHON_LATEST}
 	-DWITH_ALEMBIC=ON
 	-DWITH_ASSERT_ABORT=OFF
@@ -133,8 +133,8 @@ CMAKEOPTS=(
 	-DWITH_PUGIXML=ON
 	-DWITH_PULSEAUDIO=ON
 	-DWITH_PYTHON_INSTALL=OFF
-	-DPYTHON_NUMPY_PATH=/pkg/main/dev-python.numpy.mod/lib/python${PYTHON_LATEST%.*}/site-packages/numpy
-	-DPYTHON_NUMPY_INCLUDE_DIRS=/pkg/main/dev-python.numpy.mod/lib/python${PYTHON_LATEST%.*}/site-packages/numpy/core/include
+	-DPYTHON_NUMPY_PATH=/pkg/main/dev-python.numpy.mod.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}/site-packages/numpy
+	-DPYTHON_NUMPY_INCLUDE_DIRS=/pkg/main/dev-python.numpy.mod.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}/site-packages/numpy/core/include
 	-DWITH_SDL=ON
 	-DWITH_STATIC_LIBS=OFF
 	-DWITH_SYSTEM_EIGEN3=ON
@@ -155,8 +155,8 @@ mv -v "${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender" "${D}/pkg/main/${PKG}.core
 # create a fake blender executable which sets the required PYTHONHOME and PYTHONPATH variables for blender to work
 cat >"${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender-${BV}" <<EOF
 #!/bin/bash
-export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST%.*}"
-export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST%.*}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload"
+export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}"
+export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload"
 exec "/pkg/main/${PKG}.core.${PVRF}/libexec/blender-${BV}" "\$@"
 EOF
 chmod +x "${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender-${BV}"

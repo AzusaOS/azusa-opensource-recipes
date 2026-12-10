@@ -14,8 +14,8 @@ cd "${T}"
 export LDFLAGS="-Wl,--copy-dt-needed-entries"
 
 CMAKEOPTS=(
-	-DTBB_ROOT=/pkg/main/dev-cpp.tbb.dev
-	-DOPENIMAGEIO_ROOT=/pkg/main/media-libs.openimageio.dev
+	-DTBB_ROOT=/pkg/main/dev-cpp.tbb.dev.${OS}.${ARCH}
+	-DOPENIMAGEIO_ROOT=/pkg/main/media-libs.openimageio.dev.${OS}.${ARCH}
 	-DCMAKE_CXX_STANDARD=14
 	-DBUILD_TESTING:BOOL=OFF
 	-DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON

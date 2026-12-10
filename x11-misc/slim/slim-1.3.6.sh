@@ -32,16 +32,16 @@ export CXXFLAGS="${CPPFLAGS} -O2"
 CMAKEOPTS=(
 	-DUSE_PAM=ON
 	-DUSE_CONSOLEKIT=ON
-	-DFREETYPE_INCLUDE_DIRS=/pkg/main/media-libs.freetype.dev/include
-	-DFREETYPE_LIBRARY=/pkg/main/media-libs.freetype.libs/lib$LIB_SUFFIX
-	-DCRYPTO_LIB=/pkg/main/dev-libs.openssl.libs/lib$LIB_SUFFIX/libcrypto.so
-	-DM_LIB=/pkg/main/sys-libs.glibc.libs/lib64/libm.so
-	-DRT_LIB=/pkg/main/sys-libs.glibc.libs/lib64/librt.so
+	-DFREETYPE_INCLUDE_DIRS=/pkg/main/media-libs.freetype.dev.${OS}.${ARCH}/include
+	-DFREETYPE_LIBRARY=/pkg/main/media-libs.freetype.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
+	-DCRYPTO_LIB=/pkg/main/dev-libs.openssl.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/libcrypto.so
+	-DM_LIB=/pkg/main/sys-libs.glibc.libs.${OS}.${ARCH}/lib64/libm.so
+	-DRT_LIB=/pkg/main/sys-libs.glibc.libs.${OS}.${ARCH}/lib64/librt.so
 )
 
 for foo in X11 Xext Xrender Xrandr Xmu Xft; do
-	CMAKEOPTS+=("-DX11_${foo}_LIB=/pkg/main/x11-libs.lib${foo}.libs/lib$LIB_SUFFIX/lib${foo}.so")
-	CMAKEOPTS+=("-DX11_${foo}_INCLUDE_PATH=/pkg/main/x11-libs.lib${foo}.dev/include")
+	CMAKEOPTS+=("-DX11_${foo}_LIB=/pkg/main/x11-libs.lib${foo}.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/lib${foo}.so")
+	CMAKEOPTS+=("-DX11_${foo}_INCLUDE_PATH=/pkg/main/x11-libs.lib${foo}.dev.${OS}.${ARCH}/include")
 done
 
 docmake "${CMAKEOPTS[@]}"

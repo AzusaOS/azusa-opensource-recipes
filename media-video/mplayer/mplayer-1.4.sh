@@ -8,7 +8,7 @@ cd "MPlayer-${PV}"
 
 # fix attempts to access ffmpeg includes
 rm -fr ffmpeg
-ln -snfT /pkg/main/media-video.ffmpeg.dev/include ffmpeg
+ln -snfT /pkg/main/media-video.ffmpeg.dev.${OS}.${ARCH}/include ffmpeg
 
 importpkg media-video/ffmpeg
 

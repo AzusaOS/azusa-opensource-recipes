@@ -96,7 +96,7 @@ nvidia_process() {
 		mv lib32 "${D}/pkg/main/${PKG}.libs.${PVR}.${OS}.386/lib"
 		echo "Running ldconfig..."
 		echo "/pkg/main/${PKG}.libs.${PVR}.${OS}.386/lib" >>"${D}/pkg/main/${PKG}.libs.${PVR}.${OS}.386/.ld.so.conf"
-		/pkg/main/sys-libs.glibc.core/sbin/ldconfig --format=new -v -r "${D}" -C "/pkg/main/${PKG}.libs.${PVR}.${OS}.386/.ld.so.cache" -f "/pkg/main/${PKG}.libs.${PVR}.${OS}.386/.ld.so.conf" 
+		/pkg/main/sys-libs.glibc.core.${OS}.${ARCH}/sbin/ldconfig --format=new -v -r "${D}" -C "/pkg/main/${PKG}.libs.${PVR}.${OS}.386/.ld.so.cache" -f "/pkg/main/${PKG}.libs.${PVR}.${OS}.386/.ld.so.conf" 
 		for foo in "${D}/pkg/main/${PKG}.libs.${PVR}.${OS}.386/lib"/*.so.*; do
 			ln -snf "$(basename "$foo")" "${foo%%.so.*}.so"
 		done

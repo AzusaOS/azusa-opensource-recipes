@@ -9,7 +9,7 @@ cd "${T}"
 importpkg dev-libs/gmp media-sound/gsm media-sound/lame theora media-libs/xvid libgcrypt libmodplug icu-uc media-video/avisynth media-libs/libaom dev-util/nvidia-cuda-toolkit:13 media-libs/nv-codec-headers:12.0
 
 # force nv-codec-headers version 12.0
-export PKG_CONFIG_PATH="/pkg/main/media-libs.nv-codec-headers.dev.12.0/pkgconfig"
+export PKG_CONFIG_PATH="/pkg/main/media-libs.nv-codec-headers.dev.12.0.${OS}.${ARCH}/pkgconfig"
 
 callconf --prefix=/pkg/main/${PKG}.core.${PVRF} \
 	--libdir=/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX \
@@ -21,7 +21,7 @@ callconf --prefix=/pkg/main/${PKG}.core.${PVRF} \
 	--enable-libxml2 --enable-libx265 --enable-libfreetype \
 	--enable-cuvid --enable-ffnvcodec --enable-vaapi --enable-cuda-nvcc \
 	--enable-libdav1d --enable-libass --enable-libaom \
-	--nvcc=/pkg/main/dev-util.nvidia-cuda-toolkit.core.13/bin/nvcc --nvccflags='-gencode arch=compute_80,code=sm_80 -O2 --compiler-bindir /pkg/main/sys-devel.gcc.core.14/bin/ -I /pkg/main/dev-util.nvidia-cuda-toolkit.dev.13/include' --enable-nvenc
+	--nvcc=/pkg/main/dev-util.nvidia-cuda-toolkit.core.13.${OS}.${ARCH}/bin/nvcc --nvccflags='-gencode arch=compute_80,code=sm_80 -O2 --compiler-bindir /pkg/main/sys-devel.gcc.core.14.'"${OS}.${ARCH}"'/bin/ -I /pkg/main/dev-util.nvidia-cuda-toolkit.dev.13.'"${OS}.${ARCH}"'/include' --enable-nvenc
 # --enable-libbluray --enable-libdrm --enable-libkvazaar --enable-libxavs --enable-libxavs2
 ## --enable-librav1e fails because rust
 
