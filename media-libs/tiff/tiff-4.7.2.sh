@@ -6,7 +6,7 @@ acheck
 
 cd "${T}"
 
-doconf
+doconf --disable-sphinx --disable-docs
 
 make
 make install DESTDIR="${D}"

@@ -6,9 +6,6 @@ acheck
 
 cd "${T}"
 
-doconf --enable-log-error --enable-enc265 --enable-dec265
-
-make
-make install DESTDIR="${D}"
+docmake -DENABLE_DECODER=ON -DENABLE_ENCODER=OFF -DENABLE_SDL=OFF
 
 finalize

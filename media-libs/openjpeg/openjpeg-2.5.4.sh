@@ -12,7 +12,4 @@ docmake -DBUILD_STATIC_LIBS=OFF
 mkdir -p "${D}/pkg/main/${PKG}.dev.${PVRF}"
 ln -snfTv "/pkg/main/${PKG}.core.${PVRF}/bin" "${D}/pkg/main/${PKG}.dev.${PVRF}/bin"
 
-mkdir -pv "${D}/pkg/main/${PKG}.dev.${PVRF}/cmake"
-mv -v "${D}/pkg/main/${PKG}.core.${PVRF}/lib/openjpeg-${PV%.*}" -t "${D}/pkg/main/${PKG}.dev.${PVRF}/cmake"
-
 finalize
