@@ -4,7 +4,7 @@ source "../../common/init.sh"
 MY_PV="${PV//./-}"
 MY_PV="${MY_PV/-/.}"
 
-get ftp://ftp.invisible-island.net/cdk/${PN}-${MY_PV}.tgz
+get https://invisible-island.net/archives/cdk/${PN}-${MY_PV}.tgz
 acheck
 
 importpkg sys-libs/ncurses

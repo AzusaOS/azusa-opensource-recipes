@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.imagemagick.org/pub/ImageMagick/delegates/${P}.tar.bz2
+get "$(gentoo_distfile ${P}.tar.bz2)"
 acheck
 
 cd "${S}"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.figlet.org/pub/figlet/program/unix/${P}.tar.gz
+get "$(gentoo_distfile ${P}.tar.gz)"
 acheck
 
 cd "${P}"

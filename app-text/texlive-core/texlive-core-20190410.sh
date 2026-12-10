@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://tug.org/texlive/historic/${PV:0:4}/texlive-${PV}-source.tar.xz
+get https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${PV:0:4}/texlive-${PV}-source.tar.xz
 acheck
 
 cd "texlive-${PV}-source"

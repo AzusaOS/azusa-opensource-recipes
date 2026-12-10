@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.proftpd.org/distrib/source/${P}.tar.gz
+get https://github.com/proftpd/proftpd/archive/refs/tags/v${PV}.tar.gz ${P}.tar.gz
 
 cd "${P}"
 

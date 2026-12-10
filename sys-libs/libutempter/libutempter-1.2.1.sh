@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.altlinux.org/pub/people/ldv/${PN}/${P}.tar.gz
+get https://ftp.altlinux.org/pub/people/ldv/${PN}/${P}.tar.gz
 acheck
 
 cd "${S}"

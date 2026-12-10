@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.unixodbc.org/pub/${PN}/${P}.tar.gz
+get https://www.unixodbc.org/${P}.tar.gz
 acheck
 
 cd "${T}"

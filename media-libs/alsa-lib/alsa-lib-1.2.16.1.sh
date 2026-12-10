@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.alsa-project.org/pub/lib/${P}.tar.bz2
+get https://www.alsa-project.org/files/pub/lib/${P}.tar.bz2
 acheck
 
 cd "${T}"

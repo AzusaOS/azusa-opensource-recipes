@@ -3,7 +3,7 @@ source "../../common/init.sh"
 
 mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}"
 cd "${D}/pkg/main/${PKG}.core.${PVRF}"
-get ftp://tug.org/texlive/historic/${PV:0:4}/texlive-${PV}-texmf.tar.xz
+get https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${PV:0:4}/texlive-${PV}-texmf.tar.xz
 
 mv texlive-${PV}-texmf/texmf-dist .
 rmdir "texlive-${PV}-texmf"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get ftp://ftp.openldap.org/pub/OpenLDAP/openldap-release/${P}.tgz
+get https://www.openldap.org/software/download/OpenLDAP/openldap-release/${P}.tgz
 acheck
 
 cd "${T}"
