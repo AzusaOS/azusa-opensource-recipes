@@ -78,6 +78,11 @@ tmp_dir=$(mktemp -d -t azusa-XXXXXXXXXX)
 chmod 0755 "$tmp_dir"
 
 unset LC_ALL LANG TMPDIR
+# host toolchain settings must not leak into the build (eg. Gentoo java-config,
+# /opt/cuda pkgconfig, GOPATH)
+unset JAVA_HOME JDK_HOME JAVAC JAVACC CLASSPATH JAVA_TOOL_OPTIONS ANT_HOME MAVEN_HOME GRADLE_HOME \
+	CC CXX CPP CFLAGS CXXFLAGS CPPFLAGS LDFLAGS FCFLAGS PKG_CONFIG_PATH PKG_CONFIG_LIBDIR \
+	GOPATH GOROOT GOFLAGS CARGO_HOME RUSTUP_HOME RUSTFLAGS PYTHONPATH PYTHONHOME PERL5LIB
 export LC_ALL=C.utf8
 
 echo "Temporary environment is in $tmp_dir ARCH=$ARCH"
