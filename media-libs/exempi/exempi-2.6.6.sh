@@ -3,14 +3,11 @@ source "../../common/init.sh"
 
 get https://libopenraw.freedesktop.org/download/${P}.tar.bz2
 
-cd "${P}"
-
-sed -i -r '/^\s?testadobesdk/d' exempi/tests/Makefile.am
-autoreconf -fiv
-
 cd "${T}"
 
-doconf --disable-static
+importpkg dev-libs/expat sys-libs/zlib
+
+doconf --disable-static --disable-unittest
 
 make
 make install DESTDIR="${D}"
