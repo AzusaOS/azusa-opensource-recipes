@@ -4,6 +4,9 @@ source "../../common/init.sh"
 get https://github.com/embree/embree/archive/v${PV}.tar.gz "${P}.tar.gz"
 acheck
 
+# gcc 15 checks uninstantiated template bodies (QuadraticBezierCurve::u)
+export CPPFLAGS="${CPPFLAGS} -Wno-template-body"
+
 importpkg media-libs/libpng media-libs/libjpeg-turbo gl dev-libs/imath
 
 cd "${T}"
@@ -36,12 +39,9 @@ CMAKEOPTS=(
 	-DEMBREE_STATIC_LIB=OFF
 	-DEMBREE_STAT_COUNTERS=OFF
 	-DEMBREE_TASKING_SYSTEM:STRING=TBB
-	-DEMBREE_TUTORIALS=ON
+	-DEMBREE_TUTORIALS=OFF
 
 	#-DEMBREE_ISPC_ADDRESSING:STRING="64"
-	-DEMBREE_TUTORIALS_LIBJPEG=ON
-	-DEMBREE_TUTORIALS_LIBPNG=ON
-	-DEMBREE_TUTORIALS_OPENIMAGEIO=ON
 )
 
 docmake "${CMAKEOPTS[@]}"
