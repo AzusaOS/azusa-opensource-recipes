@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://downloads.sourceforge.net/libexif/${P}.tar.bz2
+get https://github.com/libexif/libexif/releases/download/v${PV}/${P}.tar.bz2
 acheck
 
 cd "${T}"
