@@ -7,10 +7,13 @@ acheck
 
 cd "${T}"
 
-importpkg libjpeg media-libs/libv4l
+# no libv4l package exists
+importpkg libjpeg
 
 MESONOPTS=(
 	-Ddocs=false
+	# gi-docgen needs python typogrify
+	-Dgi-docgen=disabled
 	-Dexiv2=disabled
 	-Dgdk-pixbuf=enabled
 	-Djasper=disabled
@@ -34,9 +37,9 @@ MESONOPTS=(
 	-Dlibrsvg=enabled
 	-Dpygobject=disabled
 	-Dlibtiff=enabled
-	-Dumfpack=enabled
-	-Dlibv4l=enabled
-	-Dlibv4l2=enabled
+	-Dumfpack=disabled
+	-Dlibv4l=disabled
+	-Dlibv4l2=disabled
 	-Dvapigen=disabled
 	-Dwebp=enabled
 	-Dintrospection=true
