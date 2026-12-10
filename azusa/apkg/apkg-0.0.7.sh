@@ -4,11 +4,10 @@ source "../../common/init.sh"
 # prebuilt static binaries: package every supported arch in a single run
 APKG_ARCHES="x86_64 aarch64 i686 armv7"
 
-# fetch everything first, acheck disables networking
+# prebuilt: no build environment needed
 for APKG_ARCH in $APKG_ARCHES; do
 	download "https://github.com/AzusaOS/apkgrs/releases/download/v${PV}/${PN}-v${PV}-linux-${APKG_ARCH}.tar.gz"
 done
-acheck
 
 for APKG_ARCH in $APKG_ARCHES; do
 	case $APKG_ARCH in
