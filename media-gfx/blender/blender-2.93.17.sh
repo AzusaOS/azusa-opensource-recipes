@@ -155,8 +155,8 @@ mv -v "${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender" "${D}/pkg/main/${PKG}.core
 # create a fake blender executable which sets the required PYTHONHOME and PYTHONPATH variables for blender to work
 cat >"${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender-${BV}" <<EOF
 #!/bin/bash
-export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}"
-export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload"
+export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST.${OS}.${ARCH}%.*}.${OS}.${ARCH}"
+export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST.${OS}.${ARCH}%.*}.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload"
 exec "/pkg/main/${PKG}.core.${PVRF}/libexec/blender-${BV}" "\$@"
 EOF
 chmod +x "${D}/pkg/main/${PKG}.core.${PVRF}/bin/blender-${BV}"

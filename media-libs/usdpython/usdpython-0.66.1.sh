@@ -30,10 +30,10 @@ for prog in $PROGRAMS; do
 	cat >"bin/$prog" <<EOF
 #!/pkg/main/app-shells.bash.core/bin/bash
 # setup python env
-export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}"
-export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload:/pkg/main/media-libs.usd.mod.${OS}.${ARCH}/lib/python"
+export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_LATEST.${OS}.${ARCH}%.*}.${OS}.${ARCH}"
+export PYTHONPATH=":/pkg/main/dev-lang.python-modules.core.${PYTHON_LATEST.${OS}.${ARCH}%.*}.${OS}.${ARCH}/lib/python${PYTHON_LATEST%.*}:\$PYTHONHOME/lib/python${PYTHON_LATEST%.*}/lib-dynload:/pkg/main/media-libs.usd.mod.${OS}.${ARCH}/lib/python"
 # run the requested tool
-exec /pkg/main/dev-lang.python.core.${PYTHON_LATEST%.*}.${OS}.${ARCH}/bin/python${PYTHON_LATEST%.*} /pkg/main/${PKG}.core.${PVRF}/usdzconvert/$prog "\$@"
+exec /pkg/main/dev-lang.python.core.${PYTHON_LATEST.${OS}.${ARCH}%.*}.${OS}.${ARCH}/bin/python${PYTHON_LATEST%.*} /pkg/main/${PKG}.core.${PVRF}/usdzconvert/$prog "\$@"
 EOF
 	chmod +x "bin/$prog"
 done

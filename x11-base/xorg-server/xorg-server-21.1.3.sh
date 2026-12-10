@@ -27,7 +27,7 @@ CONFIGURE=(
 	--enable-glamor
 	--enable-glx
 	--enable-libdrm
-	--with-fontrootdir=/pkg/main/azusa.fontcache.data.symlinks
+	--with-fontrootdir=/pkg/main/azusa.fontcache.data.symlinks.${OS}.${ARCH}
 	--enable-suid-wrapper
 	--disable-systemd-logind
 	--with-xkb-output=/var/lib/xkb
