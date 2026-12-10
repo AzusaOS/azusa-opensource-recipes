@@ -2,15 +2,15 @@
 
 # make our bootstrap available (clang, etc)
 
-if [ -f "/pkg/main/sys-devel.clang.core.${PV}/bin/clang" ]; then
-	CC="/pkg/main/sys-devel.clang.core.${PV}/bin/clang"
-	CXX="/pkg/main/sys-devel.clang.core.${PV}/bin/clang++"
+if [ -f "/pkg/main/sys-devel.clang.core.${PV}.${OS}.${ARCH}/bin/clang" ]; then
+	CC="/pkg/main/sys-devel.clang.core.${PV}.${OS}.${ARCH}/bin/clang"
+	CXX="/pkg/main/sys-devel.clang.core.${PV}.${OS}.${ARCH}/bin/clang++"
 	echo "llvm: CC=$CC"
-	export PATH="/pkg/main/sys-devel.llvm.core.${PV}/bin:$PATH"
+	export PATH="/pkg/main/sys-devel.llvm.core.${PV}.${OS}.${ARCH}/bin:$PATH"
 else
-	CC="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/bin/clang"
-	CXX="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/bin/clang++"
-	export PATH="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/bin:$PATH"
+	CC="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin/clang"
+	CXX="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin/clang++"
+	export PATH="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin:$PATH"
 	echo "llvm: using bootstrap for clang: $CC"
 fi
 export CC CXX
@@ -52,10 +52,10 @@ llvmbuild() {
 		-DLLVM_INCLUDE_TESTS=OFF
 		-DLLVM_LIBDIR_SUFFIX=${LIB_SUFFIX}
 
-		-DLLVM_DIR=/pkg/main/sys-devel.llvm.dev.${PV}/lib$LIB_SUFFIX/cmake/llvm
-		-DClang_DIR=/pkg/main/sys-devel.clang.dev.${PV}/lib$LIB_SUFFIX/cmake/clang
+		-DLLVM_DIR=/pkg/main/sys-devel.llvm.dev.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/cmake/llvm
+		-DClang_DIR=/pkg/main/sys-devel.clang.dev.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/cmake/clang
 
-		-DLLVM_ENABLE_FFI=ON -DFFI_INCLUDE_DIR=/pkg/main/dev-libs.libffi.dev/include -DFFI_LIBRARY_DIR=/pkg/main/dev-libs.libffi.libs/lib$LIB_SUFFIX
+		-DLLVM_ENABLE_FFI=ON -DFFI_INCLUDE_DIR=/pkg/main/dev-libs.libffi.dev.${OS}.${ARCH}/include -DFFI_LIBRARY_DIR=/pkg/main/dev-libs.libffi.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 	)
 
 	docmake "${LLVM_OPTS[@]}" "$@"

@@ -66,11 +66,11 @@ pythonsetup() {
 		local PYTHON_VERSION_MAJOR="$(echo "${PYTHON_VERSION}" | cut -d. -f1 )" # for python3.10.2 this will be 3
 		local PYTHON_PACKAGES="/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}/site-packages/azusafinder.py"
 
-		export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}"
+		export PYTHONHOME="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}.${OS}.${ARCH}"
 		if [ "$PYTHONPATH_EXTRA" == "" ]; then
-			export PYTHONPATH=":./site-packages:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}/lib/python${PYTHON_VERSION_MINOR}/site-packages:$PYTHONHOME/lib/python${PYTHON_VERSION_MINOR}/lib-dynload"
+			export PYTHONPATH=":./site-packages:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}/site-packages:$PYTHONHOME/lib/python${PYTHON_VERSION_MINOR}/lib-dynload"
 		else
-			export PYTHONPATH=":./site-packages:$PYTHONPATH_EXTRA:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}/lib/python${PYTHON_VERSION_MINOR}/site-packages:$PYTHONHOME/lib/python${PYTHON_VERSION_MINOR}/lib-dynload"
+			export PYTHONPATH=":./site-packages:$PYTHONPATH_EXTRA:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}:/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/lib/python${PYTHON_VERSION_MINOR}/site-packages:$PYTHONHOME/lib/python${PYTHON_VERSION_MINOR}/lib-dynload"
 		fi
 		#export SETUPTOOLS_USE_DISTUTILS=stdlib
 
@@ -78,7 +78,7 @@ pythonsetup() {
 		echo " * PYTHONPATH=$PYTHONPATH"
 
 		#PIP_EXE="/pkg/main/dev-lang.python-modules.core.${PYTHON_VERSION}.${OS}.${ARCH}/bin/pip${PYTHON_VERSION_MAJOR}"
-		PYTHON_EXE="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}/bin/python${PYTHON_VERSION_MAJOR}"
+		PYTHON_EXE="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}.${OS}.${ARCH}/bin/python${PYTHON_VERSION_MAJOR}"
 		if [ "$(cat "$PYTHON_PACKAGES" | grep -c pip)" -eq 0 ]; then
 			echo "pip is missing, causing pip to exist temporarily..."
 			logrun "$PYTHON_EXE" -m ensurepip
@@ -151,7 +151,7 @@ pythonmesonsetup() {
 
 		mkdir -p "${T}/build-${PYTHON_VERSION}"
 		cd "${T}/build-${PYTHON_VERSION}"
-		meson --prefix="/pkg/main/${PKG}.mod.${PVR}.py${PYTHON_VERSION}" -Dpython="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}/bin/python${PYTHON_VERSION:0:1}" "$base"
+		meson --prefix="/pkg/main/${PKG}.mod.${PVR}.py${PYTHON_VERSION}" -Dpython="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}.${OS}.${ARCH}/bin/python${PYTHON_VERSION:0:1}" "$base"
 		ninja
 		DESTDIR="${D}" ninja install
 
@@ -194,7 +194,7 @@ pythonconfsetup() {
 
 		mkdir -p "${T}/build-${PYTHON_VERSION}"
 		cd "${T}/build-${PYTHON_VERSION}"
-		PYTHON="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}/bin/python${PYTHON_VERSION:0:1}" "$base/configure" --prefix="/pkg/main/${PKG}.mod.${PVR}.py${PYTHON_VERSION}" "$@"
+		PYTHON="/pkg/main/dev-lang.python.core.${PYTHON_VERSION}.${OS}.${ARCH}/bin/python${PYTHON_VERSION:0:1}" "$base/configure" --prefix="/pkg/main/${PKG}.mod.${PVR}.py${PYTHON_VERSION}" "$@"
 		make
 		make install DESTDIR="${D}"
 

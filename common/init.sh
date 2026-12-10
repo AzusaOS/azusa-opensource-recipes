@@ -164,7 +164,7 @@ prepare() {
 	echo "Checking for config.sub / config.guess"
 	find "${CHPATH}" -name config.sub -o -name config.guess | while read -r foo; do
 		rm -fv "$foo"
-		ln -snfTv "/pkg/main/sys-devel.gnuconfig.core/share/gnuconfig/$(basename "$foo")" "$foo"
+		ln -snfTv "/pkg/main/sys-devel.gnuconfig.core.${OS}.${ARCH}/share/gnuconfig/$(basename "$foo")" "$foo"
 	done
 }
 
@@ -417,7 +417,7 @@ archive() {
 		done
 		if [ -f "${D}/pkg/main/${PKG}.libs.${PVRF}/.ld.so.conf" ]; then
 			echo "Running ldconfig..."
-			/pkg/main/sys-libs.glibc.core/sbin/ldconfig --format=new -v -r "${D}" -C "/pkg/main/${PKG}.libs.${PVRF}/.ld.so.cache" -f "/pkg/main/${PKG}.libs.${PVRF}/.ld.so.conf" 
+			/pkg/main/sys-libs.glibc.core.${OS}.${ARCH}/sbin/ldconfig --format=new -v -r "${D}" -C "/pkg/main/${PKG}.libs.${PVRF}/.ld.so.cache" -f "/pkg/main/${PKG}.libs.${PVRF}/.ld.so.conf" 
 		fi
 	fi
 
@@ -444,7 +444,7 @@ finalize() {
 }
 
 fixelf() {
-	if [ ! -f /pkg/main/dev-util.patchelf.core/bin/patchelf ]; then
+	if [ ! -f /pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf ]; then
 		echo "FIXELF ERROR: patchelf not found, skipping check"
 		return
 	fi
@@ -459,22 +459,22 @@ fixelf() {
 		ft="$(file -b "${fn}" || true)"
 		case $ft in
 			*ELF*dynamically*interpreter*)
-				cur="$(/pkg/main/dev-util.patchelf.core/bin/patchelf --print-interpreter "${fn}")"
+				cur="$(/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --print-interpreter "${fn}")"
 				case $cur in
 					/lib64/ld-linux-x86-64.so.2)
 						echo "FIXELF: patching $fn"
 						# linux amd64
-						/pkg/main/dev-util.patchelf.core/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.amd64/lib64/ld-linux-x86-64.so.2 "${fn}"
+						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.amd64/lib64/ld-linux-x86-64.so.2 "${fn}"
 						;;
 					/lib/ld-linux.so.2)
 						echo "FIXELF: patching $fn"
 						# linux x86
-						/pkg/main/dev-util.patchelf.core/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.386/lib/ld-linux.so.2 "${fn}"
+						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.386/lib/ld-linux.so.2 "${fn}"
 						;;
 					/lib/ld-linux-aarch64.so.1)
 						echo "FIXELF: patching $fn"
 						# linux arm64
-						/pkg/main/dev-util.patchelf.core/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm64/lib/ld-linux-aarch64.so.1 "${fn}"
+						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm64/lib/ld-linux-aarch64.so.1 "${fn}"
 						;;
 				esac
 				;;
@@ -733,7 +733,7 @@ aautoreconf() {
 		EXTRAOPT+=(-I "$S/m4")
 	fi
 	libtoolize --force --install
-	autoreconf -fi -I /pkg/main/azusa.symlinks.core/share/aclocal/ "${EXTRAOPT[@]}"
+	autoreconf -fi -I /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/share/aclocal/ "${EXTRAOPT[@]}"
 }
 
 die() {

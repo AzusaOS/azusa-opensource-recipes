@@ -31,7 +31,7 @@ set(CMAKE_USER_MAKE_RULES_OVERRIDE "${build_rules}" CACHE FILEPATH "Azusa overri
 EOF
 
 	# for kde's extra-cmake-modules
-	export ECM_DIR=/pkg/main/kde-frameworks.extra-cmake-modules.core/share/ECM/cmake
+	export ECM_DIR=/pkg/main/kde-frameworks.extra-cmake-modules.core.${OS}.${ARCH}/share/ECM/cmake
 
 	echo "CMAKE_SYSTEM_LIBRARY_PATH = $CMAKE_SYSTEM_LIBRARY_PATH"
 	echo "CMAKE_SYSTEM_INCLUDE_PATH = $CMAKE_SYSTEM_INCLUDE_PATH"

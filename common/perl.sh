@@ -16,7 +16,7 @@ perlsetup() {
 	# perform install for all relevant versions of perl
 	for PERL_VERSION in $PERL_VERSIONS; do
 		if [ -f Makefile.PL ]; then
-			"/pkg/main/dev-lang.perl.core.${PERL_VERSION}/bin/perl" Makefile.PL "$@"
+			"/pkg/main/dev-lang.perl.core.${PERL_VERSION}.${OS}.${ARCH}/bin/perl" Makefile.PL "$@"
 			sed -i "/^INSTALL/s/dev-lang\.perl-modules\.core\.${PERL_VERSION}\.$OS\.$ARCH/${PKG}.mod.${PVR}.perl${PERL_VERSION}.${OS}.${ARCH}/" Makefile
 			sed -i "/^INSTALL/s/dev-lang\.perl-modules\.doc\.${PERL_VERSION}\.$OS\.$ARCH/${PKG}.doc.${PVR}.perl${PERL_VERSION}.${OS}.${ARCH}/" Makefile
 			sed -i "/^INSTALL/s/dev-lang\.perl\.core\.${PERL_VERSION}\.$OS\.$ARCH/${PKG}.mod.${PVR}.perl${PERL_VERSION}.${OS}.${ARCH}/" Makefile
@@ -24,7 +24,7 @@ perlsetup() {
 			make
 			make install DESTDIR="${D}"
 		elif [ -f Build.PL ]; then
-			"/pkg/main/dev-lang.perl.core.${PERL_VERSION}/bin/perl" Build.PL "$@"
+			"/pkg/main/dev-lang.perl.core.${PERL_VERSION}.${OS}.${ARCH}/bin/perl" Build.PL "$@"
 			./Build
 			./Build install
 		else
