@@ -8,7 +8,8 @@ cd "${T}"
 
 importpkg lcms2
 
-domeson
+# old vapigen chokes on current gir doc:format; docs need python typogrify
+domeson -Denable-vapi=false -Dwith-docs=false -Dgi-docgen=disabled
 
 ninja
 DESTDIR="${D}" ninja install
