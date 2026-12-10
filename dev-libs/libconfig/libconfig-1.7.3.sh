@@ -10,6 +10,9 @@ autoreconf
 
 cd "${T}"
 
+# generated parser uses K&R-style prototypes, invalid in C23 (gcc 15 default)
+export CFLAGS="${CFLAGS} -std=gnu17"
+
 doconf
 
 make
