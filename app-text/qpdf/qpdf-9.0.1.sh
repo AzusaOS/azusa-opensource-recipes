@@ -6,6 +6,8 @@ acheck
 
 cd "${P}"
 
+importpkg media-libs/libjpeg-turbo sys-libs/zlib
+
 doconf --disable-static
 
 make
