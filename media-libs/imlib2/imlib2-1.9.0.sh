@@ -13,7 +13,7 @@ CONFOPTS=(
 	--with-bz2
 	--with-gif
 	--with-jpeg
-	#--with-id3
+	--without-id3
 	--with-png
 	--with-x-shm-fd
 	--enable-static
