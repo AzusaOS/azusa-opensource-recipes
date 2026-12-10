@@ -19,9 +19,6 @@ for APKG_ARCH in $APKG_ARCHES; do
 			ARCH=arm64
 			;;
 	esac
-	PVRF="${PVR}.${OS}.${ARCH}"
-	PVF="${PV}.${OS}.${ARCH}"
-
 	# release tarball has no top-level directory, so extract it manually
 	S="${WORKDIR}/${P}-${APKG_ARCH}"
 	rm -rf "${S}" "${D}"
@@ -29,6 +26,17 @@ for APKG_ARCH in $APKG_ARCHES; do
 	tar xf "${WORKDIR}/${PN}-v${PV}-linux-${APKG_ARCH}.tar.gz" -C "${S}" || die
 
 	cd "${S}"
+
+	# apkg packages are versioned by the build timestamp baked into the binary
+	# (commit based, so identical across arches), not by the upstream version
+	# (eg. /pkg/main/azusa.apkg.core.20241208091233.linux.amd64)
+	if [ -z "$APKG_TS" ]; then
+		APKG_TS="$(LC_ALL=C tr -cs '[:print:]' '\n' <apkg | grep -xE '20[0-9]{12}')" || die "build timestamp not found in apkg binary"
+		[ "$(echo "$APKG_TS" | wc -l)" = 1 ] || die "multiple timestamps found in apkg binary: $APKG_TS"
+	fi
+	PVRF="${APKG_TS}.${OS}.${ARCH}"
+	PVF="${APKG_TS}.${OS}.${ARCH}"
+
 	mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/bin" "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}"
 	install -m 755 apkg apkg-convert apkg-index "${D}/pkg/main/${PKG}.core.${PVRF}/bin/" || die
 	install -m 644 README.md LICENSE "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}/" || die
