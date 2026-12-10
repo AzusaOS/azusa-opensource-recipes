@@ -6,6 +6,9 @@ acheck
 
 cd "${T}"
 
+# gcc 15 no longer pulls these in transitively
+export CXXFLAGS="${CXXFLAGS} -O2 -include cstdint -include algorithm"
+
 importpkg dev-libs/boost
 
 doconf --disable-werror --disable-static
