@@ -6,7 +6,7 @@ acheck
 
 cd "${T}"
 
-importpkg dev-libs/gmp media-sound/gsm media-sound/lame theora media-libs/xvid libgcrypt libmodplug icu-uc media-video/avisynth dev-util/nvidia-cuda-toolkit media-libs/nv-codec-headers
+importpkg dev-libs/gmp media-sound/gsm media-sound/lame theora media-libs/xvid libgcrypt libmodplug icu-uc media-video/avisynth dev-util/nvidia-cuda-toolkit:13 media-libs/nv-codec-headers
 
 callconf --prefix=/pkg/main/${PKG}.core.${PVRF} \
 	--libdir=/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX \
@@ -16,9 +16,9 @@ callconf --prefix=/pkg/main/${PKG}.core.${PVRF} \
 	--enable-avisynth --enable-gmp --enable-version3 --enable-gcrypt --enable-openssl --enable-libgsm --enable-libmp3lame --enable-libmodplug \
 	--enable-libopencv --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libxvid \
 	--enable-libxml2 --enable-libx265 --enable-libfreetype \
-	--enable-cuvid --enable-libnpp --enable-ffnvcodec --enable-vaapi --enable-cuda-nvcc \
+	--enable-cuvid --enable-ffnvcodec --enable-vaapi --enable-cuda-nvcc \
 	--enable-libdav1d \
-	--nvcc=/pkg/main/dev-util.nvidia-cuda-toolkit.core/bin/nvcc --nvccflags='-gencode arch=compute_80,code=sm_80 -O2 --compiler-bindir /pkg/main/sys-devel.gcc.core.12/bin/ -I /pkg/main/dev-util.nvidia-cuda-toolkit.dev/include' --enable-libnpp --enable-nvenc
+	--nvcc=/pkg/main/dev-util.nvidia-cuda-toolkit.core.13/bin/nvcc --nvccflags='-gencode arch=compute_80,code=sm_80 -O2 --compiler-bindir /pkg/main/sys-devel.gcc.core.14/bin/ -I /pkg/main/dev-util.nvidia-cuda-toolkit.dev.13/include' --enable-nvenc
 #--enable-libass --enable-libbluray --enable-libdrm --enable-libkvazaar --enable-libxavs --enable-libxavs2
 ## --enable-librav1e fails because rust
 
