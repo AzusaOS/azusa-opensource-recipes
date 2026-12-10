@@ -6,7 +6,10 @@ acheck
 
 cd "${T}"
 
-doconf
+importpkg dev-libs/libassuan
+
+# vala off: old vapigen chokes on current gir doc:format
+doconf --disable-vala
 
 make
 make install DESTDIR="${D}"
