@@ -8,6 +8,6 @@ cd "${T}"
 
 importpkg app-text/aspell zlib
 
-domeson
+domeson -Dvapi=false
 
 finalize
