@@ -28,6 +28,9 @@ fi
 
 # make pkg-config use our libs
 export PKG_CONFIG_LIBDIR=/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/pkgconfig
+# CMake 4 dropped compatibility with cmake_minimum_required(VERSION < 3.5),
+# which many older projects still declare; ignored by CMake 3.x
+export CMAKE_POLICY_VERSION_MINIMUM=3.5
 export XDG_DATA_DIRS="/usr/share"
 
 if [ -w /build/ ]; then
