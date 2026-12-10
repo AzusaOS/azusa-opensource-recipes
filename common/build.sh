@@ -36,8 +36,10 @@ rsync -a "$AZUSA_RECIPES_ROOT"/ "$tmp_dir/root/azusa-opensource-recipes/"
 
 echo "Build..."
 
-# packages are written straight to the host $APKG_OUT (bound at /tmp/apkg) and,
-# thanks to the uid mapping, already owned by the invoking user - so there is no
-# post-build move or chown to do.
+# packages are written to the per-build staging dir (bound at /tmp/apkg) and,
+# thanks to the uid mapping, already owned by the invoking user. They are moved
+# to $APKG_OUT only once the build succeeded (set -e stops us on failure).
 run_in_sandbox --chdir "/root/azusa-opensource-recipes/${PKG_DIR}" \
 	/bin/bash -c "dbus-uuidgen --ensure=/etc/machine-id 2>/dev/null || true; exec ./${PKG_SCRIPT}"
+
+publish_staged

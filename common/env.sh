@@ -83,7 +83,24 @@ mkdir -p "$tmp_dir/pkg/main" "$tmp_dir/build" "$tmp_dir/run" \
 
 # host directory that receives the built .squashfs packages
 APKG_OUT="${APKG_OUT:-/tmp/apkg}"
-mkdir -p "$APKG_OUT"
+
+# The sandbox writes packages to a staging dir private to this build (bound at
+# /tmp/apkg inside), and publish_staged moves them to $APKG_OUT afterwards.
+# Publishing/syncing deletes $APKG_OUT; binding it directly meant a sync during a
+# build left the sandbox pointing at a deleted directory and mksquashfs failed.
+APKG_STAGE="$tmp_dir/.apkg-stage"
+mkdir -p "$APKG_STAGE"
+
+# publish_staged: move packages built in this sandbox to $APKG_OUT
+publish_staged() {
+	local f
+	for f in "$APKG_STAGE"/*; do
+		[ -e "$f" ] || continue
+		mkdir -p "$APKG_OUT"
+		mv -f "$f" "$APKG_OUT"/
+		echo "Output: $APKG_OUT/$(basename "$f")"
+	done
+}
 
 cleanuptmp() {
 	echo "Cleaning up $tmp_dir"
@@ -107,7 +124,8 @@ trap cleanuptmp EXIT
 # this namespace (no --unshare-user) to set up the overlay, /dev, /proc, etc.
 #
 # Because in-namespace root maps back to the invoking user, packages written to
-# /tmp/apkg come back owned by that user, so no post-build chown is needed.
+# /tmp/apkg (the staging dir) come back owned by that user, so no post-build
+# chown is needed.
 # Requires /etc/subuid + /etc/subgid entries for the invoking user. When invoked
 # as real root, the namespace step is skipped (USERNS_CMD is empty) and bwrap
 # runs with root's own privileges.
@@ -120,6 +138,6 @@ run_in_sandbox() {
 		--overlay "$tmp_dir/.pkg-main-rw" "$tmp_dir/.pkg-main-work" /pkg/main \
 		--bind "$tmp_dir/.pkg-main-rw" /.pkg-main-rw \
 		--dev /dev --proc /proc \
-		--tmpfs /tmp --bind "$APKG_OUT" /tmp/apkg \
+		--tmpfs /tmp --bind "$APKG_STAGE" /tmp/apkg \
 		"$@"
 }
