@@ -34,7 +34,7 @@ export LDFLAGS="${LDFLAGS} -L${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX"
 pythonsetup
 
 # because we use icu with libxml2, we need to add the include path to icu in cflags, or dependencies will not build
-ICU_PATH=`realpath /pkg/main/dev-libs.icu.dev/include`
+ICU_PATH=`realpath /pkg/main/dev-libs.icu.dev.${OS}.${ARCH}/include`
 echo "Adding ICU path $ICU_PATH"
 echo " -> fixing libxml-2.0.pc"
 sed -i -re "s#^Cflags:(.*)#Cflags:\\1 -I${ICU_PATH}#" "${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig/libxml-2.0.pc"

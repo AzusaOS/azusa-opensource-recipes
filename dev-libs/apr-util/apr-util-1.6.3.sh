@@ -8,7 +8,7 @@ cd "${T}"
 
 importpkg sys-libs/libxcrypt
 
-doconf --with-apr=`realpath /pkg/main/dev-libs.apr.core` --with-expat=`realpath /pkg/main/dev-libs.expat.dev`
+doconf --with-apr=`realpath /pkg/main/dev-libs.apr.core.${OS}.${ARCH}` --with-expat=`realpath /pkg/main/dev-libs.expat.dev.${OS}.${ARCH}`
 
 make
 make install DESTDIR="${D}"

@@ -9,7 +9,7 @@ cd "${T}"
 importpkg openssl
 
 # configure & build
-doconf --with-ssl=openssl --with-libssl-prefix=`realpath /pkg/main/dev-libs.openssl.dev/`
+doconf --with-ssl=openssl --with-libssl-prefix=`realpath /pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}/`
 
 make
 make install DESTDIR="${D}"

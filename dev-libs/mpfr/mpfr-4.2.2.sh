@@ -7,7 +7,7 @@ acheck
 cd "${T}"
 
 # configure & build
-doconf --disable-static --enable-thread-safe --with-gmp=`realpath /pkg/main/dev-libs.gmp.dev`
+doconf --disable-static --enable-thread-safe --with-gmp=`realpath /pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}`
 
 make
 make install DESTDIR="${D}"
