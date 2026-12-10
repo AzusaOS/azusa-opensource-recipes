@@ -5,6 +5,8 @@ get https://downloads.sourceforge.net/iodbc/${P}.tar.gz
 
 cd "${T}"
 
+export CFLAGS="${CFLAGS} -std=gnu17"
+
 doconf --with-iodbc-inidir=/etc/iodbc --disable-libodbc --disable-static
 
 make
