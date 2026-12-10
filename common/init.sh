@@ -597,9 +597,10 @@ importpkg() {
 				export LIBRARY_PATH="$LIBRARY_PATH:${foo}/lib$LIB_SUFFIX/$CHOST"
 				export LIBRARY_PATH="${LIBRARY_PATH/:}"
 			fi
+			# prepend: explicitly imported packages must win over the
+			# version-pinned .pc links of the azusa.symlinks snapshot
 			if [ -d "${foo}/share/pkgconfig" ]; then
-				export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:${foo}/share/pkgconfig"
-				export PKG_CONFIG_PATH="${PKG_CONFIG_PATH/:}"
+				export PKG_CONFIG_PATH="${foo}/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 			fi
 		elif [[ $foo == */* ]]; then
 			local vers=""
@@ -615,8 +616,15 @@ importpkg() {
 				export CMAKE_SYSTEM_INCLUDE_PATH="${CMAKE_SYSTEM_INCLUDE_PATH};/pkg/main/${foo/\//.}.dev${vers}/include"
 				export C_INCLUDE_PATH="$C_INCLUDE_PATH:/pkg/main/${foo/\//.}.dev${vers}/include"
 			fi
+			# prepend: explicitly imported (or :version pinned) packages must
+			# win over the version-pinned .pc links of azusa.symlinks
+			if [ -d "/pkg/main/${foo/\//.}.dev${vers}/pkgconfig" ]; then
+				export PKG_CONFIG_PATH="/pkg/main/${foo/\//.}.dev${vers}/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+			fi
 			if [ -d "/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX" ]; then
-				export LDFLAGS="$LDFLAGS -L/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX"
+				# -rpath-link: let ld resolve indirect deps (DT_NEEDED of other
+				# libs) here too, not from the azusa.symlinks snapshot
+				export LDFLAGS="$LDFLAGS -L/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX -Wl,-rpath-link,/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX"
 				export CMAKE_SYSTEM_LIBRARY_PATH="${CMAKE_SYSTEM_LIBRARY_PATH};/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX"
 				export RUSTFLAGS="${RUSTFLAGS} -L/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX"
 				export LIBRARY_PATH="$LIBRARY_PATH:/pkg/main/${foo/\//.}.libs${vers}/lib$LIB_SUFFIX"
