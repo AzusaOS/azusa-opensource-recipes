@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://downloads.sourceforge.net/bogofilter/${P}.tar.gz
+get https://downloads.sourceforge.net/bogofilter/${P}.tar.xz
 acheck
 
 cd "${T}"
