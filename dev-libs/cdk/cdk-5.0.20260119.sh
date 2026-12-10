@@ -11,6 +11,8 @@ importpkg sys-libs/ncurses
 
 cd "${T}"
 
+importpkg sys-libs/ncurses
+
 doconflight --disable-rpath-hack --with-shared --with-pkg-config --with-ncursesw
 
 make
