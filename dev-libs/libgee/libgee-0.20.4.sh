@@ -6,6 +6,9 @@ acheck
 
 cd "${T}"
 
+# gcc 14+ made incompatible pointer types errors
+export CFLAGS="${CFLAGS} -O2 -fpermissive"
+
 doconf --enable-introspection VALAC="$(type -P false)"
 
 make
