@@ -13,7 +13,7 @@ cd "${T}"
 importpkg dev-libs/boost
 
 # TODO docbook-to-man required for --with-man
-doconf --program-suffix=-${PV%.*} --disable-werror --without-man --disable-static --enable-client
+doconf --with-boost="/pkg/main/dev-libs.boost.dev.${OS}.${ARCH}" --program-suffix=-${PV%.*} --disable-werror --without-man --disable-static --enable-client
 
 make -j"$NPROC"
 make install DESTDIR="${D}"
