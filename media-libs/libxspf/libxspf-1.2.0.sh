@@ -8,6 +8,10 @@ cd "${S}"
 
 apatch "${FILESDIR}/${P}"-*.patch
 
+# bundled 2012 libtool breaks with current bash; automake dropped dist-lzma
+sed -i 's/dist-lzma//' Makefile.am configure.ac
+aautoreconf
+
 cd "${T}"
 
 importpkg expat dev-libs/uriparser
