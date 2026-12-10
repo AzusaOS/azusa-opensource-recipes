@@ -12,7 +12,7 @@ for PERL_VERSION in $PERL_VERSIONS; do
 
 	# generate path from /pkg/main/dev-lang.perl.mod.${PERL_VERSION}
 
-	MODP="/pkg/main/dev-lang.perl.mod.${PERL_VERSION}"
+	MODP="/pkg/main/dev-lang.perl.mod.${PERL_VERSION}.${OS}.${ARCH}"
 	cp -rsf "$MODP"/* "$TARGET"
 
 	# locate packages
