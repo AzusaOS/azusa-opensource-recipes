@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.jp.debian.org/debian/pool/main/d/${PN}/${P/-/_}.tar.xz
+get https://deb.debian.org/debian/pool/main/d/${PN}/${P/-/_}.tar.xz
 acheck
 
 cd "${T}"

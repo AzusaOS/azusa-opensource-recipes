@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.mr511.de/software/${P}.tar.gz
+get https://fossies.org/linux/misc/old/${P}.tar.gz
 cd "${S}"
 apatch "$FILESDIR/libelf-0.8.13-build.patch"
 aautoreconf

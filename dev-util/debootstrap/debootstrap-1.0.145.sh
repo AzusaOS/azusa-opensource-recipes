@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.jp.debian.org/debian/pool/main/d/${PN}/${PN}_${PV}.tar.gz
+get https://deb.debian.org/debian/pool/main/d/${PN}/${PN}_${PV}.tar.gz
 download https://ftp.jaist.ac.jp/pub/Linux/Gentoo/distfiles/devices.tar.gz
 acheck
 

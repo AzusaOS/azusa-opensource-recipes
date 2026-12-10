@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://${PN}.twibright.com/download/${P}.tar.bz2
+get https://${PN}.twibright.com/download/${P}.tar.bz2
 acheck
 
 cd "${T}"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://webdav.org/neon/${P}.tar.gz
+get https://notroj.github.io/neon/${P}.tar.gz
 acheck
 
 importpkg expat zlib

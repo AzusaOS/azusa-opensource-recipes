@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://downloads.grantlee.org/${P}.tar.gz
+get https://github.com/steveire/grantlee/releases/download/v${PV}/${P}.tar.gz
 
 cd "${P}"
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.mplayerhq.hu/MPlayer/releases/MPlayer-${PV}.tar.xz
+get https://mplayerhq.hu/MPlayer/releases/MPlayer-${PV}.tar.xz
 acheck
 
 cd "MPlayer-${PV}"

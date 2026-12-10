@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.nara.wide.ad.jp/pub/X11/GNOME/sources/vte/${PV:0:4}/${P}.tar.xz
+get https://download.gnome.org/sources/vte/${PV:0:4}/${P}.tar.xz
 acheck
 
 cd "${T}"
