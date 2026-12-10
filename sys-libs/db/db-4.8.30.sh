@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.oracle.com/berkeley-db/${P}.tar.gz
+get https://download.oracle.com/berkeley-db/${P}.tar.gz
 acheck
 
 cd "${P}"

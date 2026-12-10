@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 MY_P="${PN}-III-10.2"
-get http://downloads.xiph.org/releases/cdparanoia/${MY_P}.src.tgz
+get https://downloads.xiph.org/releases/cdparanoia/${MY_P}.src.tgz
 
 cd "${MY_P}"
 

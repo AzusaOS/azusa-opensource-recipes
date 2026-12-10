@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.tsukuba.wide.ad.jp/software/gcc/releases/${P}/${P}.tar.xz
+get https://ftp.tsukuba.wide.ad.jp/software/gcc/releases/${P}/${P}.tar.xz
 acheck
 
 cd "${T}"

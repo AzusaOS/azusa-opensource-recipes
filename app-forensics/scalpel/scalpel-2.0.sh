@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.digitalforensicssolutions.com/Scalpel/${P}.tar.gz
+get https://www.digitalforensicssolutions.com/Scalpel/${P}.tar.gz
 acheck
 
 cd "${P}"

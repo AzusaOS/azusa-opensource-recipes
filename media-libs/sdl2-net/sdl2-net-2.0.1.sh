@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 MY_P=SDL2_net-${PV}
-get http://www.libsdl.org/projects/SDL_net/release/${MY_P}.tar.gz
+get https://www.libsdl.org/projects/SDL_net/release/${MY_P}.tar.gz
 acheck
 
 cd "${T}"

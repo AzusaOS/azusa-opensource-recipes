@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.savannah.nongnu.org/releases/attr/${P}.tar.gz
+get https://download.savannah.nongnu.org/releases/attr/${P}.tar.gz
 acheck
 
 echo "Compiling ${P} ..."

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://hg.openjdk.java.net/jdk-updates/jdk12u/archive/jdk-${PV}.tar.bz2
+get https://hg.openjdk.java.net/jdk-updates/jdk12u/archive/jdk-${PV}.tar.bz2
 
 BOOT_JDK="/pkg/main/dev-java.openjdk.core.${OS}.${ARCH}"
 
@@ -14,7 +14,7 @@ fi
 
 # grab tests
 cd "${CHPATH}/jdk12u-jdk-${PV}"
-get http://anduin.linuxfromscratch.org/BLFS/OpenJDK/OpenJDK-12.0.2/jtreg-4.2-b13-517.tar.gz
+get https://anduin.linuxfromscratch.org/BLFS/OpenJDK/OpenJDK-12.0.2/jtreg-4.2-b13-517.tar.gz
 
 acheck
 

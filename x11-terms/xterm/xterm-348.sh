@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://invisible-mirror.net/archives/${PN}/${P}.tgz
+get https://invisible-mirror.net/archives/${PN}/${P}.tgz
 
 cd "${P}"
 

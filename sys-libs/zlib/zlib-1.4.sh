@@ -1,7 +1,7 @@
 #/bin/sh
 source "../../common/init.sh"
 
-get http://zlib.net/${P}.tar.gz
+get https://zlib.net/${P}.tar.gz
 acheck
 
 cd "${T}"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.libsdl.org/release/SDL2-${PV}.tar.gz
+get https://www.libsdl.org/release/SDL2-${PV}.tar.gz
 acheck
 
 cd "SDL2-${PV}"

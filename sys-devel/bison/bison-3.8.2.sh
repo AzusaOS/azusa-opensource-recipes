@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnu.org/gnu/bison/${P}.tar.xz
+get https://ftp.gnu.org/gnu/bison/${P}.tar.xz
 acheck
 
 cd "${T}"

@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 MY_P="${P/sdl-/SDL_}"
-get http://www.libsdl.org/projects/SDL_ttf/release/${MY_P}.tar.gz
+get https://www.libsdl.org/projects/SDL_ttf/release/${MY_P}.tar.gz
 acheck
 
 importpkg X media-libs/libjpeg-turbo media-libs/tiff

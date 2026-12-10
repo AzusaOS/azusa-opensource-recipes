@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://sourceforge.net/projects/unhide/files/${P}.tgz
+get https://sourceforge.net/projects/unhide/files/${P}.tgz
 acheck
 
 cd "${P}"

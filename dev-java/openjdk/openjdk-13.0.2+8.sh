@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://hg.openjdk.java.net/jdk-updates/jdk13u/archive/jdk-${PV}.tar.bz2
+get https://hg.openjdk.java.net/jdk-updates/jdk13u/archive/jdk-${PV}.tar.bz2
 
 BOOT_JDK="/pkg/main/dev-java.openjdk.core.${OS}.${ARCH}"
 

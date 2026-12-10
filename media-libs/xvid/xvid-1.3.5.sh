@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://downloads.xvid.org/downloads/xvidcore-${PV}.tar.bz2
+get https://downloads.xvid.org/downloads/xvidcore-${PV}.tar.bz2
 
 acheck
 

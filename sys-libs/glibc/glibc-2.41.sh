@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 # fetch xz, compile, build
-get http://ftp.jaist.ac.jp/pub/GNU/libc/${P}.tar.xz
+get https://ftp.jaist.ac.jp/pub/GNU/libc/${P}.tar.xz
 acheck
 
 cd "${T}"

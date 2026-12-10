@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.tortall.net/projects/yasm/releases/${P}.tar.gz
+get https://www.tortall.net/projects/yasm/releases/${P}.tar.gz
 acheck
 
 cd "${T}"

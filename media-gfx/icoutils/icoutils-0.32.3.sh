@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.savannah.nongnu.org/releases/${PN}/${P}.tar.bz2
+get https://download.savannah.nongnu.org/releases/${PN}/${P}.tar.bz2
 acheck
 
 importpkg libpng

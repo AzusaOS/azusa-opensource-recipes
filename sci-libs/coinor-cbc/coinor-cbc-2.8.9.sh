@@ -3,7 +3,7 @@ source "../../common/init.sh"
 
 MYPN=Cbc
 
-get http://www.coin-or.org/download/source/${MYPN}/${MYPN}-${PV}.tgz
+get https://www.coin-or.org/download/source/${MYPN}/${MYPN}-${PV}.tgz
 acheck
 
 cd "${S}"

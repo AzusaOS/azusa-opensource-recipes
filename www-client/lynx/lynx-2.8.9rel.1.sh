@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://invisible-mirror.net/archives/lynx/tarballs/lynx${PV}.tar.bz2
+get https://invisible-mirror.net/archives/lynx/tarballs/lynx${PV}.tar.bz2
 acheck
 
 cd "lynx${PV}"

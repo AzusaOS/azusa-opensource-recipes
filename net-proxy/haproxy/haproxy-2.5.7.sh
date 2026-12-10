@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.haproxy.org/download/${PV%.*}/src/${P}.tar.gz
+get https://www.haproxy.org/download/${PV%.*}/src/${P}.tar.gz
 acheck
 
 cd "${P}"

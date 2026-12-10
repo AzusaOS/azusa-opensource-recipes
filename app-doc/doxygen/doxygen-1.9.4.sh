@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://doxygen.nl/files/${P}.src.tar.gz
+get https://doxygen.nl/files/${P}.src.tar.gz
 acheck
 
 cd "${S}"

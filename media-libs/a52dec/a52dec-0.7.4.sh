@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 inherit libs
 
-get http://liba52.sourceforge.net/files/${P}.tar.gz
+get https://liba52.sourceforge.net/files/${P}.tar.gz
 acheck
 
 cd "${S}"

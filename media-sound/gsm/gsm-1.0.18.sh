@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://deb.debian.org/debian/pool/main/libg/libgsm/libgsm_${PV}.orig.tar.gz
+get https://deb.debian.org/debian/pool/main/libg/libgsm/libgsm_${PV}.orig.tar.gz
 acheck
 
 cd "${S}"

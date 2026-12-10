@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.unbound.net/downloads/${P}.tar.gz
+get https://www.unbound.net/downloads/${P}.tar.gz
 acheck
 
 cd "${T}"

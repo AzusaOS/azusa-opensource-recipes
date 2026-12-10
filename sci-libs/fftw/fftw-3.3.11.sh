@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.fftw.org/${P}.tar.gz
+get https://www.fftw.org/${P}.tar.gz
 acheck
 
 cd "${T}"

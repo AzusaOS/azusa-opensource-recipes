@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.digip.org/jansson/releases/${P}.tar.gz
+get https://www.digip.org/jansson/releases/${P}.tar.gz
 
 cd "${T}"
 

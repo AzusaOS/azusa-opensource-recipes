@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://mj.ucw.cz/download/linux/pci/${P}.tar.gz
+get https://mj.ucw.cz/download/linux/pci/${P}.tar.gz
 acheck
 
 cd "${P}"

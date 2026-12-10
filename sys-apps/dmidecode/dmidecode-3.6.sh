@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.savannah.gnu.org/releases/${PN}/${P}.tar.xz
+get https://download.savannah.gnu.org/releases/${PN}/${P}.tar.xz
 acheck
 
 cd "${P}"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://wgetpaste.zlin.dk/${P}.tar.bz2
+get https://wgetpaste.zlin.dk/${P}.tar.bz2
 acheck
 
 cd "${S}"

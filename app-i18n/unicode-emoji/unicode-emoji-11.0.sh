@@ -5,7 +5,7 @@ mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/share/unicode/emoji"
 cd "${D}/pkg/main/${PKG}.core.${PVRF}/share/unicode/emoji"
 
 for foo in data sequences test variation-sequences zwj-sequences; do
-	get http://www.unicode.org/Public/emoji/${PV}/emoji-${foo}.txt
+	get https://www.unicode.org/Public/emoji/${PV}/emoji-${foo}.txt
 done
 
 archive

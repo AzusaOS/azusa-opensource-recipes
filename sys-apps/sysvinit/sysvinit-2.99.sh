@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.savannah.nongnu.org/releases/sysvinit/${P}.tar.xz
+get https://download.savannah.nongnu.org/releases/sysvinit/${P}.tar.xz
 acheck
 
 cd "${S}"

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://files.portaudio.com/archives/pa_stable_v190700_20210406.tgz
+get https://files.portaudio.com/archives/pa_stable_v190700_20210406.tgz
 
 cd "${S}"
 get https://dev.gentoo.org/~sam/distfiles/${CATEGORY}/${PN}/${P}-audacity.patch.bz2

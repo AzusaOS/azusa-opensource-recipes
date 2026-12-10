@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://opensource.yubico.com/yubico-c/releases/${P}.tar.gz
+get https://opensource.yubico.com/yubico-c/releases/${P}.tar.gz
 acheck
 
 cd "${T}"

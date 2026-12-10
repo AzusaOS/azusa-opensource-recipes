@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://anduin.linuxfromscratch.org/BLFS/bdb/${P}.tar.gz
+get https://anduin.linuxfromscratch.org/BLFS/bdb/${P}.tar.gz
 acheck
 
 cd "${P}"

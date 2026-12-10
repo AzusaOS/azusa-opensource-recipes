@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://files.itstool.org/itstool/${P}.tar.bz2
+get https://files.itstool.org/itstool/${P}.tar.bz2
 acheck
 
 cd "${T}"

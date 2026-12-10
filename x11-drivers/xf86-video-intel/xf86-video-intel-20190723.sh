@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://anduin.linuxfromscratch.org/BLFS/${PN}/${P}.tar.xz
+get https://anduin.linuxfromscratch.org/BLFS/${PN}/${P}.tar.xz
 
 cd "${P}"
 

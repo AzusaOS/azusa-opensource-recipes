@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://download.librdf.org/source/${P}.tar.gz
+get https://download.librdf.org/source/${P}.tar.gz
 acheck
 
 cd "${T}"

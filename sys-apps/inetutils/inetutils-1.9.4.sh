@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.gz
+get https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.gz
 
 cd "${T}"
 

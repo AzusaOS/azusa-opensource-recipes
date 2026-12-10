@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://sourceforge.net/projects/dejavu/files/dejavu/${PV}/dejavu-fonts-ttf-${PV}.tar.bz2
+get https://sourceforge.net/projects/dejavu/files/dejavu/${PV}/dejavu-fonts-ttf-${PV}.tar.bz2
 #get http://sourceforge.net/projects/dejavu/files/dejavu/${PV}/dejavu-fonts-${PV}.tar.bz2
 acheck
 

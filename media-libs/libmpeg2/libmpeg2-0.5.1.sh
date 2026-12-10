@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://libmpeg2.sourceforge.net/files/${P}.tar.gz
+get https://libmpeg2.sourceforge.net/files/${P}.tar.gz
 acheck
 
 cd "${T}"

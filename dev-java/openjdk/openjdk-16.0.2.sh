@@ -28,7 +28,7 @@ fi
 
 # grab tests
 cd "${S}"
-get http://anduin.linuxfromscratch.org/BLFS/OpenJDK/OpenJDK-${PV}/jtreg-4.2.0-tip.tar.gz
+get https://anduin.linuxfromscratch.org/BLFS/OpenJDK/OpenJDK-${PV}/jtreg-4.2.0-tip.tar.gz
 acheck
 
 export CPPFLAGS="${CPPFLAGS} -fno-stack-protector"

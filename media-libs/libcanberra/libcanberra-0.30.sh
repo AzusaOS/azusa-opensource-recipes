@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://0pointer.de/lennart/projects/${PN}/${P}.tar.xz
+get https://0pointer.de/lennart/projects/${PN}/${P}.tar.xz
 acheck
 
 importpkg sys-devel/libtool tdb zlib

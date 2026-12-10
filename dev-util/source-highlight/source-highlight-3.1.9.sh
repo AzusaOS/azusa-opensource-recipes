@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnu.org/pub/gnu/src-highlite/${P}.tar.gz
+get https://ftp.gnu.org/pub/gnu/src-highlite/${P}.tar.gz
 acheck
 
 cd "${T}"

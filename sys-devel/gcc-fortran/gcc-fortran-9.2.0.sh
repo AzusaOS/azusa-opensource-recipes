@@ -4,9 +4,9 @@ source "../../common/init.sh"
 PN=gcc
 P=$PN-$PV
 
-get http://ftp.tsukuba.wide.ad.jp/software/gcc/releases/${P}/${P}.tar.xz
+get https://ftp.tsukuba.wide.ad.jp/software/gcc/releases/${P}/${P}.tar.xz
 cd "${P}"
-get http://distfiles.gentoo.org/distfiles/gcc-9.2.0-patches-5.tar.bz2
+get https://distfiles.gentoo.org/distfiles/gcc-9.2.0-patches-5.tar.bz2
 apatch patch/*.patch
 acheck
 

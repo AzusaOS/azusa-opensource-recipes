@@ -3,7 +3,7 @@ source "../../common/init.sh"
 
 inherit waf
 
-get http://download.drobilla.net/${P}.tar.bz2
+get https://download.drobilla.net/${P}.tar.bz2
 acheck
 
 cd "${T}"

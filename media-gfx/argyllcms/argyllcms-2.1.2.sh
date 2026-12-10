@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 MY_P="Argyll_V${PV}"
-get http://www.argyllcms.com/${MY_P}_src.zip
+get https://www.argyllcms.com/${MY_P}_src.zip
 acheck
 
 importpkg media-libs/tiff media-libs/libjpeg-turbo X

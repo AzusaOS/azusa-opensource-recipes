@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://0pointer.de/lennart/projects/libdaemon/${P}.tar.gz
+get https://0pointer.de/lennart/projects/libdaemon/${P}.tar.gz
 
 cd "${T}"
 

@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.oberhumer.com/opensource/ucl/download/${P}.tar.gz
+get https://www.oberhumer.com/opensource/ucl/download/${P}.tar.gz
 acheck
 
 cd "${T}"

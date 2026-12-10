@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://mirrors.kernel.org/sourceware/lvm2/LVM2.${PV}.tgz
+get https://mirrors.kernel.org/sourceware/lvm2/LVM2.${PV}.tgz
 acheck
 
 cd "${T}"

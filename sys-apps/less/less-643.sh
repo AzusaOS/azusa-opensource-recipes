@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.greenwoodsoftware.com/less/${P}.tar.gz
+get https://www.greenwoodsoftware.com/less/${P}.tar.gz
 acheck
 
 cd "${T}"

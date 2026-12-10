@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnu.org/gnu/${PN}/${P}.tar.bz2
+get https://ftp.gnu.org/gnu/${PN}/${P}.tar.bz2
 acheck
 
 cd "${S}"

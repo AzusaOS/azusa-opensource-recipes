@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.debian.org/debian/pool/main/libp/libpaper/libpaper_${PV}.tar.gz
+get https://ftp.debian.org/debian/pool/main/libp/libpaper/libpaper_${PV}.tar.gz
 acheck
 
 cd "${P}"

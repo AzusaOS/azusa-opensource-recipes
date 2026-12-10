@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnome.org/pub/gnome/sources/vala/${PV%.*}/${P}.tar.xz
+get https://ftp.gnome.org/pub/gnome/sources/vala/${PV%.*}/${P}.tar.xz
 acheck
 
 cd "${T}"

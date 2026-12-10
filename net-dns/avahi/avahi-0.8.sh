@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://avahi.org/download/${P}.tar.gz
+get https://avahi.org/download/${P}.tar.gz
 acheck
 
 cd "${T}"

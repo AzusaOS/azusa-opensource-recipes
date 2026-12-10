@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://cr.yp.to/djbfft/${P}.tar.gz
+get https://cr.yp.to/djbfft/${P}.tar.gz
 acheck
 
 cd "${S}"

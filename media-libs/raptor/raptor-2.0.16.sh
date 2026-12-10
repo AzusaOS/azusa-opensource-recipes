@@ -4,7 +4,7 @@ source "../../common/init.sh"
 MY_PN=${PN}2
 MY_P=${MY_PN}-${PV}
 
-get http://download.librdf.org/source/${MY_P}.tar.gz
+get https://download.librdf.org/source/${MY_P}.tar.gz
 acheck
 
 # xmlEntity.checked was removed in libxml2 2.11

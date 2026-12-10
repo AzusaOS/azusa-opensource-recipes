@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://prdownloads.sourceforge.net/mac-robber/${P}.tar.gz
+get https://prdownloads.sourceforge.net/mac-robber/${P}.tar.gz
 acheck
 
 cd "${P}"

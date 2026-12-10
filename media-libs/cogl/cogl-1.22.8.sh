@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://ftp.gnome.org/pub/gnome/sources/cogl/1.22/${P}.tar.xz
+get https://ftp.gnome.org/pub/gnome/sources/cogl/1.22/${P}.tar.xz
 acheck
 
 cd "${S}"

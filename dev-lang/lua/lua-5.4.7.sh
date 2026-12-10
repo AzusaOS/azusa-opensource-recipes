@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://www.lua.org/ftp/${P}.tar.gz
+get https://www.lua.org/ftp/${P}.tar.gz
 acheck
 
 cd "${P}"
