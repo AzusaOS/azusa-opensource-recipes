@@ -8,6 +8,9 @@ acheck
 
 cd "${T}"
 
+# uses TRUE, which ICU only defines on request since ICU 68
+export CXXFLAGS="${CXXFLAGS} -O2 -DU_DEFINE_FALSE_AND_TRUE=1"
+
 importpkg dev-libs/boost app-text/liblangtag
 
 doconf --disable-static --disable-werror --with-tools --with-docs
