@@ -8,6 +8,6 @@ cd "${T}"
 
 importpkg zlib x11-libs/cairo
 
-domeson -Da11y=true -D_systemd=false -Dvapi=true -Dgtk3=true -Dgtk4=false -Dglade=true -Dfribidi=true -Dgir=true
+domeson -Da11y=true -D_systemd=false -Dvapi=false -Dgtk3=true -Dgtk4=false -Dglade=true -Dfribidi=true -Dgir=true
 
 finalize
