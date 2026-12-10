@@ -4,6 +4,9 @@ source "../../common/init.sh"
 get https://bitbucket.org/multicoreware/x265_git/downloads/${PN}_${PV}.tar.gz
 acheck
 
+# json11 misses <cstdint> with newer gcc
+sed -i '1i #include <cstdint>' "${S}"/source/dynamicHDR10/json11/json11.cpp
+
 cd "${T}"
 
 # we add CMAKE_LIBRARY_PATH so cmake can find -ldl

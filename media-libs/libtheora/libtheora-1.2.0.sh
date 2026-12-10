@@ -1,7 +1,11 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://downloads.xiph.org/releases/theora/${P}.tar.bz2
+get https://github.com/xiph/theora/archive/refs/tags/v${PV}.tar.gz ${P}.tar.gz
+acheck
+
+cd "${S}"
+aautoreconf
 
 cd "${T}"
 
