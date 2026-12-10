@@ -5,7 +5,8 @@ get https://github.com/silnrsi/graphite/releases/download/${PV}/${P}.tgz
 
 cd "${P}"
 
-sed -i '/cmptest/d' tests/CMakeLists.txt
+# tests don't build with gcc 15 (missing <cstdint>) and need freetype
+sed -i '/add_subdirectory(tests)/d' CMakeLists.txt
 
 cd "${T}"
 
