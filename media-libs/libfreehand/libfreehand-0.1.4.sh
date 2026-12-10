@@ -6,7 +6,6 @@ acheck
 
 cd "${S}"
 
-apatch $FILESDIR/${P}-*.patch
 
 cd "${T}"
 
