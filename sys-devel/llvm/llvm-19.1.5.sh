@@ -33,8 +33,8 @@ CMAKE_OPTS=(
 
 	# ffi requires extra info to be passed
 	-DLLVM_ENABLE_FFI=ON
-	-DFFI_INCLUDE_DIR=/pkg/main/dev-libs.libffi.dev/include
-	-DFFI_LIBRARY_DIR=/pkg/main/dev-libs.libffi.libs/lib$LIB_SUFFIX
+	-DFFI_INCLUDE_DIR=/pkg/main/dev-libs.libffi.dev.${OS}.${ARCH}/include
+	-DFFI_LIBRARY_DIR=/pkg/main/dev-libs.libffi.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 
 	# enable basic stuff
 	-DLLVM_ENABLE_LIBEDIT=ON

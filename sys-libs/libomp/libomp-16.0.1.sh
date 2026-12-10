@@ -10,6 +10,6 @@ cd "${T}"
 
 # see http://llvm.org/docs/CMake.html
 
-docmake -DCMAKE_MODULE_PATH=/pkg/main/sys-devel.llvm.dev.${PV}/cmake/llvm -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF
+docmake -DCMAKE_MODULE_PATH=/pkg/main/sys-devel.llvm.dev.${PV}.${OS}.${ARCH}/cmake/llvm -DLLVM_INCLUDE_BENCHMARKS=OFF -DLLVM_INCLUDE_TESTS=OFF
 
 finalize

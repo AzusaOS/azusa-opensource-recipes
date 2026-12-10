@@ -38,7 +38,7 @@ OPTS=(
 	-DCMAKE_CXX_STANDARD_LIBRARIES="-ldl"
 	-DCLANG_CONFIG_FILE_SYSTEM_DIR="/pkg/main/${PKG}.core.${PVRF}/config"
 
-	-DDEFAULT_SYSROOT="/pkg/main/sys-libs.glibc.dev"
+	-DDEFAULT_SYSROOT="/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}"
 	-DC_INCLUDE_DIRS="/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include"
 	#-DCLANG_PYTHON_BINDINGS_VERSIONS=""
 
@@ -71,7 +71,7 @@ echo "@clang-common.cfg" >"${D}/pkg/main/${PKG}.core.${PVRF}/config/clang-cpp.cf
 echo "@clang-cxx.cfg" >>"${D}/pkg/main/${PKG}.core.${PVRF}/config/clang-cpp.cfg"
 
 cat >"${D}/pkg/main/${PKG}.core.${PVRF}/config/clang-common.cfg" <<EOF
--L/pkg/main/sys-libs.llvm-libunwind.libs/lib$LIB_SUFFIX
+-L/pkg/main/sys-libs.llvm-libunwind.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 --rtlib=libgcc
 --unwindlib=libgcc
 -fuse-ld=bfd
@@ -84,13 +84,13 @@ cat >"${D}/pkg/main/${PKG}.core.${PVRF}/config/clang-cxx.cfg" <<EOF
 
 # fix clang include path order
 -nostdinc
--isystem /pkg/main/sys-libs.libcxx.dev/include/c++/v1
+-isystem /pkg/main/sys-libs.libcxx.dev.${OS}.${ARCH}/include/c++/v1
 -isystem /pkg/main/sys-libs.glibc.dev.linux.amd64/include
 -isystem /pkg/main/${PKG}.core.${PVRF}/lib64/clang/${PV/.*}/include
 
 # fix libcxx libs include
--L/pkg/main/sys-libs.libcxx.libs/lib$LIB_SUFFIX
--L/pkg/main/sys-libs.libcxxabi.libs/lib$LIB_SUFFIX
+-L/pkg/main/sys-libs.libcxx.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
+-L/pkg/main/sys-libs.libcxxabi.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 -lc++ -lc++abi
 EOF
 

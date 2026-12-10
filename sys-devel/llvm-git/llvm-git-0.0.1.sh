@@ -21,9 +21,9 @@ EOF
 
 cd "${T}"
 
-CC="/pkg/main/sys-devel.llvm-full.data/bin/clang"
-CXX="/pkg/main/sys-devel.llvm-full.data/bin/clang++"
-export PATH="/pkg/main/sys-devel.llvm-full.data/bin:$PATH"
+CC="/pkg/main/sys-devel.llvm-full.data.${OS}.${ARCH}/bin/clang"
+CXX="/pkg/main/sys-devel.llvm-full.data.${OS}.${ARCH}/bin/clang++"
+export PATH="/pkg/main/sys-devel.llvm-full.data.${OS}.${ARCH}/bin:$PATH"
 
 LLVM_VERSION=20.0.0
 

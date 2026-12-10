@@ -7,7 +7,7 @@ acheck
 importpkg zlib dev-libs/elfutils dev-libs/isl dev-libs/mpfr dev-libs/gmp
 
 # default libpath should include glibc path so gcc can find -lc
-export LIB_PATH=/lib:/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX:/pkg/main/sys-libs.glibc.libs/lib$LIB_SUFFIX
+export LIB_PATH=/lib:/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX:/pkg/main/sys-libs.glibc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 #export C_INCLUDE_PATH=
 
 cd "${T}"
@@ -18,7 +18,7 @@ CONFOPTS=(
 	--enable-shared
 	--enable-64-bit-bfd
 	--with-system-zlib
-	--with-sysroot=/pkg/main/sys-libs.glibc.dev
+	--with-sysroot=/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}
 	--with-gcc-major-version-only
 	--enable-deterministic-archives
 )

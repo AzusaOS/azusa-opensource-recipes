@@ -8,7 +8,7 @@ importpkg libcrypt sys-kernel/linux
 
 cd "${T}"
 
-doconf --with-capability_header=/pkg/main/azusa.symlinks.core/full/include/linux/capability.h
+doconf --with-capability_header=/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/include/linux/capability.h
 
 make
 make install DESTDIR="${D}"

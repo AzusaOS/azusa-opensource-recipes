@@ -15,6 +15,6 @@ cd "${T}"
 importpkg sys-apps/keyutils sys-apps/util-linux dev-libs/json-c dev-libs/iniparser
 
 # TODO fix asciidoc
-domeson -Drootprefix="/" -Dasciidoctor=disabled -Dsystemd=disabled -Diniparserdir=/pkg/main/dev-libs.iniparser.dev/include
+domeson -Drootprefix="/" -Dasciidoctor=disabled -Dsystemd=disabled -Diniparserdir=/pkg/main/dev-libs.iniparser.dev.${OS}.${ARCH}/include
 
 finalize

@@ -11,10 +11,10 @@ apatch "$FILESDIR/llvm-toolchain-override.patch"
 
 cd "${T}"
 
-importpkg libxml-2.0 icu-uc sci-mathematics/z3 zlib sys-libs/llvm-libunwind sys-libs/libcxx sys-libs/libcxxabi app-arch/xz sys-libs/ncurses dev-lang/lua sys-libs/libxcrypt /pkg/main/sys-devel.llvm-bootstrap.data
+importpkg libxml-2.0 icu-uc sci-mathematics/z3 zlib sys-libs/llvm-libunwind sys-libs/libcxx sys-libs/libcxxabi app-arch/xz sys-libs/ncurses dev-lang/lua sys-libs/libxcrypt /pkg/main/sys-devel.llvm-bootstrap.data.${OS}.${ARCH}
 
 # Ensure libraries are available from bootstrap for unwinding
-export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/lib$LIB_SUFFIX/$CHOST"
+export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/$CHOST"
 # -- Could NOT find CursesAndPanel (missing: CURSES_INCLUDE_DIRS CURSES_LIBRARIES PANEL_LIBRARIES) 
 # -- Could NOT find Lua (missing: LUA_LIBRARIES LUA_INCLUDE_DIR) (Required is exact version "5.3")
 
@@ -30,13 +30,13 @@ export CXXFLAGS="${CPPFLAGS} -fPIC"
 
 # Create symbolic links to make sure libgcc_s is found during build
 mkdir -p "${T}/lib$LIB_SUFFIX"
-ln -sf /pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX/libgcc_s.so "${T}/lib$LIB_SUFFIX/libgcc_s.so"
-ln -sf /pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX/libgcc_s.so.1 "${T}/lib$LIB_SUFFIX/libgcc_s.so.1"
+ln -sf /pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/libgcc_s.so "${T}/lib$LIB_SUFFIX/libgcc_s.so"
+ln -sf /pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/libgcc_s.so.1 "${T}/lib$LIB_SUFFIX/libgcc_s.so.1"
 
 # Add library paths for finding libgcc_s
-export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/lib$LIB_SUFFIX/$CHOST:/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX:${T}/lib$LIB_SUFFIX"
-export LDFLAGS="${LDFLAGS} -L/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/lib$LIB_SUFFIX/$CHOST -L/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX -lgcc_s"
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX:${T}/lib$LIB_SUFFIX"
+export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/$CHOST:/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX:${T}/lib$LIB_SUFFIX"
+export LDFLAGS="${LDFLAGS} -L/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/$CHOST -L/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX -lgcc_s"
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX:${T}/lib$LIB_SUFFIX"
 
 # make sure previous config doesn't cause issues
 rm -fr /pkg/main/${PKG}.data.${PVRF}/config
@@ -60,9 +60,9 @@ CMAKE_OPTS=(
 	
 	# Specify libraries for runtime linking
 	-DLIBCXX_CXX_ABI="libcxxabi"
-	-DLIBCXX_CXX_ABI_INCLUDE_PATHS="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}/include/c++/v1"
-	-DCMAKE_EXE_LINKER_FLAGS="-L/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX -lgcc_s"
-	-DCMAKE_SHARED_LINKER_FLAGS="-L/pkg/main/sys-devel.gcc.libs/lib$LIB_SUFFIX -lgcc_s"
+	-DLIBCXX_CXX_ABI_INCLUDE_PATHS="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/include/c++/v1"
+	-DCMAKE_EXE_LINKER_FLAGS="-L/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX -lgcc_s"
+	-DCMAKE_SHARED_LINKER_FLAGS="-L/pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX -lgcc_s"
 
 	# saves a lot of space
 	-DLLVM_BUILD_LLVM_DYLIB=ON

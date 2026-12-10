@@ -11,8 +11,8 @@ export SED=sed
 # make sure gcc can find stuff like -lz
 importpkg zlib libcrypt libzstd dev-util/systemtap sys-libs/libxcrypt
 
-if [ -f /pkg/main/sys-devel.gcc.core/bin/cpp ]; then
-	export CPP=/pkg/main/sys-devel.gcc.core/bin/cpp
+if [ -f /pkg/main/sys-devel.gcc.core.${OS}.${ARCH}/bin/cpp ]; then
+	export CPP=/pkg/main/sys-devel.gcc.core.${OS}.${ARCH}/bin/cpp
 fi
 
 # languages:

@@ -132,8 +132,8 @@ for foo in /pkg/main/sys-kernel.linux.dev/include/*; do
 done
 
 # c++ includes from gcc + libs
-ln -snfv /pkg/main/sys-devel.gcc.dev/include/c++ "${D}/pkg/main/${PKG}.dev.${PVRF}/include/"
-ln -snfvT /pkg/main/sys-devel.gcc.libs/lib64/libstdc++.so "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/libstdc++.so"
+ln -snfv /pkg/main/sys-devel.gcc.dev.${OS}.${ARCH}/include/c++ "${D}/pkg/main/${PKG}.dev.${PVRF}/include/"
+ln -snfvT /pkg/main/sys-devel.gcc.libs.${OS}.${ARCH}/lib64/libstdc++.so "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/libstdc++.so"
 
 # add link to ld.so.conf and ld.so.cache since binutils will be looking for it here
 mkdir "${D}/pkg/main/${PKG}.dev.${PVRF}/etc"
@@ -149,11 +149,11 @@ rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}"
 ln -snfT /pkg "${D}/pkg/main/${PKG}.dev.${PVRF}/pkg"
 
 # symlink share/zoneinfo to /pkg/main/sys-libs.timezone-data.core
-ln -snfT /pkg/main/sys-libs.timezone-data.core "${D}/pkg/main/${PKG}.core.${PVRF}/share/zoneinfo"
+ln -snfT /pkg/main/sys-libs.timezone-data.core.${OS}.${ARCH} "${D}/pkg/main/${PKG}.core.${PVRF}/share/zoneinfo"
 
 # this is to make clang happy
 mkdir -p "${D}/pkg/main/${PKG}.dev.${PVRF}/etc/env.d"
-ln -sT /pkg/main/sys-devel.gcc-config.core/gcc-config "${D}/pkg/main/${PKG}.dev.${PVRF}/etc/env.d/gcc"
+ln -sT /pkg/main/sys-devel.gcc-config.core.${OS}.${ARCH}/gcc-config "${D}/pkg/main/${PKG}.dev.${PVRF}/etc/env.d/gcc"
 
 if [ "$ARCH" == "amd64" ]; then
 	# if building on amd64, add symlinks to 386 versions of stubs & libnames

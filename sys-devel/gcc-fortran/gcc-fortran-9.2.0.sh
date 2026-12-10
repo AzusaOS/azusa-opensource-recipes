@@ -25,10 +25,10 @@ callconf --prefix=/pkg/main/${PKG}.core.${PVRF} --infodir=/pkg/main/${PKG}.doc.$
 --libdir=/pkg/main/${PKG}.dev.${PVRF}/lib$LIB_SUFFIX --with-slibdir=/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX \
 --with-gcc-major-version-only \
 --enable-languages=fortran --disable-multilib --disable-bootstrap --disable-libmpx --with-system-zlib \
---with-mpfr-include=`realpath /pkg/main/dev-libs.mpfr.dev/include` --with-mpfr-lib=`realpath /pkg/main/dev-libs.mpfr.libs/lib$LIB_SUFFIX` \
---with-mpc-include=`realpath /pkg/main/dev-libs.mpc.dev/include` --with-mpc-lib=`realpath /pkg/main/dev-libs.mpc.libs/lib$LIB_SUFFIX` \
---with-gmp-include=`realpath /pkg/main/dev-libs.gmp.dev/include` --with-gmp-lib=`realpath /pkg/main/dev-libs.gmp.libs/lib$LIB_SUFFIX` \
---with-isl-include=`realpath /pkg/main/dev-libs.isl.dev/include` --with-isl-lib=`realpath /pkg/main/dev-libs.isl.libs/lib$LIB_SUFFIX`
+--with-mpfr-include=`realpath /pkg/main/dev-libs.mpfr.dev.${OS}.${ARCH}/include` --with-mpfr-lib=`realpath /pkg/main/dev-libs.mpfr.libs.${OS}.${ARCH}/lib$LIB_SUFFIX` \
+--with-mpc-include=`realpath /pkg/main/dev-libs.mpc.dev.${OS}.${ARCH}/include` --with-mpc-lib=`realpath /pkg/main/dev-libs.mpc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX` \
+--with-gmp-include=`realpath /pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}/include` --with-gmp-lib=`realpath /pkg/main/dev-libs.gmp.libs.${OS}.${ARCH}/lib$LIB_SUFFIX` \
+--with-isl-include=`realpath /pkg/main/dev-libs.isl.dev.${OS}.${ARCH}/include` --with-isl-lib=`realpath /pkg/main/dev-libs.isl.libs.${OS}.${ARCH}/lib$LIB_SUFFIX`
 
 make
 make install DESTDIR="${D}"

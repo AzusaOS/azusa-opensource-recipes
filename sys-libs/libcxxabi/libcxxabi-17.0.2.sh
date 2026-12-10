@@ -24,7 +24,7 @@ CMAKE_OPTS=(
 	-DLIBCXXABI_USE_COMPILER_RT=ON
 
 	# pass path for libunwind
-	-DLIBCXXABI_LIBUNWIND_INCLUDES=/pkg/main/sys-libs.llvm-libunwind.dev.${PV}/include
+	-DLIBCXXABI_LIBUNWIND_INCLUDES=/pkg/main/sys-libs.llvm-libunwind.dev.${PV}.${OS}.${ARCH}/include
 
 	-DLIBCXX_LIBDIR_SUFFIX=
 	-DLIBCXX_ENABLE_SHARED=ON

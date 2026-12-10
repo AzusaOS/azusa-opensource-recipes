@@ -21,7 +21,7 @@ importpkg libxml-2.0 icu-uc sci-mathematics/z3 zlib dev-libs/libedit sys-libs/li
 # echo -e '#include <iostream>\nint main() { std::cout << "hello world" << std::endl; return 0; }' | /pkg/main/sys-devel.llvm-bootstrap.data/bin/clang++ -x c++ -o test -
 
 # ensure -lc++ can be found
-export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data/lib$LIB_SUFFIX/$CHOST"
+export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${OS}.${ARCH}/lib$LIB_SUFFIX/$CHOST"
 
 # somehow, clang fails to find the system includes at some point
 #export CPPFLAGS="${CPPFLAGS} -isystem /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include"
@@ -71,7 +71,7 @@ CMAKE_OPTS=(
 	#-DCLANG_DEFAULT_UNWINDLIB="libunwind"
 
 	-DCLANG_CONFIG_FILE_SYSTEM_DIR="/pkg/main/${PKG}.data.${PVRF}/config"
-	-DGCC_INSTALL_PREFIX="/pkg/main/sys-devel.gcc.dev"
+	-DGCC_INSTALL_PREFIX="/pkg/main/sys-devel.gcc.dev.${OS}.${ARCH}"
 	#-DC_INCLUDE_DIRS="/pkg/main/sys-libs.glibc.dev.linux.amd64/include"
 
 	# ensure DEFAULT_SYSROOT is passed to the subsequent clang

@@ -13,12 +13,12 @@ export CPPFLAGS="${CPPFLAGS} --stdlib=libstdc++"
 cd "${S}"
 
 # fix openenclave build
-cp /pkg/main/dev-libs.openssl.core/etc/ssl/*.* /etc/ssl
+cp /pkg/main/dev-libs.openssl.core.${OS}.${ARCH}/etc/ssl/*.* /etc/ssl
 #sed -i '9i -DCRYPTO_LIB=/pkg/main/dev-libs.openssl.libs/lib64/libcrypto.so' 3rdparty/openenclave/CMakeLists.txt
 #sed -i '9i -DDL_LIB=/pkg/main/sys-libs.glibc.libs/lib64/libdl.so.2' 3rdparty/openenclave/CMakeLists.txt
 sed -i '9i -DLIB_SUFFIX=' 3rdparty/openenclave/CMakeLists.txt
-grep -rn 'find_library(CRYPTO_LIB NAMES crypto)' | cut -d: -f1 | xargs sed -i -e 's#find_library(CRYPTO_LIB NAMES crypto)#find_library(CRYPTO_LIB NAMES crypto PATHS /pkg/main/dev-libs.openssl.libs/lib64)#'
-grep -rn 'find_library(DL_LIB NAMES dl)' . | cut -d: -f1 | xargs sed -i -e 's#find_library(DL_LIB NAMES dl)#find_library(DL_LIB NAMES dl PATHS /pkg/main/sys-libs.glibc.libs/lib64)#'
+grep -rn 'find_library(CRYPTO_LIB NAMES crypto)' | cut -d: -f1 | xargs sed -i -e 's#find_library(CRYPTO_LIB NAMES crypto)#find_library(CRYPTO_LIB NAMES crypto PATHS /pkg/main/dev-libs.openssl.libs.'"${OS}.${ARCH}"'/lib64)#'
+grep -rn 'find_library(DL_LIB NAMES dl)' . | cut -d: -f1 | xargs sed -i -e 's#find_library(DL_LIB NAMES dl)#find_library(DL_LIB NAMES dl PATHS /pkg/main/sys-libs.glibc.libs.'"${OS}.${ARCH}"'/lib64)#'
 
 find . -name CMakeLists.txt -o -name compiler_settings.cmake | xargs sed -i -e 's/-Werror=strict-aliasing//;s/-Werror//'
 
@@ -26,22 +26,22 @@ sed -i '7i #include <sstream>' 3rdparty/ttls/src/test_instances.cc
 
 cd "${T}"
 
-export DART_ROOT=/pkg/main/sys-devel.dart.dev
+export DART_ROOT=/pkg/main/sys-devel.dart.dev.${OS}.${ARCH}
 if [ ! -f /bin/arch ]; then
 	echo -e '#!/bin/sh\nuname -m' >/bin/arch
 	chmod +x /bin/arch
 fi
 
-. /pkg/main/dev-libs.sgx-sdk-bin.dev/environment
-importpkg dev-libs/openssl /pkg/main/sys-devel.llvm-bootstrap.data.11 dev-libs/sgx-dcap
+. /pkg/main/dev-libs.sgx-sdk-bin.dev.${OS}.${ARCH}/environment
+importpkg dev-libs/openssl /pkg/main/sys-devel.llvm-bootstrap.data.11.${OS}.${ARCH} dev-libs/sgx-dcap
 
 # force llvm 11
 
-CLANG_PATH="/pkg/main/sys-devel.llvm-bootstrap.data.11"
+CLANG_PATH="/pkg/main/sys-devel.llvm-bootstrap.data.11.${OS}.${ARCH}"
 # force stdc++ in config
 echo '--gcc-toolchain=/pkg/main/' >> "$CLANG_PATH/config/clang-common.cfg"
 echo '--stdlib=libstdc++' >"$CLANG_PATH/config/clang-cxx.cfg"
-export PATH="/pkg/main/sys-devel.dart.dev/bin:${CLANG_PATH}/bin:$PATH"
+export PATH="/pkg/main/sys-devel.dart.dev.${OS}.${ARCH}/bin:${CLANG_PATH}/bin:$PATH"
 export CC="${CLANG_PATH}/bin/clang"
 export CXX="${CLANG_PATH}/bin/clang++"
 rm -f /bin/clang /bin/clang++ /bin/go

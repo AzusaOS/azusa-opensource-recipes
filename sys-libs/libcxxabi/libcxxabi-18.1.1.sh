@@ -8,8 +8,8 @@ acheck
 
 importpkg sys-libs/llvm-libunwind zlib dev-libs/libffi sys-libs/compiler-rt
 
-export CC=/pkg/main/sys-devel.clang.core/bin/clang
-export CXX=/pkg/main/sys-devel.clang.core/bin/clang++
+export CC=/pkg/main/sys-devel.clang.core.${OS}.${ARCH}/bin/clang
+export CXX=/pkg/main/sys-devel.clang.core.${OS}.${ARCH}/bin/clang++
 
 
 # see http://llvm.org/docs/CMake.html
@@ -23,7 +23,7 @@ CMAKE_OPTS=(
 	-DLIBCXXABI_USE_COMPILER_RT=ON
 
 	# pass path for libunwind
-	-DLIBCXXABI_LIBUNWIND_INCLUDES=/pkg/main/sys-libs.llvm-libunwind.dev.${PV}/include
+	-DLIBCXXABI_LIBUNWIND_INCLUDES=/pkg/main/sys-libs.llvm-libunwind.dev.${PV}.${OS}.${ARCH}/include
 
 	-DLIBCXX_LIBDIR_SUFFIX=
 	-DLIBCXX_ENABLE_SHARED=ON

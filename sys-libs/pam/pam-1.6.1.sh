@@ -8,7 +8,7 @@ importpkg sys-libs/libxcrypt
 
 cd "${T}"
 
-export TIRPC_CFLAGS="-I/pkg/main/net-libs.libtirpc.dev/include/tirpc"
+export TIRPC_CFLAGS="-I/pkg/main/net-libs.libtirpc.dev.${OS}.${ARCH}/include/tirpc"
 
 # configure & build
 doconf --enable-securedir="/pkg/main/${PKG}.libs.${PVRF}/security"
