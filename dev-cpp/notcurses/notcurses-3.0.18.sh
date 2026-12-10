@@ -9,7 +9,7 @@ acheck
 
 cd "${T}"
 
-importpkg dev-libs/libunistring zlib sys-libs/readline sys-libs/gpm app-arch/libdeflate
+importpkg sys-libs/ncurses dev-libs/libunistring zlib sys-libs/readline sys-libs/gpm app-arch/libdeflate
 
 docmake -DUSE_DOCTEST=OFF -DUSE_GPM=ON -DUSE_MULTIMEDIA=ffmpeg -DUSE_PANDOC=OFF -DUSE_QRCODEGEN=OFF -DUSE_STATIC=OFF
 
