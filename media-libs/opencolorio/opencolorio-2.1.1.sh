@@ -4,9 +4,12 @@ source "../../common/init.sh"
 get https://github.com/AcademySoftwareFoundation/OpenColorIO/archive/refs/tags/v${PV}.tar.gz "${P}.tar.gz"
 acheck
 
+# gcc 15: strlen used without <cstring>
+sed -i '1i #include <cstring>' "${S}"/src/OpenColorIO/FileRules.cpp
+
 cd "${T}"
 
-importpkg media-libs/ilmbase dev-cpp/pystring
+importpkg media-libs/ilmbase dev-cpp/pystring dev-libs/expat
 
 CMAKEOPTS=(
 	-DBUILD_SHARED_LIBS=ON
