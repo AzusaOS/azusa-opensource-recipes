@@ -8,7 +8,7 @@ importpkg sys-libs/readline
 
 cd "${S}"
 
-make VERSION=${PV} prefix=/pkg/main/${PKG}.core.${PVRF} XCFLAGS="${CFLAGS}"  XCPPFLAGS="${CPPFLAGS}" shell shared
+make VERSION=${PV} prefix=/pkg/main/${PKG}.core.${PVRF} XCFLAGS="${CFLAGS}"  XCPPFLAGS="${CPPFLAGS}" release
 make DESTDIR="${D}" VERSION=${PV} prefix=/pkg/main/${PKG}.core.${PVRF} libdir="/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" install-shared
 
 finalize
