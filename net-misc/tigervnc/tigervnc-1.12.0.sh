@@ -8,6 +8,6 @@ cd "${T}"
 
 importpkg X x11-libs/fltk media-libs/fontconfig zlib libjpeg sys-libs/pam pixman-1
 
-docmake -DGETTEXT_INCLUDE_DIR=/pkg/main/sys-libs.glibc.dev/include -DFLTK_MATH_LIBRARY=
+docmake -DGETTEXT_INCLUDE_DIR=/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include -DFLTK_MATH_LIBRARY=
 
 finalize

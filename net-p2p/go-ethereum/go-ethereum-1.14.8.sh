@@ -4,7 +4,7 @@ get https://github.com/ethereum/go-ethereum/archive/refs/tags/v${PV}.tar.gz ${P}
 envcheck
 # do not use acheck so we keep networking
 
-export PATH="/pkg/main/dev-lang.go.dev.1.21/bin:$PATH"
+export PATH="/pkg/main/dev-lang.go.dev.1.21.${OS}.${ARCH}/bin:$PATH"
 
 cd "${S}"
 

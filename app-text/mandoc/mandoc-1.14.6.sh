@@ -16,7 +16,7 @@ cat <<-EOF > "configure.local"
 	MANDIR="/pkg/main/${PKG}.doc.${PVRF}/man"
 	INCLUDEDIR="/pkg/main/${PKG}.dev.${PVRF}/include/mandoc"
 	EXAMPLEDIR="/pkg/main/${PKG}.dev.${PVRF}/examples/mandoc"
-	MANPATH_DEFAULT="/pkg/main/azusa.symlinks.core/man:${EPREFIX}/usr/local/man:${EPREFIX}/usr/local/share/man"
+	MANPATH_DEFAULT="/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/man:${EPREFIX}/usr/local/man:${EPREFIX}/usr/local/share/man"
 
 	CFLAGS="${CFLAGS} ${CPPFLAGS}"
 	LDFLAGS="${LDFLAGS}"

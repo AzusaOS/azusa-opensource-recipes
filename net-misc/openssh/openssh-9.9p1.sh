@@ -9,7 +9,7 @@ cd "${T}"
 importpkg zlib sys-libs/pam sys-process/audit
 
 # configure & build
-doconf --sysconfdir=/etc/ssh --with-zlib=/pkg/main/sys-libs.zlib.dev --with-ssl-dir=/pkg/main/dev-libs.openssl.dev --with-audit=linux --with-pam
+doconf --sysconfdir=/etc/ssh --with-zlib=/pkg/main/sys-libs.zlib.dev.${OS}.${ARCH} --with-ssl-dir=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH} --with-audit=linux --with-pam
 # --with-security-key-builtin
 
 make

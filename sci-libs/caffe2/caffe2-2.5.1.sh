@@ -29,9 +29,9 @@ importpkg zlib sys-process/numactl dev-util/nvidia-cuda-toolkit:$CUDA_VERSION de
 cd "${T}"
 
 # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/
-export NVCC_PREPEND_FLAGS="-L/pkg/main/dev-util.nvidia-cuda-toolkit.libs.$CUDA_VERSION/lib$LIB_SUFFIX"
+export NVCC_PREPEND_FLAGS="-L/pkg/main/dev-util.nvidia-cuda-toolkit.libs.$CUDA_VERSION.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-CUDALIB="/pkg/main/dev-util.nvidia-cuda-toolkit.libs.$CUDA_VERSION/lib$LIB_SUFFIX"
+CUDALIB="/pkg/main/dev-util.nvidia-cuda-toolkit.libs.$CUDA_VERSION.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
 cudalib() {
 	# find full name of lib
@@ -40,7 +40,7 @@ cudalib() {
 }
 
 OPTS=(
-	-DCUDA_INCLUDE_DIRS=/pkg/main/dev-util.nvidia-cuda-toolkit.dev.$CUDA_VERSION/include
+	-DCUDA_INCLUDE_DIRS=/pkg/main/dev-util.nvidia-cuda-toolkit.dev.$CUDA_VERSION.${OS}.${ARCH}/include
 	-DCUDA_CUDA_LIB="$CUDALIB/stubs/libcuda.so"
 	-DCUDA_CUDART_LIBRARY="$(cudalib libcudart.so)"
 	-DCUDA_NVRTC_LIB="$(cudalib libnvrtc.so)"
@@ -57,7 +57,7 @@ OPTS=(
 	-DUSE_CUDNN=ON
 	-DUSE_FAST_NVCC=ON
 	-DTORCH_CUDA_ARCH_LIST="7.5 8.0 8.6 8.9 9.0"
-	-DCMAKE_CUDA_FLAGS="--compiler-bindir /pkg/main/sys-devel.gcc.core.$GCC_VERSION/bin"
+	-DCMAKE_CUDA_FLAGS="--compiler-bindir /pkg/main/sys-devel.gcc.core.$GCC_VERSION.${OS}.${ARCH}/bin"
 	-DBUILD_NVFUSER=OFF
 	# -DUSE_DISTRIBUTED=ON # todo tensorpipe
 	-DUSE_DISTRIBUTED=OFF
@@ -89,11 +89,11 @@ OPTS=(
 	-DUSE_UCC=OFF
 	-DUSE_VALGRIND=OFF
 	-DPYBIND11_PYTHON_VERSION="$PYTHON_LATEST"
-	-DPYTHON_EXECUTABLE="/pkg/main/dev-lang.python.core.${PYTHON_LATEST}/bin/python${PYTHON_LATEST%.*}"
+	-DPYTHON_EXECUTABLE="/pkg/main/dev-lang.python.core.${PYTHON_LATEST}.${OS}.${ARCH}/bin/python${PYTHON_LATEST%.*}"
 	-DUSE_ITT=OFF
 	-DBLAS=OpenBLAS
 	-DUSE_SYSTEM_EIGEN_INSTALL=ON
-	-DEigen3_DIR=/pkg/main/dev-cpp.eigen.core/share/eigen3/cmake
+	-DEigen3_DIR=/pkg/main/dev-cpp.eigen.core.${OS}.${ARCH}/share/eigen3/cmake
 	-DUSE_SYSTEM_PTHREADPOOL=ON
 	-DUSE_SYSTEM_FXDIV=ON
 	#-DUSE_SYSTEM_FP16=ON # pytorch cannot use fp16.h outside of /usr/include/fp16.h

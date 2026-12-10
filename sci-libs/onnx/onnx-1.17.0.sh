@@ -15,7 +15,7 @@ importpkg dev-libs/protobuf dev-cpp/abseil-cpp
 #
 # force gcc-$GCC_VERSION
 GCC_VERSION=11.2
-export PATH="/pkg/main/sys-devel.gcc.core.$GCC_VERSION/bin:$PATH"
+export PATH="/pkg/main/sys-devel.gcc.core.$GCC_VERSION.${OS}.${ARCH}/bin:$PATH"
 rm -f /usr/bin/gcc /usr/bin/g++ /usr/bin/nvcc
 
 docmake -DONNX_USE_PROTOBUF_SHARED_LIBS=ON -DBUILD_SHARED_LIBS=ON

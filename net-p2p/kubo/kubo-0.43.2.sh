@@ -6,7 +6,7 @@ fetchgit https://github.com/ipfs/kubo.git v${PV}
 envcheck
 # do not use acheck so we keep networking (go mod download)
 
-export PATH="/pkg/main/dev-lang.go.dev/bin:$PATH"
+export PATH="/pkg/main/dev-lang.go.dev.${OS}.${ARCH}/bin:$PATH"
 
 cd "${S}"
 

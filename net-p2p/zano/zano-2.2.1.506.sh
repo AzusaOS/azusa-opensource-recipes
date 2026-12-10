@@ -17,7 +17,7 @@ cd "${T}"
 
 importpkg dev-libs/boost:1.81 dev-libs/libevent sys-libs/db:4.8 sys-libs/libbacktrace
 
-export BOOST_ROOT=/pkg/main/dev-libs.boost.dev.1.81
+export BOOST_ROOT=/pkg/main/dev-libs.boost.dev.1.81.${OS}.${ARCH}
 
 # boost 1.81's cstdfloat specializes std::numeric_limits<__float128>, which
 # clashes with gcc 15's libstdc++ (which now provides it) -> "redefinition"

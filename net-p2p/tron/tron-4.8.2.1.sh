@@ -28,7 +28,7 @@ install -v -D -m 0644 "$JAR" "$DEST/share/java-tron/FullNode.jar"
 mkdir -pv "$DEST/bin"
 cat >"$DEST/bin/java-tron" <<EOF
 #!/bin/sh
-exec /pkg/main/dev-java.openjdk.core.8/bin/java -jar /pkg/main/${PKG}.core.${PVRF}/share/java-tron/FullNode.jar "\$@"
+exec /pkg/main/dev-java.openjdk.core.8.${OS}.${ARCH}/bin/java -jar /pkg/main/${PKG}.core.${PVRF}/share/java-tron/FullNode.jar "\$@"
 EOF
 chmod -v +x "$DEST/bin/java-tron"
 

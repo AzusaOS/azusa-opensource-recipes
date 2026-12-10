@@ -6,7 +6,7 @@ acheck
 
 cd "lynx${PV}"
 
-doconflight --enable-nested-tables --enable-cgi-links --enable-persistent-cookies --enable-prettysrc --enable-nsl-fork --enable-file-upload --enable-read-eta --enable-color-style --enable-scrollbar --enable-included-msgs --enable-externs --with-zlib --enable-nls --enable-idna --enable-ipv6 --enable-cjk --enable-japanese-utf8 --enable-bzlib --with-ssl=/pkg/main/dev-libs.openssl.dev --with-screen=ncursesw
+doconflight --enable-nested-tables --enable-cgi-links --enable-persistent-cookies --enable-prettysrc --enable-nsl-fork --enable-file-upload --enable-read-eta --enable-color-style --enable-scrollbar --enable-included-msgs --enable-externs --with-zlib --enable-nls --enable-idna --enable-ipv6 --enable-cjk --enable-japanese-utf8 --enable-bzlib --with-ssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH} --with-screen=ncursesw
 
 make -C po -j1
 make

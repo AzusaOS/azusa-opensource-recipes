@@ -33,7 +33,7 @@ mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/libexec"
 mv -v "${D}/pkg/main/${PKG}.core.${PVRF}/bin/ccminer" "${D}/pkg/main/${PKG}.core.${PVRF}/libexec/ccminer"
 cat >"${D}/pkg/main/${PKG}.core.${PVRF}/bin/ccminer" <<'EOF'
 #!/bin/sh
-export LD_PRELOAD=/pkg/main/sys-libs.cudapreload.dev/lib64/cudapreload.so
+export LD_PRELOAD=/pkg/main/sys-libs.cudapreload.dev.linux.amd64/lib64/cudapreload.so
 exec "$(dirname "$0")/../libexec/ccminer" "$@"
 EOF
 chmod +x "${D}/pkg/main/${PKG}.core.${PVRF}/bin/ccminer"

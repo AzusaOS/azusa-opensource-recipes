@@ -10,7 +10,7 @@ acheck
 importpkg zlib dev-libs/elfutils
 
 # default libpath should include glibc path so gcc can find -lc
-export LIB_PATH=/lib:`realpath /pkg/main/sys-libs.glibc.libs/lib$LIB_SUFFIX`
+export LIB_PATH=/lib:`realpath /pkg/main/sys-libs.glibc.libs.${OS}.${ARCH}/lib$LIB_SUFFIX`
 
 cd "${T}"
 

@@ -5,7 +5,7 @@ COMMIT=203af1f604727e13032df1870e3491572e7d6704
 fetchgit https://github.com/darlinghq/darling.git $COMMIT
 acheck
 
-export CPPFLAGS="${CPPFLAGS} -I/pkg/main/sys-libs.libcxxabi.dev/include/c++/v1/"
+export CPPFLAGS="${CPPFLAGS} -I/pkg/main/sys-libs.libcxxabi.dev.${OS}.${ARCH}/include/c++/v1/"
 
 cd "${S}"
 

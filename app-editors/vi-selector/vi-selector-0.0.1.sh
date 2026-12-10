@@ -18,7 +18,7 @@ if [ x"\$EDITOR_VI" != x ]; then
 fi
 
 # fallback to vim
-exec /pkg/main/app-editors.vim.core/bin/vim "\$@"
+exec /pkg/main/app-editors.vim.core.${OS}.${ARCH}/bin/vim "\$@"
 EOF
 
 # make executable

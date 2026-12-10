@@ -9,7 +9,7 @@ envcheck
 
 importpkg dev-libs/libgit2
 
-export PATH="/pkg/main/dev-python.conan.mod/bin:$PATH"
+export PATH="/pkg/main/dev-python.conan.mod.${OS}.${ARCH}/bin:$PATH"
 
 cd "${T}"
 CMAKE_TARGET_ALL=silkworm_capi docmake || /bin/bash -i

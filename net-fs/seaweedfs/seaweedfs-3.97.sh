@@ -7,7 +7,7 @@ envcheck
 
 cd "${S}/weed"
 
-export PATH="$(realpath /pkg/main/dev-lang.go.dev/bin):$PATH"
+export PATH="$(realpath /pkg/main/dev-lang.go.dev.${OS}.${ARCH}/bin):$PATH"
 
 echo -n "Using: "
 go version

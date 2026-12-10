@@ -30,7 +30,7 @@ CMAKE_OPTS=(
 	-DENABLE_OPENGL=ON
 	-DENABLE_WEBGL=ON
 	-DENABLE_BUBBLEWRAP_SANDBOX=ON
-	-DBWRAP_EXECUTABLE="/pkg/main/sys-apps.bubblewrap.core/bin/bwrap" # If bubblewrap[suid] then portage makes it go-r and cmake find_program fails with that
+	-DBWRAP_EXECUTABLE="/pkg/main/sys-apps.bubblewrap.core.${OS}.${ARCH}/bin/bwrap" # If bubblewrap[suid] then portage makes it go-r and cmake find_program fails with that
 	-DCMAKE_BUILD_TYPE=Release
 	-DPORT=GTK
 )

@@ -20,7 +20,7 @@ ln -snfT "${D}/pkg/main/${PKG}.data.symlinks.${PVRF}" /usr/share/fonts # will re
 rm -fr /var/cache/fontconfig
 mkdir /var/cache/fontconfig
 
-"/pkg/main/media-libs.fontconfig.core/bin/fc-cache" --system-only -v
+"/pkg/main/media-libs.fontconfig.core.${OS}.${ARCH}/bin/fc-cache" --system-only -v
 
 # move it
 mkdir -pv "${D}/pkg/main/${PKG}.data.cache.${PVRF}"

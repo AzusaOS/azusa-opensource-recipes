@@ -12,7 +12,7 @@ sed -i "s:ES_PATH_CONF=\"\$ES_HOME\"/config:ES_PATH_CONF=\"/etc/${PN}\":" bin/el
 rmdir logs || die
 
 # tweak elasticsearch-env to use java in /pkg/main/dev-java.openjdk.core
-sed -i -e 's:JAVA=..ES_HOME.*$:JAVA="/pkg/main/dev-java.openjdk.core/bin/java":;s:bundled JDK:Azusa JDK:' bin/elasticsearch-env
+sed -i -e 's:JAVA=..ES_HOME.*$:JAVA="/pkg/main/dev-java.openjdk.core.'"${OS}.${ARCH}"'/bin/java":;s:bundled JDK:Azusa JDK:' bin/elasticsearch-env
 #
 
 cd "${T}"

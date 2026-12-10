@@ -11,13 +11,13 @@ importpkg zlib sys-libs/libcap sys-libs/ncurses sys-libs/readline
 CONFIGURE=(
 	--sysconfdir=/etc
 	--localstatedir=/var
-	--with-openssl=/pkg/main/dev-libs.openssl.dev
-	--with-lmdb=/pkg/main/dev-db.lmdb.dev
+	--with-openssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}
+	--with-lmdb=/pkg/main/dev-db.lmdb.dev.${OS}.${ARCH}
 	--with-libxml2
 	--with-json-c
 	--with-zlib
 	--with-readline="readline"
-	--with-libidn2=/pkg/main/net-dns.libidn2.dev
+	--with-libidn2=/pkg/main/net-dns.libidn2.dev.${OS}.${ARCH}
 )
 
 # bind seems to ignore CPPFLAGS

@@ -3,7 +3,7 @@ source "../../common/init.sh"
 envcheck
 # do not use acheck so we keep networking
 
-export PATH="/pkg/main/dev-lang.go.dev.1.19/bin:$PATH"
+export PATH="/pkg/main/dev-lang.go.dev.1.19.${OS}.${ARCH}/bin:$PATH"
 
 echo -n "Using: "
 go version

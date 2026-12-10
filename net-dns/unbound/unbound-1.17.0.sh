@@ -6,7 +6,7 @@ acheck
 
 cd "${T}"
 
-doconf --sysconfdir=/etc --disable-static --with-pidfile=/var/run/unbound.pid --with-ssl=/pkg/main/dev-libs.openssl.dev --with-libexpat=/pkg/main/dev-libs.expat.dev
+doconf --sysconfdir=/etc --disable-static --with-pidfile=/var/run/unbound.pid --with-ssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH} --with-libexpat=/pkg/main/dev-libs.expat.dev.${OS}.${ARCH}
 
 make
 make install DESTDIR="${D}"

@@ -24,7 +24,7 @@ rmdir logs || die
 mkdir -p extensions # opensearch 2.8.0 bug https://github.com/opensearch-project/OpenSearch/issues/8563
 
 # tweak elasticsearch-env to use java in /pkg/main/dev-java.openjdk.core
-sed -i -e 's:JAVA=..OPENSEARCH_HOME.*$:JAVA="/pkg/main/dev-java.openjdk.core/bin/java":;s:bundled jdk:azusa jdk:' bin/opensearch-env
+sed -i -e 's:JAVA=..OPENSEARCH_HOME.*$:JAVA="/pkg/main/dev-java.openjdk.core.'"${OS}.${ARCH}"'/bin/java":;s:bundled jdk:azusa jdk:' bin/opensearch-env
 #
 
 cd "${T}"

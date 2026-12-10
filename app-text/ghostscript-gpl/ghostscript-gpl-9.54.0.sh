@@ -13,7 +13,7 @@ rm -rf cups/libs freetype jbig2dec lcms2mt jpeg libpng openjpeg zlib tiff openjp
 importpkg zlib libjpeg libpng lcms2 media-libs/jbig2dec
 
 # needs libz ...
-ln -snfv /pkg/main/sys-libs.zlib.libs/lib$LIB_SUFFIX/libz.so* /usr/lib$LIB_SUFFIX/
+ln -snfv /pkg/main/sys-libs.zlib.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/libz.so* /usr/lib$LIB_SUFFIX/
 
 doconf --disable-compile-inits --enable-dynamic --with-system-libtiff
 

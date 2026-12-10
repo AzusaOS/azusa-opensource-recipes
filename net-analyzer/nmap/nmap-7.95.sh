@@ -9,7 +9,7 @@ importpkg zlib dev-libs/libpcre sys-libs/glibc dev-libs/openssl net-libs/libpcap
 cd "${S}"
 
 # overwrite nbase/getopt.h so build works
-cp -fv /pkg/main/sys-libs.glibc.dev/include/getopt.h nbase/getopt.h
+cp -fv /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include/getopt.h nbase/getopt.h
 
 export PYTHON=python3
 

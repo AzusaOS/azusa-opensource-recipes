@@ -5,7 +5,7 @@ get https://github.com/massalabs/massa/archive/refs/tags/MAIN.${PV}.tar.gz "${P}
 envcheck
 
 # required by librocksdb-sys
-export LIBCLANG_PATH=/pkg/main/sys-devel.llvm-full.libs/lib$LIB_SUFFIX
+export LIBCLANG_PATH=/pkg/main/sys-devel.llvm-full.libs.${OS}.${ARCH}/lib$LIB_SUFFIX
 
 # we keep networking alive for cargo
 cd "${S}"

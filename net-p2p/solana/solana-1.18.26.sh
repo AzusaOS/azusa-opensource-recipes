@@ -10,10 +10,10 @@ importpkg libudev
 cd "${S}"
 
 CARGO_VERSION="$(cat rust-toolchain.toml | grep ^channel | sed -e 's/"$//;s/.*"//')"
-export PATH="/pkg/main/dev-lang.rust.core.$CARGO_VERSION/bin:$PATH"
+export PATH="/pkg/main/dev-lang.rust.core.$CARGO_VERSION.${OS}.${ARCH}/bin:$PATH"
 
 echo "#!/bin/sh" >cargo
-echo "exec /pkg/main/dev-lang.rust.core.$CARGO_VERSION/bin/cargo \"\$@\"" >>cargo
+echo "exec /pkg/main/dev-lang.rust.core.$CARGO_VERSION.${OS}.${ARCH}/bin/cargo \"\$@\"" >>cargo
 
 ./scripts/cargo-install-all.sh "${D}/pkg/main/${PKG}.core.${PVRF}"
  #cargo build --release --workspace

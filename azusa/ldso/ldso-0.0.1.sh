@@ -11,7 +11,7 @@ cd "${D}/pkg/main/${PKG}.data.${MY_PVR}"
 LIBS="lib lib32 lib64"
 
 mkdir etc
-ln -s /pkg/main/sys-libs.glibc.dev/etc/rpc etc/rpc
+ln -s /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/etc/rpc etc/rpc
 
 scanlibs() {
 	for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=$1" | grep -v busybox | grep libs); do
@@ -55,8 +55,8 @@ rm etc/ld.so.conf.tmp
 
 echo
 echo "Generating ld.so.cache..."
-if [ -f /pkg/main/sys-libs.glibc.core/sbin/ldconfig ]; then
-	/pkg/main/sys-libs.glibc.core/sbin/ldconfig -X -C etc/ld.so.cache -f etc/ld.so.conf
+if [ -f /pkg/main/sys-libs.glibc.core.${OS}.${ARCH}/sbin/ldconfig ]; then
+	/pkg/main/sys-libs.glibc.core.${OS}.${ARCH}/sbin/ldconfig -X -C etc/ld.so.cache -f etc/ld.so.conf
 else
 	# can't be helped...?
 	ldconfig -X -C etc/ld.so.cache -f etc/ld.so.conf

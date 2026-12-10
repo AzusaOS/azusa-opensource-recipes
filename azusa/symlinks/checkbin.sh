@@ -2,7 +2,7 @@
 
 # check binaries
 checkbin() {
-	if [ ! -f /pkg/main/dev-util.patchelf.core/bin/patchelf ]; then
+	if [ ! -f /pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf ]; then
 		echo "FIXELF ERROR: patchelf not found, skipping check"
 		return
 	fi
@@ -12,13 +12,13 @@ checkbin() {
 	# file /bin/bash
 	# /pkg/main/dev-util.patchelf.core/bin/patchelf --print-interpreter /bin/bash
 	# /pkg/main/dev-util.patchelf.core/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs/lib64/ld-linux-x86-64.so.2
-	for fn in /pkg/main/azusa.symlinks.core/bin/* /pkg/main/azusa.symlinks.core/sbin/*; do
+	for fn in /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/bin/* /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/sbin/*; do
 		fn="$(realpath "$fn")"
 		local ft
 		ft="$(file -b "$fn")"
 		case $ft in
 			ELF*dynamically*interpreter*)
-				cur="$(/pkg/main/dev-util.patchelf.core/bin/patchelf --print-interpreter "${fn}")"
+				cur="$(/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --print-interpreter "${fn}")"
 				case $cur in
 					/lib64/ld-linux-x86-64.so.2)
 						echo "Needs rebuild: $fn"

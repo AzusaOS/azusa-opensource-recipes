@@ -6,7 +6,7 @@ acheck
 
 importpkg X readline media-libs/sdl2-net media-libs/libtheora media-libs/libogg media-libs/libvorbis media-libs/alsa-lib app-accessibility/speech-dispatcher media-libs/libmpeg2 libjpeg media-libs/flac media-libs/libmad media-libs/faad2 media-libs/a52dec
 
-export CPPFLAGS="${CPPFLAGS} -I/pkg/main/media-libs.sdl2-net.dev/include/SDL2"
+export CPPFLAGS="${CPPFLAGS} -I/pkg/main/media-libs.sdl2-net.dev.${OS}.${ARCH}/include/SDL2"
 #export LDFLAGS="${LDFLAGS} -Wl,-z,noexecstack"
 
 cd "${S}"

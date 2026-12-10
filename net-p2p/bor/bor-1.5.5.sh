@@ -5,7 +5,7 @@ fetchgit https://github.com/maticnetwork/bor.git v${PV}
 envcheck
 # do not use acheck so we keep networking
 
-export PATH="/pkg/main/dev-lang.go.dev/bin:$PATH"
+export PATH="/pkg/main/dev-lang.go.dev.${OS}.${ARCH}/bin:$PATH"
 export GOBIN="${D}/pkg/main/${PKG}.core.${PVRF}/bin"
 mkdir -pv "$GOBIN"
 
