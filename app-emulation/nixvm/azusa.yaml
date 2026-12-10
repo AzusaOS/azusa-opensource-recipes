@@ -1,0 +1,3 @@
+description: Portable VM-style sandbox running a real Linux userland by emulating Linux syscalls
+homepage: https://github.com/KarpelesLab/nixvm
+license: MIT
