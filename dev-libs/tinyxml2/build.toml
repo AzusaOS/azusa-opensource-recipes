@@ -1,0 +1,12 @@
+[versions]
+list = ["11.0.0"]
+stable = "11.0.0"
+
+[[build]]
+version = "*"
+source = ["https://github.com/leethomason/tinyxml2/archive/${PV}.tar.gz -> ${P}.tar.gz"]
+engine = "cmake"
+arguments = [
+    "-DBUILD_SHARED_LIBS=ON",
+    "-Dtinyxml2_BUILD_TESTING=OFF",
+]

@@ -1,0 +1,13 @@
+[versions]
+list = ["0.8.2"]
+stable = "0.8.2"
+
+[[build]]
+version = "*"
+source = ["https://download.drobilla.net/${P}.tar.xz"]
+engine = "meson"
+arguments = [
+    "-Ddocs=disabled",
+    "-Dtests=disabled",
+    "-Dbenchmarks=disabled",
+]

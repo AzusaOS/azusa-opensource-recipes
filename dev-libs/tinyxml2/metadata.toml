@@ -1,0 +1,8 @@
+[files."tinyxml2-11.0.0.tar.gz"]
+size = 642878
+added = "2026-12-10T15:22:51Z"
+
+[files."tinyxml2-11.0.0.tar.gz".hashes]
+sha1 = "5c71628fe6fa99aaed754640232f38b7dad61d2f"
+sha256 = "5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289"
+sha3-256 = "c9ab5396688604332de63fabfd92edb24cec42fcd348eae20ca6b52d016f884a"

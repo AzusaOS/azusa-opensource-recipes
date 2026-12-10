@@ -1,0 +1,9 @@
+[versions]
+list = ["1.3.1", "1.4"]
+stable = "1.4"
+
+[[build]]
+version = "*"
+source = ["https://zlib.net/${P}.tar.gz"]
+engine = "autoconf"
+options = ["light"]

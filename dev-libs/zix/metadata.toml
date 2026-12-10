@@ -1,0 +1,8 @@
+[files."zix-0.8.2.tar.xz"]
+size = 84696
+added = "2026-12-10T15:21:46Z"
+
+[files."zix-0.8.2.tar.xz".hashes]
+sha1 = "b7a6516bf3cddf2de03bf213e1fde95563d6d8bc"
+sha256 = "4c73aab0f8cbbfe56b00c8c6d648316021e699c5ae6cbf254391ef309047e67b"
+sha3-256 = "bf6a230f31e2821991580a6d16f7c7c8c7e79b98594abd9a483d86929dd6d742"
