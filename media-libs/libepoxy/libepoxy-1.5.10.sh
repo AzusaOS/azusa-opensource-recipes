@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://github.com/anholt/libepoxy/releases/download/${PV}/${P}.tar.xz
+get https://github.com/anholt/libepoxy/archive/refs/tags/${PV}.tar.gz ${P}.tar.gz
 acheck
 
 importpkg x11 egl
