@@ -4,7 +4,7 @@ source "../../common/init.sh"
 get https://download.sourceforge.net/${PN}/${P}.tgz
 acheck
 
-importpkg X media-libs/mesa
+importpkg X media-libs/mesa media-libs/libglvnd
 
 cd "${S}"
 
