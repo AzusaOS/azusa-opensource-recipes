@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 # prebuilt static binaries: package every supported arch in a single run
-APKG_ARCHES="x86_64 aarch64"
+APKG_ARCHES="x86_64 aarch64 i686 armv7"
 
 # fetch everything first, acheck disables networking
 for APKG_ARCH in $APKG_ARCHES; do
@@ -17,6 +17,12 @@ for APKG_ARCH in $APKG_ARCHES; do
 			;;
 		aarch64)
 			ARCH=arm64
+			;;
+		i686)
+			ARCH=386
+			;;
+		armv7)
+			ARCH=arm
 			;;
 	esac
 	# release tarball has no top-level directory, so extract it manually
@@ -37,8 +43,11 @@ for APKG_ARCH in $APKG_ARCHES; do
 	PVRF="${APKG_TS}.${OS}.${ARCH}"
 	PVF="${APKG_TS}.${OS}.${ARCH}"
 
+	# apkg itself at the package root (makeroot.sh copies
+	# /pkg/main/azusa.apkg.core.linux.<arch>/apkg), its tools in bin/
 	mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/bin" "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}"
-	install -m 755 apkg apkg-convert apkg-index "${D}/pkg/main/${PKG}.core.${PVRF}/bin/" || die
+	install -m 755 apkg "${D}/pkg/main/${PKG}.core.${PVRF}/" || die
+	install -m 755 apkg-convert apkg-index "${D}/pkg/main/${PKG}.core.${PVRF}/bin/" || die
 	install -m 644 README.md LICENSE "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}/" || die
 
 	finalize
