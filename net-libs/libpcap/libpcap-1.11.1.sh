@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://github.com/the-tcpdump-group/${PN}/archive/${P/_}.tar.gz
+get https://www.tcpdump.org/release/${P}.tar.xz
 acheck
 
 cd "${T}"
