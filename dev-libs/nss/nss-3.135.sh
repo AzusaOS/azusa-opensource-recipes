@@ -17,6 +17,10 @@ cd ../dist
 mkdir Release/bin-test
 mv Release/bin/*_gtest Release/bin-test
 rm Release/lib/*.TOC
+rm -rf Release/lib/pkgconfig
+if [ "lib$LIB_SUFFIX" != lib ]; then
+	mv -T Release/lib "Release/lib$LIB_SUFFIX"
+fi
 mkdir -p "${D}/pkg/main/"
 mv Release "${D}/pkg/main/${PKG}.core.${PVRF}"
 mkdir -p "${D}/pkg/main/${PKG}.dev.${PVRF}"
@@ -30,7 +34,7 @@ mkdir "${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig"
 cat >"${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig/nss.pc" <<EOF
 prefix=/pkg/main/${PKG}.core.${PVRF}
 exec_prefix=\${prefix}
-libdir=\${prefix}/lib$LIB_SUFFIX
+libdir=/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX
 includedir=/pkg/main/${PKG}.dev.${PVRF}/include/nss
 
 Name: NSS
@@ -44,7 +48,7 @@ EOF
 cat >"${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig/nss-softokn.pc" <<EOF
 prefix=/pkg/main/${PKG}.core.${PVRF}
 exec_prefix=\${prefix}
-libdir=\${prefix}/lib$LIB_SUFFIX
+libdir=/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX
 includedir=/pkg/main/${PKG}.dev.${PVRF}/include/nss
 
 Name: NSS
