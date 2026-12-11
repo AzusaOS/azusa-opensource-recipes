@@ -6,12 +6,12 @@ acheck
 
 cd "${S}"
 
-apatch "$FILESDIR/parted-3.6-c23.patch"
 
 cd "${T}"
 
 importpkg sys-apps/util-linux sys-fs/lvm2 sys-libs/readline sys-libs/ncurses
 
+export CFLAGS="-O2 -std=gnu17"
 doconf
 
 # fix calls to major() and minor()
