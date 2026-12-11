@@ -6,6 +6,9 @@ acheck
 
 cd "${T}"
 
+importpkg dev-lang/vala
+export VAPIGEN="/pkg/main/dev-lang.vala.core.${OS}.${ARCH}/bin/vapigen"
+
 doconf --with-vendor-info=AZUSA --enable-introspection --enable-vala
 
 make
