@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://www.ivarch.com/programs/sources/${P}.tar.bz2
+get https://www.ivarch.com/programs/sources/${P}.tar.gz
 acheck
 
 cd "${T}"
