@@ -6,20 +6,20 @@ acheck
 
 cd "${T}"
 
-importpkg dev-libs/boost dev-util/nvidia-cuda-toolkit:11.7 sci-libs/klu
+importpkg dev-libs/boost dev-util/nvidia-cuda-toolkit:11.7 sci-libs/suitesparse
 
 OPTS=(
-	-DCHOLMOD_INCLUDES="/pkg/main/sci-libs.cholmod.dev.${OS}.${ARCH}/include"
-	-DCHOLMOD_LIBRARIES="/pkg/main/sci-libs.cholmod.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
+	-DCHOLMOD_INCLUDES="/pkg/main/sci-libs.suitesparse.dev.${OS}.${ARCH}/include/suitesparse"
+	-DCHOLMOD_LIBRARIES="/pkg/main/sci-libs.suitesparse.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DUMFPACK_INCLUDES="/pkg/main/sci-libs.umfpack.dev.${OS}.${ARCH}/include"
-	-DUMFPACK_LIBRARIES="/pkg/main/sci-libs.umfpack.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
+	-DUMFPACK_INCLUDES="/pkg/main/sci-libs.suitesparse.dev.${OS}.${ARCH}/include/suitesparse"
+	-DUMFPACK_LIBRARIES="/pkg/main/sci-libs.suitesparse.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DKLU_INCLUDES="/pkg/main/sci-libs.klu.dev.${OS}.${ARCH}/include"
-	-DKLU_LIBRARIES="/pkg/main/sci-libs.klu.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
+	-DKLU_INCLUDES="/pkg/main/sci-libs.suitesparse.dev.${OS}.${ARCH}/include/suitesparse"
+	-DKLU_LIBRARIES="/pkg/main/sci-libs.suitesparse.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
-	-DSPQR_INCLUDES="/pkg/main/sci-libs.spqr.dev.${OS}.${ARCH}/include"
-	-DSPQR_LIBRARIES="/pkg/main/sci-libs.spqr.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
+	-DSPQR_INCLUDES="/pkg/main/sci-libs.suitesparse.dev.${OS}.${ARCH}/include/suitesparse"
+	-DSPQR_LIBRARIES="/pkg/main/sci-libs.suitesparse.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
 
 	-DSUPERLU_INCLUDES="/pkg/main/sci-libs.superlu.dev.${OS}.${ARCH}/include"
 	-DSUPERLU_LIBRARIES="/pkg/main/sci-libs.superlu.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
