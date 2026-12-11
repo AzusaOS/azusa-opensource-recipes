@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://curl.haxx.se/download/${P}.tar.xz
+get https://curl.se/download/${P}.tar.xz
 acheck
 
 cd "${T}"
