@@ -7,12 +7,15 @@ acheck
 cd "${S}"
 
 sed -i -e '/LIBS/ s/CFLAGS/LDFLAGS/' Makefile.in
-aautoreconf
+# the git tag has no prebuilt docs (they need docbook)
+sed -i -e 's/^\t$(MAKE) -C doc .*/\ttrue/' Makefile.in
+AUTOHEADER=true aautoreconf
 
 cd "${T}"
 
 importpkg sys-libs/libxcrypt
 
+export CFLAGS="-O2 -std=gnu17"
 doconf --disable-checks --without-sendmail --with-boot-install=no --with-systemdsystemunitdir=no --with-editor=/bin/vim --with-username=cron --with-groupname=cron --with-rootname=root --with-rootgroup=root
 
 make
