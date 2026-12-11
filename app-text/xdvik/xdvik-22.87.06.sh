@@ -8,7 +8,8 @@ cd "${T}"
 
 importpkg x11-base/xorg-proto x11-libs/libX11 x11-libs/libXext x11-libs/libXaw x11-libs/libXpm
 
-export CFLAGS="${CPPFLAGS} -O2"
+export CFLAGS="${CPPFLAGS} -O2 -std=gnu17 -fpermissive"
+export kpse_cv_have_snfuncs=yes
 
 doconf --with-x --with-system-freetype2 --with-system-kpathsea --disable-native-texlive-build --with-xdvi-x-toolkit=xaw --x-includes=/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/include --x-libraries=/pkg/main/azusa.symlinks.core.${OS}.${ARCH}/full/lib$LIB_SUFFIX
 
