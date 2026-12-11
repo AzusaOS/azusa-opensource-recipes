@@ -8,7 +8,7 @@ cd "${T}"
 
 importpkg sys-apps/util-linux sys-fs/lvm2 dev-libs/popt dev-libs/json-c
 
-doconf
+doconf --disable-asciidoc --disable-ssh-token
 
 make
 make install DESTDIR="${D}"
