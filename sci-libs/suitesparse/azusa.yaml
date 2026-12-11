@@ -1,0 +1,3 @@
+description: Suite of sparse matrix algorithms (AMD, CHOLMOD, KLU, UMFPACK, SPQR, ...)
+homepage: https://github.com/DrTimothyAldenDavis/SuiteSparse
+license: BSD-3 LGPL-2.1+ GPL-2+
