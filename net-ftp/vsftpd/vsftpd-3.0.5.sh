@@ -3,11 +3,13 @@ source "../../common/init.sh"
 
 get https://security.appspot.com/downloads/${P}.tar.gz
 
+importpkg dev-libs/openssl sys-libs/libxcrypt sys-libs/libcap
+
 cd "${P}"
 
 echo "#define VSF_BUILD_SSL" >>builddefs.h
 
-make
+make CFLAGS="${CPPFLAGS} -O2 -std=gnu17 -fPIE -fstack-protector-strong" LIBS="${LDFLAGS} -lcrypt -lcap -lssl -lcrypto"
 
 mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/sbin" "${D}/pkg/main/${PKG}.core.${PVRF}/etc" "${D}/pkg/main/${PKG}.doc.${PVRF}/man"/man{5,8}
 install -v -m 755 vsftpd "${D}/pkg/main/${PKG}.core.${PVRF}/sbin"
