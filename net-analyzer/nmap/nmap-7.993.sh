@@ -4,7 +4,7 @@ source "../../common/init.sh"
 get https://nmap.org/dist/${P}.tgz
 acheck
 
-importpkg zlib dev-libs/libpcre sys-libs/glibc dev-libs/openssl net-libs/libpcap net-libs/libssh2 dev-lang/lua dev-libs/liblinear
+importpkg zlib dev-libs/libpcre sys-libs/glibc dev-libs/openssl net-libs/libpcap net-libs/libssh2 dev-libs/liblinear
 
 cd "${S}"
 
@@ -13,7 +13,7 @@ cp -fv /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include/getopt.h nbase/getopt.
 
 export PYTHON=python3
 
-doconf --without-zenmap
+doconf --without-zenmap --with-liblua=included
 
 make
 make install DESTDIR="${D}"
