@@ -6,8 +6,6 @@ acheck
 
 cd "${T}"
 
-doconf
-
-make install DESTDIR="${D}"
+domeson
 
 finalize
