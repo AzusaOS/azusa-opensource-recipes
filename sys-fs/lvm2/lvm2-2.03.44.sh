@@ -1,12 +1,12 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get http://mirrors.kernel.org/sourceware/lvm2/LVM2.${PV}.tgz
+get https://mirrors.kernel.org/sourceware/lvm2/LVM2.${PV}.tgz
 acheck
 
-cd "${T}"
+cd "${S}"
 
-importpkg dev-libs/libaio
+importpkg dev-libs/libaio sys-apps/util-linux dev-util/valgrind
 export CFLAGS="$CPPFLAGS"
 
 doconf
