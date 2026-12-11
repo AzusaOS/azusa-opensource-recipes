@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://xorg.freedesktop.org/archive/individual/lib/${P}.tar.bz2
+get https://xorg.freedesktop.org/archive/individual/lib/${P}.tar.xz
 
 cd "${T}"
 
