@@ -78,7 +78,7 @@ importpkg zlib app-arch/zstd app-arch/brotli media-libs/libpng media-libs/libjpe
 	dev-libs/libinput dev-libs/libevdev sys-fs/eudev dev-util/vulkan-headers net-print/cups \
 	app-crypt/mit-krb5 media-libs/libwebp media-libs/tiff media-libs/assimp \
 	media-video/ffmpeg media-libs/alsa-lib media-sound/pulseaudio media-libs/gstreamer \
-	app-accessibility/at-spi2-core dev-libs/protobuf
+	app-accessibility/at-spi2-core dev-libs/protobuf app-text/hunspell
 
 LIBDIR="lib$LIB_SUFFIX"
 
@@ -165,7 +165,7 @@ for mod in "${QT_MODULES[@]}"; do
 		)
 	else
 		# find qtbase and the modules built so far
-		CMAKE_OPTS+=(-DCMAKE_PREFIX_PATH="$(qt_dev qtbase)")
+		CMAKE_OPTS+=(-DCMAKE_PREFIX_PATH="$(qt_dev qtbase)${QT_PREFIXES:+;${QT_PREFIXES//:/;}}")
 		export QT_ADDITIONAL_PACKAGES_PREFIX_PATH="${QT_PREFIXES}"
 	fi
 
