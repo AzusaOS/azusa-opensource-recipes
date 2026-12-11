@@ -275,7 +275,7 @@ org_fixdev() {
 			fi
 			ln -sv "/pkg/main/${PKG}.dev.${PVRF}/$foo" "${D}/pkg/main/${PKG}.libs.${PVRF}/$LIB"
 		fi
-		if [ -d "${D}/pkg/main/${PKG}.core.${PVRF}/share/$foo" ]; then
+		if [ ! -L "${D}/pkg/main/${PKG}.core.${PVRF}/share" ] && [ -d "${D}/pkg/main/${PKG}.core.${PVRF}/share/$foo" ]; then
 			# should be in dev
 			mkdir -pv "${D}/pkg/main/${PKG}.dev.${PVRF}"
 			if [ ! -d "${D}/pkg/main/${PKG}.core.${PVRF}/share/$foo" ]; then
