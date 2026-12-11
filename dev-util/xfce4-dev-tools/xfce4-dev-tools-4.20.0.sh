@@ -1,0 +1,14 @@
+#!/bin/sh
+source "../../common/init.sh"
+
+get https://archive.xfce.org/src/xfce/${PN}/${PV%.*}/${P}.tar.bz2
+acheck
+
+cd "${T}"
+
+doconf
+
+make
+make install DESTDIR="${D}"
+
+finalize
