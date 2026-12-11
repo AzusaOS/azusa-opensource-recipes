@@ -19,6 +19,7 @@ domake() {
 		BINMANDIR="$1/pkg/main/${PKG}.doc.${PVRF}/man/man1" \
 		FORTMANDIR="$1/pkg/main/${PKG}.doc.${PVRF}/man/man6" \
 		LDFLAGS="$LDFLAGS" \
+		CC="gcc -std=gnu17 -fpermissive" \
 		$2
 }
 
