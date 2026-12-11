@@ -5,7 +5,9 @@ get https://telepathy.freedesktop.org/releases/telepathy-glib/${P}.tar.gz
 
 cd "${T}"
 
-doconf --enable-vala-bindings --disable-static
+export CFLAGS="${CFLAGS} -O2 -fpermissive"
+
+doconf --disable-vala-bindings --disable-static
 
 make
 make install DESTDIR="${D}"
