@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://github.com/apple/cups/releases/download/v${PV}/${P}-source.tar.gz
+get https://github.com/OpenPrinting/cups/releases/download/v${PV}/${P}-source.tar.gz
 acheck
 
 cd "${P}"
@@ -19,6 +19,8 @@ importpkg net-dns/avahi
 AT_M4DIR=config-scripts aclocal
 autoconf
 
+importpkg sys-libs/libxcrypt
+export DSOFLAGS="${LDFLAGS}"
 doconf --disable-systemd --with-rcdir=/tmp/cupsinit # --with-system-groups=lpadmin
 
 make
