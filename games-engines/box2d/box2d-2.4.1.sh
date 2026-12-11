@@ -8,7 +8,4 @@ cd "${T}"
 
 docmake -DBOX2D_BUILD_TESTBED=OFF -DBOX2D_BUILD_DOCS=ON
 
-make
-make install DESTDIR="${D}"
-
 finalize

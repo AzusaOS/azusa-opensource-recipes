@@ -10,7 +10,4 @@ importpkg sys-libs/glibc sys-libs/zlib libxml-2.0
 
 docmake
 
-make
-make install DESTDIR="${D}"
-
 finalize

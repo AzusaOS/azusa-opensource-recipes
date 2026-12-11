@@ -37,7 +37,4 @@ CMAKE_OPTS=(
 
 docmake "${CMAKE_OPTS[@]}"
 
-make
-make install DESTDIR="${D}"
-
 finalize

@@ -12,7 +12,4 @@ cd "${T}"
 
 docmake -DBUILD_CONTRIBS_LIB=ON
 
-make
-make install DESTDIR="${D}"
-
 finalize

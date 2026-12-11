@@ -10,7 +10,4 @@ importpkg sys-auth/libyubikey sys-auth/ykpers media-gfx/qrencode dev-libs/libgpg
 
 docmake -DWITH_GUI_TESTS=OFF -DWITH_TESTS=OFF -DWITH_XC_AUTOTYPE=ON -DWITH_XC_BROWSER=ON -DWITH_XC_FDOSECRETS=ON -DWITH_XC_KEESHARE=OFF -DWITH_XC_NETWORKING=OFF -DWITH_XC_SSHAGENT=ON -DWITH_XC_UPDATECHECK=OFF -DWITH_XC_YUBIKEY=ON
 
-make
-make install DESTDIR="${D}"
-
 finalize

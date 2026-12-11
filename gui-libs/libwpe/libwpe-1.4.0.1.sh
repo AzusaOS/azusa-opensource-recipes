@@ -10,7 +10,4 @@ cd "${T}"
 
 docmake -DBUILD_DOCS=OFF
 
-make
-make install DESTDIR="${D}"
-
 finalize
