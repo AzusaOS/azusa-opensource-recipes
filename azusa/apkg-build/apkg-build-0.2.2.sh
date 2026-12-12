@@ -2,7 +2,7 @@
 source "../../common/init.sh"
 
 # prebuilt static binaries: package every arch the release provides in a single run
-APKG_ARCHES="x86_64 aarch64"
+APKG_ARCHES="aarch64 armv7 i686 x86_64"
 
 for APKG_ARCH in $APKG_ARCHES; do
 	download "https://github.com/AzusaOS/apkg-build/releases/download/v${PV}/${PN}-v${PV}-linux-${APKG_ARCH}.tar.gz"
