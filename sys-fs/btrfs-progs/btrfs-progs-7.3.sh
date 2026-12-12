@@ -7,11 +7,10 @@ acheck
 cd "${S}"
 
 importpkg dev-libs/lzo sys-apps/util-linux zlib libzstd sys-fs/e2fsprogs libudev
-inherit asciidoc
 
 export CFLAGS="${CPPFLAGS} -O2"
 
-doconf
+doconf --disable-documentation --disable-python --disable-convert
 
 make
 make install DESTDIR="${D}"
