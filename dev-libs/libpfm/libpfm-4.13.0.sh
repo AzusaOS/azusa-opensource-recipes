@@ -9,7 +9,7 @@ cd "${S}"
 PREFIX="/pkg/main/${PKG}.core.${PVRF}"
 sed -e "s:SLDFLAGS=:SLDFLAGS=\$(LDFLAGS) :g" \
 	-i lib/Makefile
-sed -e "s:LIBDIR=\$(PREFIX)/lib:LIBDIR=\$(PREFIX)/$(get_libdir):g" \
+sed -e "s:LIBDIR=\$(PREFIX)/lib:LIBDIR=\$(PREFIX)/lib$LIB_SUFFIX:g" \
 	-i config.mk
 
 make
