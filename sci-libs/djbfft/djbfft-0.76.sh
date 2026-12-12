@@ -15,7 +15,7 @@ SOVER="${PV:0:1}.${PV:2:1}.${PV:3:1}" # a.bc -> a.b.c
 SONAME="libdjbfft.so.${SOVER}"
 
 sed -i -e "s:\"lib\":\"lib$LIB_SUFFIX\":" hier.c
-echo "gcc ${CFLAGS} -fPIC" > "conf-cc"
+echo "gcc ${CFLAGS} -std=gnu89 -fPIC" > "conf-cc"
 echo "gcc ${LDFLAGS}" > "conf-ld"
 echo "${D}/pkg/main/${PKG}.core.${PVRF}" > "conf-home"
 mkdir -pv "${D}/pkg/main/${PKG}.core.${PVRF}"
