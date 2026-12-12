@@ -408,8 +408,8 @@ archive() {
 		done
 	fi
 
-	if [ -d "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" ]; then
-		# build .ld.so.cache file
+	if [ -d "${D}/pkg/main/${PKG}.libs.${PVRF}" ]; then
+		# build .ld.so.cache file (lib64, lib32 and/or lib, whichever are real dirs)
 		echo "Building ld.so.cache ..."
 		for sub in lib64 lib32 lib; do
 			# check if dir but not symlink
