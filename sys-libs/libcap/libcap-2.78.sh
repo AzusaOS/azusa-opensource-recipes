@@ -9,8 +9,8 @@ cd ${P}
 sed -i '/install.*STALIBNAME/d' libcap/Makefile
 
 # configure & build
-make
-make install RAISE_SETFCAP=no prefix="${D}/pkg/main/${PKG}.core.${PVRF}"
+make lib=lib$LIB_SUFFIX
+make install lib=lib$LIB_SUFFIX RAISE_SETFCAP=no prefix="${D}/pkg/main/${PKG}.core.${PVRF}"
 
 cd "${D}"
 
