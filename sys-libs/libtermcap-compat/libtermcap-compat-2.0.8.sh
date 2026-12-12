@@ -12,7 +12,7 @@ apatch patch/tc.file/*.patch
 apatch $FILESDIR/${P}-relative-lib-symlink.patch
 acheck
 
-make CFLAGS="-O2 -I."
+make CFLAGS="-O2 -std=gnu89 -I."
 
 mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/lib$LIB_SUFFIX"
 if [ x"$LIB_SUFFIX" != x ]; then
