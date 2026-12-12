@@ -46,7 +46,7 @@ for APKG_ARCH in $APKG_ARCHES; do
 	# /pkg/main/azusa.apkg.core.linux.<arch>/apkg), its tools in bin/
 	mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/bin" "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}"
 	install -m 755 apkg "${D}/pkg/main/${PKG}.core.${PVRF}/" || die
-	install -m 755 apkg-convert apkg-index "${D}/pkg/main/${PKG}.core.${PVRF}/bin/" || die
+	install -m 755 apkg-convert apkg-index apkg-ctl "${D}/pkg/main/${PKG}.core.${PVRF}/bin/" || die
 	install -m 644 README.md LICENSE "${D}/pkg/main/${PKG}.doc.${PVRF}/share/doc/${PN}/" || die
 
 	finalize
