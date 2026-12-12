@@ -63,6 +63,8 @@ ln -snf "/pkg/main/${PKG}.dev.${PVRF}/include" "${D}/pkg/main/${PKG}.core.${PVRF
 # move libs
 mv -v "${D}/pkg/main/${PKG}.core.${PVRF}/targets/x86_64-linux/lib" "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX"
 ln -snf "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "${D}/pkg/main/${PKG}.core.${PVRF}/targets/x86_64-linux/lib"
+# the OpenCL ICD loader comes from dev-libs/opencl-icd-loader
+rm -fv "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX"/libOpenCL.so*
 
 ln -snf "/pkg/main/${PKG}.dev.${PVRF}/include" "${D}/pkg/main/${PKG}.core.${PVRF}/include"
 ln -snf "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "${D}/pkg/main/${PKG}.core.${PVRF}/lib$LIB_SUFFIX"
