@@ -8,7 +8,7 @@ cd "${T}"
 
 importpkg sys-libs/ncurses sys-libs/readline zlib
 
-doconf --enable-thread-safety
+CFLAGS="-O2 -std=gnu17" doconf --enable-thread-safety
 
 make
 make install DESTDIR="${D}"
