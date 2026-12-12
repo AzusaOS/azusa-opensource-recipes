@@ -1,7 +1,7 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${PV/./}/ghostscript-${PV}.tar.xz
+get https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${PV//./}/ghostscript-${PV}.tar.xz
 get https://downloads.sourceforge.net/gs-fonts/ghostscript-fonts-std-8.11.tar.gz
 get https://downloads.sourceforge.net/gs-fonts/gnu-gs-fonts-other-6.0.tar.gz
 acheck
@@ -10,12 +10,12 @@ cd "${S}"
 
 rm -rf cups/libs freetype jbig2dec lcms2mt jpeg libpng openjpeg zlib tiff openjpeg
 
-importpkg zlib libjpeg libpng lcms2 media-libs/jbig2dec
+importpkg zlib libjpeg libpng lcms2 media-libs/jbig2dec media-libs/tiff media-libs/freetype media-libs/openjpeg
 
-# needs libz ...
-ln -snfv /pkg/main/sys-libs.zlib.libs.${OS}.${ARCH}/lib$LIB_SUFFIX/libz.so* /usr/lib$LIB_SUFFIX/
 
-doconf --disable-compile-inits --enable-dynamic --with-system-libtiff
+export LD_LIBRARY_PATH="/pkg/main/media-libs.tiff.libs.${OS}.${ARCH}/lib$LIB_SUFFIX:/pkg/main/media-libs.libjpeg-turbo.libs.${OS}.${ARCH}/lib$LIB_SUFFIX"
+
+doconf --disable-compile-inits --with-system-libtiff --without-tesseract
 
 make
 make so
