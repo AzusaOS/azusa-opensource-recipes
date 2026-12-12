@@ -27,7 +27,7 @@ sh autogen.sh
 libtoolize --force --install
 autoreconf --force --install -I config
 
-doconf --disable-static --sysconfdir=/etc
+CFLAGS="-O2 -std=gnu17" doconf --disable-static --sysconfdir=/etc
 
 make
 make install DESTDIR="${D}"
@@ -35,6 +35,5 @@ make install DESTDIR="${D}"
 # make symlink
 ln -snf libgpm.so.1.20.0 "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/libgpm.so"
 
-ls -laR "${D}"
 
 finalize
