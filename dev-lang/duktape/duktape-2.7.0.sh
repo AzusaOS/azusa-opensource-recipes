@@ -6,13 +6,14 @@ acheck
 
 cd "${S}"
 
-# Set install path
-sed -i "s#INSTALL_PREFIX = /usr/local#INSTALL_PREFIX = ${D}/pkg/main/${PKG}.core.${PVRF}#" Makefile.sharedlibrary
 mv Makefile.sharedlibrary Makefile
 
-make
-make install DESTDIR="${D}"
+DUKOPTS=(INSTALL_PREFIX="/pkg/main/${PKG}.core.${PVRF}" LIBDIR="/lib$LIB_SUFFIX" DESTDIR="${D}")
+make "${DUKOPTS[@]}"
+make install "${DUKOPTS[@]}"
 
+# use our own .pc (pointing at the split dev/libs packages)
+rm -rf "${D}/pkg/main/${PKG}.core.${PVRF}/lib$LIB_SUFFIX/pkgconfig"
 makepkgconfig -lduktape
 
 finalize
