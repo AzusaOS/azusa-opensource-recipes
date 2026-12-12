@@ -18,7 +18,7 @@ cd "${T}"
 export LDFLAGS="$(pkg-config zlib --libs-only-L)"
 
 # configure & build
-doconf --target=aarch64-unknown-linux-gnu --program-prefix=aarch64-unknown-linux-gnu- --enable-gold --enable-ld=default --enable-plugins --enable-shared --enable-64-bit-bfd --with-system-zlib
+doconf --target=aarch64-unknown-linux-gnu --program-prefix=aarch64-unknown-linux-gnu- --enable-gold --enable-ld=default --enable-plugins --disable-shared --disable-gprofng --enable-64-bit-bfd --with-system-zlib
 
 make
 make install DESTDIR="${D}"
