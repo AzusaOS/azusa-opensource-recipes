@@ -84,6 +84,16 @@ nvidia_mvto() {
 nvidia_process() {
 	cd "$S"
 
+	# the glvnd dispatch libs and the OpenCL ICD loader come from
+	# media-libs/libglvnd and dev-libs/opencl-icd-loader; shipping them
+	# here makes the two packages fight over the same sonames
+	local sub
+	for sub in lib lib32; do
+		[ -d "$sub" ] || continue
+		rm -fv "$sub"/libEGL.so.1* "$sub"/libGL.so.1* "$sub"/libGLESv1_CM.so.1* "$sub"/libGLESv2.so.2* \
+			"$sub"/libGLX.so.0* "$sub"/libGLdispatch.so.0* "$sub"/libOpenGL.so.0* "$sub"/libOpenCL.so.1*
+	done
+
 	mkdir -p "${D}/pkg/main/${PKG}.libs.${PVRF}"
 	mv lib "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX"
 	for foo in "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX"/*.so.*; do
