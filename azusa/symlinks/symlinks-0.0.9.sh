@@ -49,7 +49,7 @@ ln -snf "$LIB/pkgconfig" pkgconfig
 ln -snf . usr
 xmlcatalog --noout --create etc/xml/catalog || true
 
-for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep -v busybox | grep -v symlinks); do
+for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep -v busybox | grep -v symlinks | sort -V); do
 	echo -ne "\rScanning: $pn\033[K"
 	p=/pkg/main/${pn}
 	t=`echo "$pn" | cut -d. -f3`
