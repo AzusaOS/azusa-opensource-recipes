@@ -49,7 +49,14 @@ ln -snf "$LIB/pkgconfig" pkgconfig
 ln -snf . usr
 xmlcatalog --noout --create etc/xml/catalog || true
 
-for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep -v busybox | grep -v symlinks | sort -V); do
+PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}")"
+if [ -z "$PKGLIST" ]; then
+	# no apkg daemon (apkg-build --bootstrap): use what is mounted, the
+	# versioned names only (the version-less ones are aliases of them)
+	PKGLIST="$(ls /pkg/main | grep "\.${OS}\.${ARCH}\$" | awk -F. 'NF>5')"
+fi
+
+for pn in $(echo "$PKGLIST" | grep -v busybox | grep -v symlinks | sort -V); do
 	echo -ne "\rScanning: $pn\033[K"
 	p=/pkg/main/${pn}
 	t=`echo "$pn" | cut -d. -f3`
