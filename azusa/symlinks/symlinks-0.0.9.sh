@@ -79,7 +79,8 @@ for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${AR
 		core)
 			for foo in bin sbin $GLOBAL_SHARED; do
 				if [ -d "${p}/${foo}" -a ! -L "${p}/${foo}" ]; then
-					cp -rsfT "${p}/${foo}" "${foo}"
+					# some packages have root-only dirs (polkit's rules.d): skip what can't be read
+					cp -rsfT "${p}/${foo}" "${foo}" || echo -e "\rwarning: incomplete copy of ${p}/${foo}\033[K"
 				fi
 			done
 			for foo in udev; do
