@@ -1,3 +1,4 @@
 .*.swp
 .repology_cache.json
 .version_cache.json
+dev-lang/*/files/modlist-*.txt

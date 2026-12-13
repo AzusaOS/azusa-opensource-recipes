@@ -36,7 +36,16 @@ for PYTHON_VERSION in $PYTHON_VERSIONS; do
 	declare -A modules
 	declare -A modpaths
 
-	for pn in `curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "py$PYTHON_VERSION"`; do
+	# rebuild_lang.sh (python rebuilt with apkg-build, modules not published
+	# yet) provides the list of module packages; otherwise ask the DB
+	MODLIST="${FILESDIR}/modlist-py${PYTHON_VERSION}.${OS}.${ARCH}.txt"
+	if [ -f "$MODLIST" ]; then
+		PKGLIST="$(cat "$MODLIST")"
+	else
+		PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "py$PYTHON_VERSION")"
+	fi
+
+	for pn in $PKGLIST; do
 		p=/pkg/main/${pn}
 		t=`echo "$pn" | cut -d. -f3`
 		n=`echo "$pn" | cut -d. -f2`

@@ -16,7 +16,16 @@ for PERL_VERSION in $PERL_VERSIONS; do
 	cp -rsf "$MODP"/* "$TARGET"
 
 	# locate packages
-	for pn in `curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "perl$PERL_VERSION"`; do
+	# rebuild_lang.sh (perl rebuilt with apkg-build, modules not published
+	# yet) provides the list of module packages; otherwise ask the DB
+	MODLIST="${FILESDIR}/modlist-perl${PERL_VERSION}.${OS}.${ARCH}.txt"
+	if [ -f "$MODLIST" ]; then
+		PKGLIST="$(cat "$MODLIST")"
+	else
+		PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "perl$PERL_VERSION")"
+	fi
+
+	for pn in $PKGLIST; do
 		p=/pkg/main/${pn}
 		t=`echo "$pn" | cut -d. -f3`
 
