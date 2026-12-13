@@ -49,14 +49,26 @@ ln -snf "$LIB/pkgconfig" pkgconfig
 ln -snf . usr
 xmlcatalog --noout --create etc/xml/catalog || true
 
-PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}")"
+# every version of every package (older ones still provide versioned files such
+# as python3.10 or aclocal-1.16), in an order where later entries win: older
+# versions first, then the current one of each, the version apkg resolves
+# version-less names to.
+# build.sh overlays /pkg/main, which apkg-ctl can't query: it binds the real one at /.apkg-host
+apkg_list() {
+	/pkg/main/azusa.apkg.core.${OS}.${ARCH}/bin/apkg-ctl "$@" -platform "${OS}.${ARCH}" packages -a \
+		| awk -F'\t' '{print ($4 == "current" ? 1 : 0) "\t" $1}' | sort -t$'\t' -k1,1 -k2,2V | cut -f2
+}
+PKGLIST="$(apkg_list 2>/dev/null)" || true
+if [ -z "$PKGLIST" ] && [ -d /.apkg-host/main ]; then
+	PKGLIST="$(apkg_list -base /.apkg-host)"
+fi
 if [ -z "$PKGLIST" ]; then
 	# no apkg daemon (apkg-build --bootstrap): use what is mounted, the
 	# versioned names only (the version-less ones are aliases of them)
-	PKGLIST="$(ls /pkg/main | grep "\.${OS}\.${ARCH}\$" | awk -F. 'NF>5')"
+	PKGLIST="$(ls /pkg/main | grep "\.${OS}\.${ARCH}\$" | awk -F. 'NF>5' | sort -V)"
 fi
 
-for pn in $(echo "$PKGLIST" | grep -v busybox | grep -v symlinks | sort -V); do
+for pn in $(echo "$PKGLIST" | grep -v busybox | grep -v symlinks); do
 	echo -ne "\rScanning: $pn\033[K"
 	p=/pkg/main/${pn}
 	t=`echo "$pn" | cut -d. -f3`
