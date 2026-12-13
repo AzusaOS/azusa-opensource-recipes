@@ -484,6 +484,11 @@ fixelf() {
 						# linux arm64
 						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm64/lib/ld-linux-aarch64.so.1 "${fn}"
 						;;
+					/lib/ld-linux-armhf.so.3)
+						echo "FIXELF: patching $fn"
+						# linux arm (32-bit, hard float)
+						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm/lib/ld-linux-armhf.so.3 "${fn}"
+						;;
 				esac
 				;;
 		esac

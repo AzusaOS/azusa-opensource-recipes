@@ -27,6 +27,13 @@ case $ARCH in
 		LIB_SUFFIX=
 		CHOST="aarch64-unknown-linux-gnu"
 		;;
+	armv7*|armv8l)
+		# 32-bit arm (armv8l: an arm64 kernel running 32-bit code under setarch linux32)
+		ARCH=arm
+		LIB_SUFFIX=
+		CHOST="armv7a-unknown-linux-gnueabihf"
+		BITS=32
+		;;
 	ppc64le)
 		ARCH=ppc64le
 		LIB_SUFFIX=
@@ -48,8 +55,12 @@ chost_for_arch() {
 			echo x86_64-pc-linux-gnu
 			return
 			;;
-		aarch64)
+		aarch64|arm64)
 			echo aarch64-unknown-linux-gnu
+			return
+			;;
+		arm|armv7*|armv8l)
+			echo armv7a-unknown-linux-gnueabihf
 			return
 			;;
 		ppc64le)
