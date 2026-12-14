@@ -4,6 +4,6 @@ stable = "1.4"
 
 [[build]]
 version = "*"
-source = ["https://zlib.net/${P}.tar.gz"]
+source = ["https://zlib.net/fossils/${P}.tar.gz"]
 engine = "autoconf"
 options = ["light"]
