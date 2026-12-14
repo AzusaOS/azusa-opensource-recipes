@@ -4,6 +4,35 @@ Scripts and patches used to build apkg files for various pieces of software.
 
 We start from the ground up, with stuff requiring the less dependencies.
 
+## Maintaining bootstrap recipes
+
+The standalone [apkg-build bootstrap](https://github.com/AzusaOS/apkg-build/blob/master/bootstrap/README.md#refreshing-from-apkg-recipes)
+reads versions and sources from the TOML recipes in this repository.
+See [zlib](sys-libs/zlib/build.toml) for a single archive and
+[Bash](app-shells/bash/build.toml) for an archive with numbered patches.
+
+* List supported versions under `[versions]`. Bootstrap selects `stable`
+  when set, otherwise the greatest listed version.
+* In the first matching `[[build]]` rule, list each HTTPS archive and patch
+  in `source`. Use `URL -> filename` for a local rename. The bootstrap
+  generator reads this list without running any shell hooks.
+* Record each local filename, byte count and SHA-256 in `metadata.toml`.
+  To refresh one release, run the following from this checkout with a
+  current build of `apkg-build`. Review the downloaded files and digests
+  against upstream before committing the recipe and metadata together.
+
+```sh
+export APKG_RECIPES="$PWD"
+apkg-build plan -V 1.4 sys-libs/zlib
+apkg-build refresh-hashes -V 1.4 sys-libs/zlib
+git diff -- sys-libs/zlib
+```
+
+Run `apkg-build bootstrap freeze --check` to compare the checkout with
+the snapshot embedded in the binary. Changes take effect in a standalone
+run after refreshing its manifest in the builder project or passing a
+newly generated file with `--manifest`.
+
 ## Running apkg
 
 	curl -s https://raw.githubusercontent.com/TrisTech/make-go/master/get.sh | /bin/sh -s apkg
