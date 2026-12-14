@@ -1,0 +1,8 @@
+[versions]
+list = ["1.12", "1.15"]
+stable = "1.15"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.xz"]
+engine = "autoconf"

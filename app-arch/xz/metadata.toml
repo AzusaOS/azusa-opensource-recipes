@@ -1,0 +1,16 @@
+[files."xz-5.2.5.tar.bz2"]
+size = 1473322
+
+[files."xz-5.2.5.tar.bz2".hashes]
+sha1 = "19f83fb33dc51df87169864decd4b3de75dee1df"
+sha256 = "5117f930900b341493827d63aa910ff5e011e0b994197c3b71c08a20228a42df"
+sha3-256 = "285d745a707092b07d0391810804d33b8656efed5d1ec90bd76a43c4cd85aa94"
+
+[files."xz-5.6.4.tar.bz2"]
+size = 1679393
+added = "2026-12-14T11:22:38Z"
+
+[files."xz-5.6.4.tar.bz2".hashes]
+sha1 = "408bfee3a54a537d4be32869949c68af50e512d5"
+sha256 = "176d510c30d80a23b8050bbc048f2ecaacb823ae48b6821727ed6591f0df9200"
+sha3-256 = "63cd4ffe30266d62f311a539ff2fe82fab936edb6ebbaeaceb29a4f086ffcaf7"
