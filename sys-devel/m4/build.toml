@@ -1,0 +1,9 @@
+[versions]
+list = ["1.4.21"]
+stable = "1.4.21"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/m4/${P}.tar.xz"]
+engine = "autoconf"
+prepare = 'echo "Compiling ${P} ..."'

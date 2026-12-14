@@ -1,0 +1,21 @@
+[versions]
+list = ["3.1.6", "4.2.2"]
+stable = "4.2.2"
+
+[[build]]
+version = "3.1.6"
+source = ["https://ftp.gnu.org/gnu/mpfr/${P}.tar.xz"]
+engine = "autoconf"
+arguments = ["--disable-static", "--enable-thread-safe"]
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.xz"]
+engine = "autoconf"
+env = [
+    "GMP_PREFIX=/pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}",
+]
+configure_pre = '''
+export GMP_PREFIX="$(realpath "$GMP_PREFIX")"
+'''
+arguments = ["--disable-static", "--enable-thread-safe", "--with-gmp=${GMP_PREFIX}"]

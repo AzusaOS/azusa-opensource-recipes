@@ -1,0 +1,17 @@
+[versions]
+list = ["5.4.2"]
+stable = "5.4.2"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.xz"]
+engine = "autoconf"
+env = [
+    "READLINE_PREFIX=/pkg/main/sys-libs.readline.dev.${OS}.${ARCH}",
+    "MPFR_PREFIX=/pkg/main/dev-libs.mpfr.dev.${OS}.${ARCH}",
+]
+configure_pre = '''
+export READLINE_PREFIX="$(realpath "$READLINE_PREFIX")"
+export MPFR_PREFIX="$(realpath "$MPFR_PREFIX")"
+'''
+arguments = ["--with-readline=${READLINE_PREFIX}", "--with-mpfr=${MPFR_PREFIX}"]

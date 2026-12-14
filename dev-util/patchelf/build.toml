@@ -1,0 +1,8 @@
+[versions]
+list = ["0.19.3"]
+stable = "0.19.3"
+
+[[build]]
+version = "*"
+source = ["https://github.com/NixOS/${PN}/releases/download/${PV}/${P}.tar.bz2"]
+engine = "autoconf"

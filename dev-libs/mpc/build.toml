@@ -1,0 +1,25 @@
+[versions]
+list = ["1.3.1"]
+stable = "1.3.1"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/mpc/${P}.tar.gz"]
+engine = "autoconf"
+env = [
+    "MPFR_LIB=/pkg/main/dev-libs.mpfr.libs.${OS}.${ARCH}/lib${LIB_SUFFIX}",
+    "GMP_INCLUDE=/pkg/main/dev-libs.gmp.dev.${OS}.${ARCH}/include",
+    "GMP_LIB=/pkg/main/dev-libs.gmp.libs.${OS}.${ARCH}/lib${LIB_SUFFIX}",
+]
+configure_pre = '''
+export MPFR_LIB="$(realpath "$MPFR_LIB")"
+export GMP_INCLUDE="$(realpath "$GMP_INCLUDE")"
+export GMP_LIB="$(realpath "$GMP_LIB")"
+'''
+arguments = [
+    "--disable-static",
+    "--with-mpfr-include=/pkg/main/dev-libs.mpfr.dev.${OS}.${ARCH}/include",
+    "--with-mpfr-lib=${MPFR_LIB}",
+    "--with-gmp-include=${GMP_INCLUDE}",
+    "--with-gmp-lib=${GMP_LIB}",
+]

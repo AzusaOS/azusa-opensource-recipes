@@ -1,0 +1,9 @@
+[versions]
+list = ["4.4.1"]
+stable = "4.4.1"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.gz"]
+engine = "autoconf"
+arguments = ["--without-guile"]

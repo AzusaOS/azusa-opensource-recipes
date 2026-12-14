@@ -1,0 +1,11 @@
+[versions]
+list = ["2.6.4"]
+stable = "2.6.4"
+
+[[build]]
+version = "*"
+source = ["https://github.com/westes/flex/files/981163/${P}.tar.gz"]
+engine = "autoconf"
+env = ["HELP2MAN=/bin/true"]
+prepare = 'sed -i "/math.h/a #include <malloc.h>" src/flexdef.h'
+install_post = 'ln -snf flex "${D}/pkg/main/${PKG}.core.${PVRF}/bin/lex"'

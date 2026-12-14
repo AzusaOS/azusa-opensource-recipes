@@ -1,0 +1,8 @@
+[versions]
+list = ["4.10"]
+stable = "4.10"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/sed/${P}.tar.xz"]
+engine = "autoconf"

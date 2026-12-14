@@ -1,0 +1,8 @@
+[versions]
+list = ["2.8.1"]
+stable = "2.8.1"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.gz"]
+engine = "autoconf"

@@ -1,0 +1,31 @@
+[versions]
+list = ["1.0.8"]
+stable = "1.0.8"
+
+[[build]]
+version = "*"
+source = ["https://sourceware.org/pub/bzip2/${P}.tar.gz"]
+patches = ["bzip2-1.0.6-progress.patch", "bzip2-1.0.8-saneso.patch"]
+engine = "none"
+script = '''
+echo "Compiling ${P} ..."
+# Make the installed command symlinks relative.
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
+make -f Makefile-libbz2_so
+make clean
+make
+mkdir -p "$D/work"
+make install PREFIX="$D/work"
+
+mkdir -p "$D/pkg/main/${PKG}."{libs,core,dev,doc}".${PVRF}"
+lib="$D/pkg/main/${PKG}.libs.${PVRF}/lib${LIB_SUFFIX}"
+mkdir "$lib"
+cp -a libbz2.so* "$lib/"
+ln -snf "libbz2.so.${PV}" "$lib/libbz2.so"
+ln -snf "libbz2.so.${PV}" "$lib/libbz2.so.1"
+
+cd "$D"
+mv work/bin "pkg/main/${PKG}.core.${PVRF}/"
+mv work/man "pkg/main/${PKG}.doc.${PVRF}/"
+mv work/include "pkg/main/${PKG}.dev.${PVRF}/"
+'''

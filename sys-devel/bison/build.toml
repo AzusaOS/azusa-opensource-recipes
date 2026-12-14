@@ -1,0 +1,8 @@
+[versions]
+list = ["3.8.2"]
+stable = "3.8.2"
+
+[[build]]
+version = "*"
+source = ["https://ftp.gnu.org/gnu/bison/${P}.tar.xz"]
+engine = "autoconf"

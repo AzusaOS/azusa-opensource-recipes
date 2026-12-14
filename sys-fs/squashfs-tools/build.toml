@@ -1,0 +1,17 @@
+[versions]
+list = ["4.7.5"]
+stable = "4.7.5"
+
+[[build]]
+version = "*"
+source = ["https://github.com/plougher/squashfs-tools/archive/${PV}.tar.gz -> ${P}.tar.gz"]
+import = ["zlib", "dev-libs/lzo", "app-arch/lz4", "app-arch/xz", "app-arch/zstd"]
+engine = "none"
+script = '''
+cd squashfs-tools
+make
+make install INSTALL_DIR="${D}/pkg/main/${PKG}.core.${PVRF}/bin"
+
+# Archive this package with the freshly built mksquashfs.
+export PATH="${D}/pkg/main/${PKG}.core.${PVRF}/bin:$PATH"
+'''
