@@ -16,12 +16,16 @@ for PERL_VERSION in $PERL_VERSIONS; do
 	cp -rsf "$MODP"/* "$TARGET"
 
 	# locate packages
-	# rebuild_lang.sh (perl rebuilt with apkg-build, modules not published
-	# yet) provides the list of module packages; otherwise ask the DB
+	# the module packages: ask the apkg daemon (its ioctls, through apkg-ctl:
+	# the current version of each, unsigned packages loaded with apkg-build
+	# --unsigned included); else the list rebuild_lang.sh wrote; else the DB
+	PKGLIST="$(apkg_ctl -platform "${OS}.${ARCH}" packages \
+		| cut -f1 | grep -F ".perl${PERL_VERSION}.${OS}.${ARCH}" | grep -F ".mod.")" || true
 	MODLIST="${FILESDIR}/modlist-perl${PERL_VERSION}.${OS}.${ARCH}.txt"
-	if [ -f "$MODLIST" ]; then
+	if [ -z "$PKGLIST" ] && [ -f "$MODLIST" ]; then
 		PKGLIST="$(cat "$MODLIST")"
-	else
+	fi
+	if [ -z "$PKGLIST" ]; then
 		PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "perl$PERL_VERSION")"
 	fi
 

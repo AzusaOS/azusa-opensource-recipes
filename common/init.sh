@@ -749,6 +749,14 @@ aautoreconf() {
 	autoreconf -fi -I /pkg/main/azusa.symlinks.core.${OS}.${ARCH}/share/aclocal/ "${EXTRAOPT[@]}"
 }
 
+# query the apkg daemon (its ioctls) with apkg-ctl. build.sh overlays /pkg/main,
+# which hides the ioctls: it also binds the real mount at /.apkg-host/main
+apkg_ctl() {
+	local ctl="/pkg/main/azusa.apkg.core.${OS}.${ARCH}/bin/apkg-ctl"
+	"$ctl" "$@" 2>/dev/null && return 0
+	[ -d /.apkg-host/main ] && "$ctl" -base /.apkg-host "$@"
+}
+
 die() {
 	echo "$@"
 	exit 1
