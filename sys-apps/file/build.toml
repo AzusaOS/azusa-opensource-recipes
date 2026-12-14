@@ -9,4 +9,4 @@ import = [
     "app-arch/bzip2",
     "app-arch/xz",
 ]
-source = ["https://astron.com/pub/file/${P}.tar.gz"]
+source = ["https://distfiles.macports.org/file/${P}.tar.gz"]
