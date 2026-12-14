@@ -54,7 +54,7 @@ if [ "$ARCH" == "386" ]; then
 fi
 
 # configure & build
-doconf "${CONFIGURE[@]}" || /bin/bash -i
+doconf "${CONFIGURE[@]}"
 
 make -j"$NPROC"
 make install DESTDIR="${D}"
@@ -88,7 +88,7 @@ localedef() {
 	# this trick allows running it against the new glibc even before new glibc is installed
 	local NEWLIBDIR="${D}/pkg/main/${PKG}.libs.${PVRF}/lib${LIB_SUFFIX}"
 	#LD_LIBRARY_PATH="$NEWLIBDIR" "${NEWLIBDIR}/ld-linux-x86-64.so.2" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@"
-	LD_LIBRARY_PATH="$NEWLIBDIR" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@" || /bin/bash -i
+	LD_LIBRARY_PATH="$NEWLIBDIR" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@"
 }
 
 if [ -d "/pkg/main/${PKG}.core.${PVRF}" ]; then
@@ -148,7 +148,7 @@ ln -snf /pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/ld.so.* "${D}/pkg/main/${PKG
 # move etc/rpc
 mv -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/rpc" "${D}/pkg/main/${PKG}.dev.${PVRF}/etc/"
 rm -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/ld.so.cache" || true
-rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc" || /bin/bash -i
+rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc"
 rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}"
 
 # add a link to /pkg in sysroot, because binutils will always prefix sysroot to paths found in ld.so.conf
