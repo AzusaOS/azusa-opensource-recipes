@@ -468,28 +468,22 @@ fixelf() {
 		case $ft in
 			*ELF*dynamically*interpreter*)
 				cur="$(/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --print-interpreter "${fn}")"
+				local to=""
 				case $cur in
-					/lib64/ld-linux-x86-64.so.2)
-						echo "FIXELF: patching $fn"
-						# linux amd64
-						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.amd64/lib64/ld-linux-x86-64.so.2 "${fn}"
-						;;
-					/lib/ld-linux.so.2)
-						echo "FIXELF: patching $fn"
-						# linux x86
-						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.386/lib/ld-linux.so.2 "${fn}"
-						;;
-					/lib/ld-linux-aarch64.so.1)
-						echo "FIXELF: patching $fn"
-						# linux arm64
-						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm64/lib/ld-linux-aarch64.so.1 "${fn}"
-						;;
-					/lib/ld-linux-armhf.so.3)
-						echo "FIXELF: patching $fn"
-						# linux arm (32-bit, hard float)
-						/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter /pkg/main/sys-libs.glibc.libs.linux.arm/lib/ld-linux-armhf.so.3 "${fn}"
-						;;
+					/lib64/ld-linux-x86-64.so.2) to=/pkg/main/sys-libs.glibc.libs.linux.amd64/lib64/ld-linux-x86-64.so.2 ;;
+					/lib/ld-linux.so.2) to=/pkg/main/sys-libs.glibc.libs.linux.386/lib/ld-linux.so.2 ;;
+					/lib/ld-linux-aarch64.so.1) to=/pkg/main/sys-libs.glibc.libs.linux.arm64/lib/ld-linux-aarch64.so.1 ;;
+					/lib/ld-linux-armhf.so.3) to=/pkg/main/sys-libs.glibc.libs.linux.arm/lib/ld-linux-armhf.so.3 ;;
 				esac
+				if [ -n "$to" ]; then
+					echo "FIXELF: patching $fn"
+					# patchelf rewrites the file, which clears the suid/sgid bits: put
+					# the mode back (sudo, su, chrome-sandbox...)
+					local mode
+					mode="$(stat -c %a "${fn}")"
+					/pkg/main/dev-util.patchelf.core.${OS}.${ARCH}/bin/patchelf --set-interpreter "$to" "${fn}" || echo "FIXELF ERROR: patchelf failed on ${fn}"
+					chmod "$mode" "${fn}"
+				fi
 				;;
 		esac
 	done
