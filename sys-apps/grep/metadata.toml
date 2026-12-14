@@ -1,0 +1,8 @@
+[files."grep-3.12.tar.xz"]
+size = 1918448
+added = "2026-12-14T11:23:08Z"
+
+[files."grep-3.12.tar.xz".hashes]
+sha1 = "4b4df79f5963041d515ef64cfa245e0193a33009"
+sha256 = "2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9"
+sha3-256 = "8a257960e6ce28a39d3fcecde32b3d1d1f2e4009e80447715109435d8242caa7"

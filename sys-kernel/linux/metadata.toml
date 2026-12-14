@@ -1,0 +1,26 @@
+[files."linux-6.12.77.tar.xz"]
+size = 148218636
+added = "2026-12-14T11:23:08Z"
+
+[files."linux-6.12.77.tar.xz".hashes]
+sha1 = "fbec1f9aa79594a9115bcdb84568f985570b99cd"
+sha256 = "358836ebe5caef41e7ae9492e7fbcdf5be6e53ee43c99752aebda81e1b2cff67"
+sha3-256 = "f3a8cf5e9418ac72aeb1b478d66290c87a818d6a45c637638744f91f00598983"
+
+[files."linux-6.18.18.tar.xz"]
+size = 154406516
+added = "2026-12-14T11:23:08Z"
+
+[files."linux-6.18.18.tar.xz".hashes]
+sha1 = "d1b41b3cc8b507390c981e5d3e327a0ed34390da"
+sha256 = "f4855f382c1b735c84072bdef36db5bcd5dc7b0c37e42f5104317149a0a486ef"
+sha3-256 = "3cc4ec19e76d8360737df9af94016b89fa56a53771c2eaa68d83559be42793c6"
+
+[files."linux-6.6.129.tar.xz"]
+size = 140616432
+added = "2026-12-14T11:23:08Z"
+
+[files."linux-6.6.129.tar.xz".hashes]
+sha1 = "0e1bb1c572c4597187242eefd5b19853f4b8faa5"
+sha256 = "caa08f0122224fbbfab177e2a37cc2a94a0046bd2e7e87f03f8913f2b812448a"
+sha3-256 = "11f27e981baa14259cc8ed699eb1d5f6ff4ccab014e754b178a3c67280885226"

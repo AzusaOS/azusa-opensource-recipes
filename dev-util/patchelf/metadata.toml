@@ -1,0 +1,8 @@
+[files."patchelf-0.19.3.tar.bz2"]
+size = 444978
+added = "2026-12-14T11:23:08Z"
+
+[files."patchelf-0.19.3.tar.bz2".hashes]
+sha1 = "947dfd4345e017113de4c7f3f7c57b43286fe21c"
+sha256 = "20dbe23e9dbc4ad769078a867ad002c04297a069ff93c95fb72242dd55d4dd6f"
+sha3-256 = "ef91f3ee887134c8199769860a194a12267c3312693b21635e4457d52c206f57"

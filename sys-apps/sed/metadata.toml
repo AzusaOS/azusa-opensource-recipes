@@ -1,0 +1,8 @@
+[files."sed-4.10.tar.xz"]
+size = 1732800
+added = "2026-12-14T11:23:08Z"
+
+[files."sed-4.10.tar.xz".hashes]
+sha1 = "15f5d702ae4360c3e6a79c48984830aa55396855"
+sha256 = "b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7"
+sha3-256 = "6d5589bd7476f1fbe180fd574e97a3eadf15f81876608d652fa686072d5c1b97"

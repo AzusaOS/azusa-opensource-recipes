@@ -1,0 +1,35 @@
+[files."Python-2.7.18.tar.xz"]
+size = 12854736
+added = "2026-12-14T11:23:08Z"
+
+[files."Python-2.7.18.tar.xz".hashes]
+sha1 = "678d4cf483a1c92efd347ee8e1e79326dc82810b"
+sha256 = "b62c0e7937551d0cc02b8fd5cb0f544f9405bafc9a54d3808ed4594812edef43"
+sha3-256 = "cfbd3c771d680101ad126910657417e8b8895d39ee38e856569afc9b57b22ec8"
+
+[files."Python-3.10.19.tar.xz"]
+size = 19873020
+added = "2026-12-14T11:23:08Z"
+
+[files."Python-3.10.19.tar.xz".hashes]
+sha1 = "a5606a32a67421dc62dd0f5b6d00d35c93bbdae4"
+sha256 = "c8f4a596572201d81dd7df91f70e177e19a70f1d489968b54b5fbbf29a97c076"
+sha3-256 = "99556527d49490aa2598f5aac8860697ea00d9d6e881a869707471c44f495ab1"
+
+[files."Python-3.11.14.tar.xz"]
+size = 20326860
+added = "2026-12-14T11:23:08Z"
+
+[files."Python-3.11.14.tar.xz".hashes]
+sha1 = "dd6254e3a92978cb506e6303d1bb0db4dfff5b7f"
+sha256 = "8d3ed8ec5c88c1c95f5e558612a725450d2452813ddad5e58fdb1a53b1209b78"
+sha3-256 = "d87b396257163b915b75a648d3ca35e7f191774f219c42c9e1a3a2b43c5ec3b1"
+
+[files."Python-3.12.8.tar.xz"]
+size = 20489808
+added = "2026-12-14T11:23:08Z"
+
+[files."Python-3.12.8.tar.xz".hashes]
+sha1 = "8872c7a124c6970833e0bde4f25d6d7d61c6af6e"
+sha256 = "c909157bb25ec114e5869124cc2a9c4a4d4c1e957ca4ff553f1edc692101154e"
+sha3-256 = "2805955d5a25228a25550b3ad47d471c13e5f064a48a511eafa3e7b0f7391444"

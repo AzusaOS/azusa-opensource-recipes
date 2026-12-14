@@ -1,0 +1,8 @@
+[files."gawk-5.4.2.tar.xz"]
+size = 3888524
+added = "2026-12-14T11:23:08Z"
+
+[files."gawk-5.4.2.tar.xz".hashes]
+sha1 = "6d5ee0a9ddf6b6cead2a223a4e5cdb8da8c0ae71"
+sha256 = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
+sha3-256 = "ebf42ddb9b7074b3e4f49876bd18cfc17e970d9653e63dfee7c3829332e47138"

@@ -1,0 +1,8 @@
+[files."bzip2-1.0.8.tar.gz"]
+size = 810029
+added = "2026-12-14T11:23:08Z"
+
+[files."bzip2-1.0.8.tar.gz".hashes]
+sha1 = "bf7badf7e248e0ecf465d33c2f5aeec774209227"
+sha256 = "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+sha3-256 = "34400e535a9018e93fc04f509811df340e8f9b48b06467b9c025400ac0a4898d"

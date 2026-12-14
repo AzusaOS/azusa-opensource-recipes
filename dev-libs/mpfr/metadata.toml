@@ -1,0 +1,17 @@
+[files."mpfr-3.1.6.tar.xz"]
+size = 1133672
+added = "2026-12-14T11:23:08Z"
+
+[files."mpfr-3.1.6.tar.xz".hashes]
+sha1 = "f9178ddc0c470faa2e063b3185c4488ad0f74df8"
+sha256 = "7a62ac1a04408614fccdc506e4844b10cf0ad2c2b1677097f8f35d3a1344a950"
+sha3-256 = "6ddf47a6e65bc92428d56f55afb614f05ad502b2420747e8e4b74c692d9a841d"
+
+[files."mpfr-4.2.2.tar.xz"]
+size = 1505596
+added = "2026-12-14T11:23:08Z"
+
+[files."mpfr-4.2.2.tar.xz".hashes]
+sha1 = "a63a264b273a652e27518443640e69567da498ce"
+sha256 = "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01"
+sha3-256 = "f900bec0f89f35bf5fa792079aaeea5705be2f5b965e014f7bc9663309d09e02"

@@ -1,0 +1,8 @@
+[files."perl-5.40.0.tar.gz"]
+size = 21486520
+added = "2026-12-14T11:23:08Z"
+
+[files."perl-5.40.0.tar.gz".hashes]
+sha1 = "30ad3d773a08af141a8062812d036c20377d3eac"
+sha256 = "c740348f357396327a9795d3e8323bafd0fe8a5c7835fc1cbaba0cc8dfe7161f"
+sha3-256 = "7519eb8d925eee78347dbe6ef96de3f4f25f5009a1c3bd36ecc4e74acbd07a5f"

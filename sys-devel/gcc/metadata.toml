@@ -1,0 +1,44 @@
+[files."gcc-11.5.0.tar.xz"]
+size = 82399864
+added = "2026-12-14T11:23:08Z"
+
+[files."gcc-11.5.0.tar.xz".hashes]
+sha1 = "a65b357c583e4ad8f95111d442ae51002c990f29"
+sha256 = "a6e21868ead545cf87f0c01f84276e4b5281d672098591c1c896241f09363478"
+sha3-256 = "e4adfefa83c75eb94b516bc36e6d4dbc991c2dd149d906d11f71816fc9eeb6f9"
+
+[files."gcc-12.5.0.tar.xz"]
+size = 85897368
+added = "2026-12-14T11:23:08Z"
+
+[files."gcc-12.5.0.tar.xz".hashes]
+sha1 = "a045ea36603aaea19b1b0994e22a87600dd93bd0"
+sha256 = "71cd373d0f04615e66c5b5b14d49c1a4c1a08efa7b30625cd240b11bab4062b3"
+sha3-256 = "1c89d8b0e44dad603c35db09fdbbefdc41c6356b5f4cc011d348ace1b7c8bfcd"
+
+[files."gcc-13.4.0.tar.xz"]
+size = 88530720
+added = "2026-12-14T11:23:08Z"
+
+[files."gcc-13.4.0.tar.xz".hashes]
+sha1 = "419c4f1a4b58134a34c00afa7327c6848a58050a"
+sha256 = "9c4ce6dbb040568fdc545588ac03c5cbc95a8dbf0c7aa490170843afb59ca8f5"
+sha3-256 = "185659ddfd96b496d81b8766b90188b90abafb8512703289a5d97ebf99af3caf"
+
+[files."gcc-14.3.0.tar.xz"]
+size = 95212220
+added = "2026-12-14T11:23:08Z"
+
+[files."gcc-14.3.0.tar.xz".hashes]
+sha1 = "e33b9ffb8baf1528d72a8a26a1ee678928ca9121"
+sha256 = "e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a"
+sha3-256 = "b3744b6fbf810205c604c0d24ffd94f0edeca87b16d5c366e12fa264a0a9d7d1"
+
+[files."gcc-15.2.0.tar.xz"]
+size = 101056276
+added = "2026-12-14T11:23:08Z"
+
+[files."gcc-15.2.0.tar.xz".hashes]
+sha1 = "e9265c98ae18a6d952a636749d98c475ba2ca006"
+sha256 = "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e"
+sha3-256 = "222cf84645a1ef23af10aac34106a9bb574c49f6c51c96c46c292b0d62043ec6"

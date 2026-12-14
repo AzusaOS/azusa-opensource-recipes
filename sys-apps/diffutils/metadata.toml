@@ -1,0 +1,8 @@
+[files."diffutils-3.12.tar.xz"]
+size = 1938800
+added = "2026-12-14T11:23:08Z"
+
+[files."diffutils-3.12.tar.xz".hashes]
+sha1 = "c2f302726d2709c6881c4657430a671abe5eedfa"
+sha256 = "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd"
+sha3-256 = "f5752ae425dd05b2b6d0227aa18eb915aecfc7a8d003e447d768bdbcabe1f3e1"

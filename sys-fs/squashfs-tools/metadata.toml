@@ -1,0 +1,8 @@
+[files."squashfs-tools-4.7.5.tar.gz"]
+size = 412571
+added = "2026-12-14T11:23:08Z"
+
+[files."squashfs-tools-4.7.5.tar.gz".hashes]
+sha1 = "f66756f2738914d7b6437938f86d80d06c14d981"
+sha256 = "547b7b7f4d2e44bf91b6fc554664850c69563701deab9fd9cd7e21f694c88ea6"
+sha3-256 = "6b228c91dd7f938e07feb6545e7b5c902fa1cc4e99449c6026da938bb93644da"

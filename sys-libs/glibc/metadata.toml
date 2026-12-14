@@ -1,0 +1,8 @@
+[files."glibc-2.41.tar.xz"]
+size = 19344868
+added = "2026-12-14T11:23:08Z"
+
+[files."glibc-2.41.tar.xz".hashes]
+sha1 = "51151d596f4ca800e3220825f6ac07e5e9bc5d23"
+sha256 = "a5a26b22f545d6b7d7b3dd828e11e428f24f4fac43c934fb071b6a7d0828e901"
+sha3-256 = "da49f557057bfe3d11ae289cd9e668826d0cf33a0c1b977c88c208e50e24854f"

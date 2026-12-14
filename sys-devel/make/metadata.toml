@@ -1,0 +1,8 @@
+[files."make-4.4.1.tar.gz"]
+size = 2348200
+added = "2026-12-14T11:23:08Z"
+
+[files."make-4.4.1.tar.gz".hashes]
+sha1 = "5ca41d365c35a4ded07d616190baf38814c25f2a"
+sha256 = "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+sha3-256 = "2a454ed568be72675824bfa7b9527b0342e2770d9e478c7600e3fffc0714eb90"

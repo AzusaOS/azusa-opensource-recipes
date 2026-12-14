@@ -1,0 +1,8 @@
+[files."flex-2.6.4.tar.gz"]
+size = 1419096
+added = "2026-12-14T11:23:08Z"
+
+[files."flex-2.6.4.tar.gz".hashes]
+sha1 = "fafece095a0d9890ebd618adb1f242d8908076e1"
+sha256 = "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
+sha3-256 = "cde654d28148d09eca97574c4201307cf1a6a90e887b304bcd2006b5cd46b220"

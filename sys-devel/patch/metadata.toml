@@ -1,0 +1,8 @@
+[files."patch-2.8.1.tar.gz"]
+size = 1470791
+added = "2026-12-14T11:23:08Z"
+
+[files."patch-2.8.1.tar.gz".hashes]
+sha1 = "b692c604627f5f0a7a6ab8e9908cf716e22d262f"
+sha256 = "0f7b43c7ea450c5d3e9eaf8301177628bc0171d580b2bd6a72822409767144ff"
+sha3-256 = "2fffd8a95eb9c20261ea77b0acbde6973d5452d4060a5e4b5764edb7c9ee4eb3"
