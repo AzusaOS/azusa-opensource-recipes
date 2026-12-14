@@ -5,4 +5,4 @@ stable = "9.3"
 [[build]]
 version = "*"
 env = ["FORCE_UNSAFE_CONFIGURE=1"]
-source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/${PN}/${P}.tar.xz"]

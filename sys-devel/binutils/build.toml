@@ -4,7 +4,7 @@ stable = "2.45"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/binutils/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/binutils/${P}.tar.xz"]
 engine = "none"
 script = '''
 cd "${WORKDIR}"

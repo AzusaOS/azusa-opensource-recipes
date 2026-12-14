@@ -4,5 +4,5 @@ stable = "3.12"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/grep/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/grep/${P}.tar.xz"]
 engine = "autoconf"

@@ -4,7 +4,7 @@ stable = "6.3.0"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/gmp/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/gmp/${P}.tar.xz"]
 engine = "autoconf"
 arguments = ["--enable-cxx", "--disable-static"]
 install_post = '''

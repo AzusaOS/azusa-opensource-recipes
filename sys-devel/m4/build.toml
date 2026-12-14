@@ -4,6 +4,6 @@ stable = "1.4.21"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/m4/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/m4/${P}.tar.xz"]
 engine = "autoconf"
 prepare = 'echo "Compiling ${P} ..."'

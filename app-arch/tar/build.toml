@@ -5,5 +5,5 @@ stable = "1.35"
 [[build]]
 version = "*"
 env = ["FORCE_UNSAFE_CONFIGURE=1"]
-source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.bz2"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/${PN}/${P}.tar.bz2"]
 engine = "autoconf"

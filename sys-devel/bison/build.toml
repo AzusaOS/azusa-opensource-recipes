@@ -4,5 +4,5 @@ stable = "3.8.2"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/bison/${P}.tar.xz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/bison/${P}.tar.xz"]
 engine = "autoconf"

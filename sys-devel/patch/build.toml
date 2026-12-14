@@ -4,5 +4,5 @@ stable = "2.8.1"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.gz"]
+source = ["https://ftp.iij.ad.jp/pub/gnu/${PN}/${P}.tar.gz"]
 engine = "autoconf"
