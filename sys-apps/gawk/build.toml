@@ -4,7 +4,7 @@ stable = "5.4.2"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.xz"]
+source = ["https://ftp.jaist.ac.jp/pub/GNU/${PN}/${P}.tar.xz"]
 engine = "autoconf"
 env = [
     "READLINE_PREFIX=/pkg/main/sys-libs.readline.dev.${OS}.${ARCH}",

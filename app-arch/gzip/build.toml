@@ -4,5 +4,5 @@ stable = "1.15"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.xz"]
+source = ["https://ftp.jaist.ac.jp/pub/GNU/${PN}/${P}.tar.xz"]
 engine = "autoconf"

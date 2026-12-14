@@ -4,7 +4,7 @@ stable = "4.11.0"
 
 [[build]]
 version = "*"
-source = ["https://ftp.gnu.org/pub/gnu/${PN}/${P}.tar.xz"]
+source = ["https://ftp.jaist.ac.jp/pub/GNU/${PN}/${P}.tar.xz"]
 engine = "autoconf"
 prepare = '''
 sed -i 's/IO_ftrylockfile/IO_EOF_SEEN/' gl/lib/*.c

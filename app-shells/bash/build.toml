@@ -9,16 +9,16 @@ stable = "5.3.p9"
 version = "5.3.p9"
 import = ["readline"]
 source = [
-    "https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-001",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-002",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-003",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-004",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-005",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-006",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-007",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-008",
-    "https://ftp.gnu.org/gnu/bash/bash-5.3-patches/bash53-009",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3.tar.gz",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-001",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-002",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-003",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-004",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-005",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-006",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-007",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-008",
+    "https://ftp.jaist.ac.jp/pub/GNU/bash/bash-5.3-patches/bash53-009",
 ]
 engine = "autoconf"
 arguments = [
@@ -31,7 +31,7 @@ install_post = ['ln -snf bash "${D}/pkg/main/${PKG}.core.${PVRF}/bin/sh"']
 [[build]]
 version = "*"
 import = ["readline"]
-source = ["https://ftp.gnu.org/gnu/${PN}/${P}.tar.gz"]
+source = ["https://ftp.jaist.ac.jp/pub/GNU/${PN}/${P}.tar.gz"]
 engine = "autoconf"
 arguments = [
     "--without-bash-malloc",
