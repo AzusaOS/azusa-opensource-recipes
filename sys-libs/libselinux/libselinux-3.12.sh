@@ -25,10 +25,11 @@ MAKEOPTS=(
 make "${MAKEOPTS[@]}"
 make install "${MAKEOPTS[@]}"
 
-# fix pkgconfig file
-# ${D}/pkg/main/${PKG}.libs.${PVRF}/lib${LIB_SUFFIX}/pkgconfig
+# LIBDIR points into dev, so the .pc file lands in dev/lib*/pkgconfig: move it
+# to dev/pkgconfig where importpkg and azusa.symlinks look for it
+mv -v "${D}/pkg/main/${PKG}.dev.${PVRF}/lib${LIB_SUFFIX}/pkgconfig" "${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig"
 
 echo "Fixing libselinux.pc"
-sed -i -re 's/^Libs:(.*)/Libs:\1 -lpcre2-8/' "${D}/pkg/main/${PKG}.dev.${PVRF}/lib${LIB_SUFFIX}/pkgconfig/libselinux.pc"
+sed -i -re 's/^Libs:(.*)/Libs:\1 -lpcre2-8/' "${D}/pkg/main/${PKG}.dev.${PVRF}/pkgconfig/libselinux.pc"
 
 finalize
