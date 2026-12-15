@@ -6,7 +6,8 @@ acheck
 
 cd "${T}"
 
-doconf
+# a C# compiler in the build root gets picked up, without the sources it needs
+doconf --disable-csharp
 
 make
 make install DESTDIR="${D}"
