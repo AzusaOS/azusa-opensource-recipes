@@ -1,7 +1,8 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://download.savannah.nongnu.org/releases/attr/${P}.tar.gz
+# the savannah redirector picks dead mirrors: use the master
+get https://download-mirror.savannah.gnu.org/releases/attr/${P}.tar.gz
 acheck
 
 echo "Compiling ${P} ..."
