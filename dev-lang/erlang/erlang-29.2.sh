@@ -10,7 +10,7 @@ acheck
 
 cd "${S}"
 
-importpkg zlib sys-libs/ncurses net-misc/lksctp-tools
+importpkg zlib sys-libs/ncurses net-misc/lksctp-tools dev-db/unixODBC
 setjava
 
 myconf=(
@@ -21,7 +21,7 @@ myconf=(
 
 	--enable-kernel-poll
 	--with-javac
-	--with-odbc
+	--with-odbc=/pkg/main/dev-db.unixODBC.dev.${OS}.${ARCH}
 	--enable-sctp
 	--with-ssl=/pkg/main/dev-libs.openssl.dev.${OS}.${ARCH}
 	--enable-dynamic-ssl-lib
