@@ -17,4 +17,8 @@ for h in "${D}/pkg/main/${PKG}.core.${PVRF}/include/security/"*.h; do
 	ln -s "security/$(basename "$h")" "${D}/pkg/main/${PKG}.core.${PVRF}/include/"
 done
 
+# pam_unix runs unix_chkpwd to check passwords against /etc/shadow (root only):
+# upstream installs it without the setuid bit, distributions add it
+chmod 4755 "${D}/pkg/main/${PKG}.core.${PVRF}/sbin/unix_chkpwd" || die
+
 finalize
