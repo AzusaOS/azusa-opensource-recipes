@@ -18,7 +18,7 @@ cd "${T}"
 export LDFLAGS="$(pkg-config zlib --libs-only-L)"
 
 # configure & build
-doconf --target=x86_64-pc-mingw32 --program-prefix=x86_64-pc-mingw32- --enable-gold --enable-ld=default --enable-plugins --enable-shared --enable-64-bit-bfd --with-system-zlib
+doconf --target=x86_64-pc-mingw32 --program-prefix=x86_64-pc-mingw32- --enable-gold --enable-ld=default --enable-plugins --enable-shared --enable-64-bit-bfd --with-system-zlib --without-debuginfod
 
 make
 make install DESTDIR="${D}"
