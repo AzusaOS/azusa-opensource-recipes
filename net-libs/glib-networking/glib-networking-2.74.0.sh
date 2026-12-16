@@ -1,10 +1,12 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://ftp.gnome.org/pub/gnome/sources/${PN}/${PV%.*}/${P}.tar.xz
+get https://download.gnome.org/sources/${PN}/${PV%.*}/${P}.tar.xz
 acheck
 
 cd "${T}"
+
+importpkg gnome-base/gsettings-desktop-schemas
 
 domeson -Dlibproxy=disabled
 
