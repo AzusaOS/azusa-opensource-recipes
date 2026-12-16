@@ -14,6 +14,8 @@ sed -i "s#^set(CMAKE_DIR.*#set(CMAKE_DIR \"/pkg/main/${PKG}.dev.${PVRF}/cmake/Pt
 
 cd "${T}"
 
+importpkg app-arch/libdeflate
+
 docmake -DPTEX_BUILD_STATIC_LIBS=ON
 
 # fix cmake config file
