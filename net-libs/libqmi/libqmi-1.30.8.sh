@@ -1,14 +1,13 @@
 #!/bin/sh
 source "../../common/init.sh"
 
-get https://www.freedesktop.org/software/libqmi/${P}.tar.xz
+get https://gitlab.freedesktop.org/mobile-broadband/${PN}/-/archive/${PV}/${P}.tar.bz2
 acheck
 
 cd "${T}"
 
-doconf
+importpkg net-libs/libmbim
 
-make
-make install DESTDIR="${D}"
+domeson -Dintrospection=false -Dman=false -Dbash_completion=false -Dqrtr=false -Dmbim_qmux=true
 
 finalize
