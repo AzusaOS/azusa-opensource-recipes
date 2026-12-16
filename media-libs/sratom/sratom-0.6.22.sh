@@ -6,6 +6,8 @@ acheck
 
 cd "${T}"
 
-domeson
+importpkg dev-libs/zix dev-libs/serd dev-libs/sord media-libs/lv2
+
+domeson -Ddocs=disabled -Dtests=disabled
 
 finalize
