@@ -6,6 +6,6 @@ acheck
 
 cd "${T}"
 
-docmake
+docmake -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=ON
 
 finalize
