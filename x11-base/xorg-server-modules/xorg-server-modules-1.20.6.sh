@@ -10,7 +10,7 @@ mkdir -p "${TARGET}"
 cp -rsfT "/pkg/main/x11-base.xorg-server.mod.${PVRF}/lib$LIB_SUFFIX/xorg/modules" "$TARGET"
 
 # locate packages
-for pn in `curl -s http://localhost:100/apkgdb/main?action=list | grep "^x11-"`; do
+for pn in $(apkg_ctl -platform "${OS}.${ARCH}" packages -a x11- | cut -f1); do
 	p=/pkg/main/${pn}
 	b=`echo "$pn" | cut -d. -f1-2`
 	t=`echo "$pn" | cut -d. -f3`

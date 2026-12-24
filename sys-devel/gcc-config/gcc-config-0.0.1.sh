@@ -8,7 +8,7 @@ mkdir -p "${D}/pkg/main/${PKG}.core.${MY_PVR}"
 cd "${D}/pkg/main/${PKG}.core.${MY_PVR}"
 
 mkdir gcc-config
-for pn in $(curl -s http://localhost:100/apkgdb/main?action=list | grep ^sys-devel.gcc.dev); do
+for pn in $(apkg_ctl -platform "${OS}.${ARCH}" packages -a sys-devel.gcc.dev. | cut -f1); do
 	CFG="/pkg/main/${pn}/gcc-config"
 	if [ ! -d "$CFG" ]; then
 		continue

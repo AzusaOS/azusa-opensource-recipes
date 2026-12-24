@@ -5,7 +5,7 @@ inherit python
 acheck
 
 echo "Checking modules for python $PYTHON_LATEST"
-MODS=`curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "py$PYTHON_LATEST" || true`
+MODS="$(apkg_ctl -platform "${OS}.${ARCH}" packages -a | cut -f1 | grep "py$PYTHON_LATEST" || true)"
 
 for foo in $ROOTDIR/dev-python/*; do
 	echo "$foo"
@@ -32,7 +32,7 @@ done
 exit
 
 # check extra mods (python stuff that is not inside dev-python)
-EXTRA_MODS="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep '\.mod\.'  | grep '\.py' | grep -v "\\.py$PYTHON_LATEST" | cut -d. -f1-2 | sort -u | grep -v '^dev-python' | sed -e 's#\.#/#')"
+EXTRA_MODS="$(apkg_ctl -platform "${OS}.${ARCH}" packages -a | cut -f1 | grep '\.mod\.'  | grep '\.py' | grep -v "\\.py$PYTHON_LATEST" | cut -d. -f1-2 | sort -u | grep -v '^dev-python' | sed -e 's#\.#/#')"
 for foo in $EXTRA_MODS; do
 	if [ "$foo" = "dev-lang/python" ]; then
 		# exclude python itself from check

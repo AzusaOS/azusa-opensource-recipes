@@ -6,12 +6,10 @@ acheck
 # let's generate /usr/share/fonts
 mkdir -pv "${D}/pkg/main/${PKG}.data.symlinks.${PVRF}"
 
-curl -s http://localhost:100/apkgdb/main?action=list \
-	| grep '.*\..*\.fonts' \
-	| grep -v ^app-text.texlive-texmf \
-	| sed -Ee "s,(.*\..*\.fonts).*?\.${OS}\.${ARCH}$,\1," \
+apkg_ctl -platform "${OS}.${ARCH}" packages \
+	| awk -F'\t' '$2 ~ /\.fonts$/ && $2 !~ /^app-text\.texlive-texmf\./ { print $2 }' \
 	| while read foo; do
-	ln -snf "/pkg/main/$foo" "${D}/pkg/main/${PKG}.data.symlinks.${PVRF}"
+	ln -snf "/pkg/main/$foo.${OS}.${ARCH}" "${D}/pkg/main/${PKG}.data.symlinks.${PVRF}/$foo"
 done
 
 ln -snfT "${D}/pkg/main/${PKG}.data.symlinks.${PVRF}" /usr/share/fonts # will replace existing symlink

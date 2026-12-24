@@ -46,7 +46,7 @@ for PYTHON_VERSION in $PYTHON_VERSIONS; do
 		PKGLIST="$(cat "$MODLIST")"
 	fi
 	if [ -z "$PKGLIST" ]; then
-		PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "py$PYTHON_VERSION")"
+		PKGLIST="$(apkg_ctl -platform "${OS}.${ARCH}" packages -a | cut -f1 | grep "py$PYTHON_VERSION")"
 	fi
 
 	for pn in $PKGLIST; do

@@ -6,7 +6,7 @@ acheck
 
 for PERL_VERSION in $PERL_VERSIONS; do
 	echo "Checking modules for perl $PERL_VERSION"
-	MODS=`curl -s http://localhost:100/apkgdb/main?action=list | grep "perl$PERL_VERSION" || true`
+	MODS="$(apkg_ctl -platform "${OS}.${ARCH}" packages -a | cut -f1 | grep "perl$PERL_VERSION" || true)"
 
 	for foo in $ROOTDIR/dev-perl/*; do
 		echo "$foo"

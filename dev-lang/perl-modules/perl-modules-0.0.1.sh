@@ -26,7 +26,7 @@ for PERL_VERSION in $PERL_VERSIONS; do
 		PKGLIST="$(cat "$MODLIST")"
 	fi
 	if [ -z "$PKGLIST" ]; then
-		PKGLIST="$(curl -s "http://localhost:100/apkgdb/main?action=list&sub=${OS}.${ARCH}" | grep "perl$PERL_VERSION")"
+		PKGLIST="$(apkg_ctl -platform "${OS}.${ARCH}" packages -a | cut -f1 | grep "perl$PERL_VERSION")"
 	fi
 
 	for pn in $PKGLIST; do
