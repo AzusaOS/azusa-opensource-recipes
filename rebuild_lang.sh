@@ -74,7 +74,6 @@ PKGS="$OUT/packages"
 LOGS="$OUT/logs"
 mkdir -p "$PKGS" "$LOGS"
 touch "$OUT/done.txt"
-MODLIST="$R/$MODPKG/files/modlist-$TAG$VER.linux.$ARCH.txt"
 
 log() { echo "$(date '+%F %T') $*" | tee -a "$OUT/rebuild.log"; }
 isdone() { grep -qx "$1" "$OUT/done.txt"; }
@@ -86,22 +85,10 @@ build() { # build cat/pkg [apkg-build args...]: 0 on success
 	"$B" build --arch "$ARCH" --out-dir "$PKGS" "${U[@]}" "$@" "$cp" </dev/null >"$LOGS/${cp//\//_}.log" 2>&1
 }
 
-# the module packages for this version: the published ones (when this version
-# was published before) overridden by the ones built here, the newest of each
-make_modlist() {
-	{
-		"$CTL" -platform "linux.$ARCH" packages 2>/dev/null | cut -f1 \
-			| grep -E "\.mod\..*\.$TAG${VER//./\\.}\.linux\.$ARCH$" | sed 's/^/0 /'
-		ls "$PKGS" | grep -E "\.mod\..*\.$TAG${VER//./\\.}\.linux\.$ARCH\.squashfs$" | sed 's/\.squashfs$//; s/^/1 /'
-	} | grep -v "^. ${CORE/\//.}\." \
-		| awk '{split($2, f, "."); print f[1] "." f[2] "\t" $1 "\t" $2}' \
-		| sort -t$'\t' -k1,1 -k2,2n -k3,3V | awk -F'\t' '{last[$1]=$3} END {for (k in last) print last[k]}' \
-		| sort >"$MODLIST"
-}
-
 regen_modules() {
-	make_modlist
-	log "regenerating $MODPKG ($(wc -l <"$MODLIST") modules)"
+	# the modules package asks the daemon for the module packages: in the
+	# VM, the ones built here (--unsigned) are current
+	log "regenerating $MODPKG"
 	if build "$MODPKG"; then
 		return 0
 	fi

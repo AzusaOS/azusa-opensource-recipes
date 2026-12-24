@@ -3,14 +3,11 @@
 #
 # Locates the module packages of /pkg/main for top-level imports.
 #
-# The apkg daemon is asked first, with the ioctls of
-# https://github.com/AzusaOS/apkgrs/blob/master/docs/ioctl.md: the package
-# that provides lib/pythonX.Y/site-packages/<name> (a package directory),
-# or <name>.py / <name>.<extension suffix>. Its site-packages directory is
+# The apkg daemon is asked, with the ioctls of
+# https://github.com/AzusaOS/apkgrs/blob/master/docs/ioctl.md, which package
+# provides lib/pythonX.Y/site-packages/<name> (a package directory), or
+# <name>.py / <name>.<extension suffix>. Its site-packages directory is
 # appended to sys.path, and the normal path finder then imports from it.
-# When the daemon can't be reached (an apkg-build VM, an old daemon), or
-# knows of no such module, the list generated when this package was built
-# (_STATIC) is used instead.
 
 import importlib.abc
 import importlib.machinery
@@ -38,7 +35,6 @@ class _Apkg:
 
     def __init__(self):
         self.fd = None
-        self.dead = False
 
     def _mounts(self):
         # on ENOTTY from /pkg/main (an overlay), the daemon is reached
@@ -73,8 +69,6 @@ class _Apkg:
         """Entries (path, package, flags) and the more flag; None when no
         daemon answers."""
         import errno
-        if self.dead:
-            return None
         if self.fd is not None:
             try:
                 return self._send(self.fd, nr, query, flags, after)
@@ -100,31 +94,30 @@ class _Apkg:
                     continue
             self.fd = fd
             return res
-        self.dead = True
         return None
 
 
 class AzusaModuleFinder(importlib.abc.MetaPathFinder):
     def __init__(self):
-        self.modules = _STATIC
         self.apkg = _Apkg()
         self.cache = {}
         self.stdlib = set(sys.builtin_module_names) | set(getattr(sys, 'stdlib_module_names', ()))
 
     def _providers(self, name):
-        """The site-packages directories of the packages that provide `name`,
-        from the apkg daemon; None when it can't be asked."""
-        res = self.apkg.query(_APKG_IOC_PROVIDES, _SP + '/' + name)
+        """The directories of the packages that provide `name`, from the apkg
+        daemon."""
+        root = _SP
+        res = self.apkg.query(_APKG_IOC_PROVIDES, root + '/' + name)
         if res is None:
-            return None
+            return []
         entries = res[0]
         if not entries:
             # a single-file module: name.py, name.cpython-312-x86_64-linux-gnu.so, ...
-            res = self.apkg.query(_APKG_IOC_LIST, _SP + '/' + name + '.')
+            res = self.apkg.query(_APKG_IOC_LIST, root + '/' + name + '.')
             if res is None:
-                return None
+                return []
             suffixes = tuple(importlib.machinery.all_suffixes())
-            entries = [e for e in res[0] if e[0][len(_SP) + 1 + len(name):] in suffixes]
+            entries = [e for e in res[0] if e[0][len(root) + 1 + len(name):] in suffixes]
         skip = _SKIP.get(name, ())
         pkgs = [e for e in entries if e[1] and not e[1].startswith(skip)]
         # the modules built for this very python; else those of another
@@ -136,7 +129,7 @@ class AzusaModuleFinder(importlib.abc.MetaPathFinder):
             pkgs.sort(key=lambda e: not e[2] & _APKG_ENTRY_CURRENT)
         dirs = []
         for e in pkgs:
-            d = '/pkg/main/' + e[1] + '/' + _SP
+            d = '/pkg/main/' + e[1] + '/' + root
             if d not in dirs:
                 dirs.append(d)
         return dirs
@@ -145,8 +138,6 @@ class AzusaModuleFinder(importlib.abc.MetaPathFinder):
         if name in self.cache:
             return self.cache[name]
         dirs = self._providers(name)
-        if not dirs:
-            dirs = self.modules.get(name, [])
         self.cache[name] = dirs
         return dirs
 

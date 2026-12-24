@@ -363,9 +363,20 @@ organize() {
 			if [ -d "$foo" ]; then
 				# this should be in a python module dir, not here. Let's try to find out what version of python this is and move it around.
 				PYTHON=$(basename "$foo") # for example "python3.8"
+				if [ "$PYTHON" = python ]; then
+					# a bare lib/python (usd): modules of the default python 3,
+					# which belong in its site-packages (azusafinder only looks there)
+					VER=$(python3 --version | awk '{ print $2 }')
+					mkdir -pv "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib/python${VER%.*}/site-packages"
+					rsync -a --remove-source-files "$foo" "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib/python${VER%.*}/site-packages/"
+					find "$foo" -depth -type d -empty -delete
+					continue
+				fi
 				VER=$("$PYTHON" --version | awk '{ print $2 }') # 3.8.6 or whatever
-				mkdir -pv "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib"
-				mv -v "$foo" "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib"
+				# merge: a bare lib/python may have made lib/${PYTHON} already
+				mkdir -pv "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib/${PYTHON}"
+				rsync -a --remove-source-files "$foo" "pkg/main/${PKG}.mod.${PVRF}.py${VER}/lib/${PYTHON}/"
+				find "$foo" -depth -type d -empty -delete
 			fi
 		done
 	fi
