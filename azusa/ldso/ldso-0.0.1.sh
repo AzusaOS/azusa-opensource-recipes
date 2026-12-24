@@ -14,12 +14,11 @@ mkdir etc
 ln -s /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/etc/rpc etc/rpc
 
 scanlibs() {
-	for pn in $(curl -s "http://localhost:100/apkgdb/main?action=list&sub=$1" | grep -v busybox | grep libs); do
+	# every version of every libs package of platform $1, from the apkg daemon
+	local list
+	list="$(apkg_ctl -platform "$1" packages -a)" || die "apkg-ctl failed for $1"
+	for pn in $(echo "$list" | awk -F'\t' '$2 ~ /\.libs$/ && $1 !~ /busybox/ { print $1 }'); do
 		p=/pkg/main/${pn}
-		t=`echo "$pn" | cut -d. -f3`
-		if [ $t != "libs" ]; then
-			continue
-		fi
 		echo -ne "\rScanning: $pn\033[K"
 		if [ ! -f "${p}/.ld.so.cache" ]; then
 			# only issue warning if there is no such file in latest version too
