@@ -755,11 +755,9 @@ aautoreconf() {
 }
 
 # query the apkg daemon (its ioctls) with apkg-ctl. build.sh overlays /pkg/main,
-# which hides the ioctls: it also binds the real mount at /.apkg-host/main
+# which hides the ioctls: apkg-ctl then retries on /pkg/.main-ro
 apkg_ctl() {
-	local ctl="/pkg/main/azusa.apkg.core.${OS}.${ARCH}/bin/apkg-ctl"
-	"$ctl" "$@" 2>/dev/null && return 0
-	[ -d /.apkg-host/main ] && "$ctl" -base /.apkg-host "$@"
+	"/pkg/main/azusa.apkg.core.${OS}.${ARCH}/bin/apkg-ctl" "$@"
 }
 
 die() {

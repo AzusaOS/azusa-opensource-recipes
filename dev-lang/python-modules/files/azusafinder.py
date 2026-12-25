@@ -38,11 +38,9 @@ class _Apkg:
 
     def _mounts(self):
         # on ENOTTY from /pkg/main (an overlay), the daemon is reached
-        # through /pkg/.main-ro; build.sh binds the real mount at
-        # /.apkg-host/main
+        # through /pkg/.main-ro
         yield '/pkg/main'
         yield '/pkg/.main-ro'
-        yield '/.apkg-host/main'
         yield os.path.expanduser('~/pkg/main')
 
     def _send(self, fd, nr, query, flags=0, after=''):

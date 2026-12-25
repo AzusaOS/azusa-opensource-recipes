@@ -145,8 +145,8 @@ trap cleanuptmp EXIT
 # as real root, the namespace step is skipped (USERNS_CMD is empty) and bwrap
 # runs with root's own privileges.
 # /pkg/main is overlaid in the sandbox, which hides the apkg daemon's ioctls:
-# the real mount is also bound read-only at /.apkg-host/main, for
-# apkg-ctl -base /.apkg-host (azusa/symlinks)
+# the real mount is also bound read-only at /pkg/.main-ro, where apkg clients
+# retry on ENOTTY
 run_in_sandbox() {
 	"${USERNS_CMD[@]}" "$BWRAP" \
 		--unshare-pid --unshare-ipc --unshare-uts --die-with-parent \
@@ -155,7 +155,7 @@ run_in_sandbox() {
 		--overlay-src /pkg/main \
 		--overlay "$tmp_dir/.pkg-main-rw" "$tmp_dir/.pkg-main-work" /pkg/main \
 		--bind "$tmp_dir/.pkg-main-rw" /.pkg-main-rw \
-		--ro-bind /pkg/main /.apkg-host/main \
+		--ro-bind /pkg/main /pkg/.main-ro \
 		--dev /dev --proc /proc \
 		--tmpfs /tmp --bind "$APKG_STAGE" /tmp/apkg \
 		"$@"
