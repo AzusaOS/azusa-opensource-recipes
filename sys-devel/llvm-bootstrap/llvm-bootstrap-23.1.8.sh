@@ -26,9 +26,9 @@ importpkg libxml-2.0 icu-uc sci-mathematics/z3 zlib dev-libs/libedit
 #export CPPFLAGS="${CPPFLAGS} -isystem /pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include"
 export C_INCLUDE_PATH="$C_INCLUDE_PATH:/pkg/main/sys-libs.glibc.dev.${OS}.${ARCH}/include"
 
-# ensure -lc++ can be found
-# TODO we might want to modify this
-export LIBRARY_PATH="${LIBRARY_PATH}:/pkg/main/sys-devel.llvm-bootstrap.data.${OS}.${ARCH}/lib$LIB_SUFFIX/$CHOST"
+# ensure -lc++ can be found: stage1's own, the installed bootstrap's is older
+# (llvm 21+ libc++ has symbols such as std::__hash_memory)
+export LIBRARY_PATH="${T}/lib$LIB_SUFFIX/$CHOST:${LIBRARY_PATH}"
 
 # importpkg will set CPPFLAGS but that's not read by llvm
 export CFLAGS="${CPPFLAGS}"
