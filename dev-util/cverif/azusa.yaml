@@ -1,0 +1,3 @@
+description: Translation validation for C compilers (proves compiled machine code matches its C or Rust source)
+homepage: https://github.com/KarpelesLab/cverif
+license: MIT
