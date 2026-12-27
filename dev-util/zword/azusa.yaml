@@ -1,0 +1,3 @@
+description: Reverse engineering engine for AI agents (CLI and MCP server to inspect, decompile and cross-reference binaries)
+homepage: https://github.com/sai2fast/zword
+license: Apache-2.0
