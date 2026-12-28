@@ -43,6 +43,9 @@ CMAKE_OPTS=(
 	# compiler-rt as a runtime: its builtins are then built before the other
 	# runtimes are configured, which CLANG_DEFAULT_RTLIB=compiler-rt needs
 	-DLLVM_ENABLE_RUNTIMES="compiler-rt;libcxx;libcxxabi;libunwind;openmp"
+	# the compiler-rt builtins come last on the link line, and __divxc3 needs
+	# fmaxl/logbl: keep libm loaded for them despite --as-needed (libomp: -z defs)
+	-DLIBOMP_LIBFLAGS="-Wl,--push-state,--no-as-needed -lm -Wl,--pop-state"
 	-DLLVM_ENABLE_ASSERTIONS=ON
 	-DLLVM_ENABLE_EH=ON
 	-DLLVM_ENABLE_RTTI=ON
