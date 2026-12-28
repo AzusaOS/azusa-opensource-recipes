@@ -126,7 +126,9 @@ EOF
 
 docmake "${CMAKE_OPTS[@]}"
 
-ln -snf "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "${D}/pkg/main/${PKG}.core.${PVRF}/lib$LIB_SUFFIX"
+# -T: replace the link itself (nixvm: openat O_PATH|O_DIRECTORY|O_NOFOLLOW follows
+# links, so a plain ln -snf would create the new link inside the target)
+ln -snfT "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "${D}/pkg/main/${PKG}.core.${PVRF}/lib$LIB_SUFFIX"
 
 fixelf
 archive
