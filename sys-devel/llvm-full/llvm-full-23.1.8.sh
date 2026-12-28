@@ -38,9 +38,11 @@ rm -fr /pkg/main/${PKG}.data.${PVRF}/config
 # https://llvm.org/docs/CMake.html
 
 CMAKE_OPTS=(
-	-DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;compiler-rt;lld;lldb;mlir;polly;bolt"
+	-DLLVM_ENABLE_PROJECTS="clang;clang-tools-extra;lld;lldb;mlir;polly;bolt"
 	-DLLVM_TARGETS_TO_BUILD=all
-	-DLLVM_ENABLE_RUNTIMES="libcxx;libcxxabi;libunwind;openmp"
+	# compiler-rt as a runtime: its builtins are then built before the other
+	# runtimes are configured, which CLANG_DEFAULT_RTLIB=compiler-rt needs
+	-DLLVM_ENABLE_RUNTIMES="compiler-rt;libcxx;libcxxabi;libunwind;openmp"
 	-DLLVM_ENABLE_ASSERTIONS=ON
 	-DLLVM_ENABLE_EH=ON
 	-DLLVM_ENABLE_RTTI=ON
