@@ -9,6 +9,7 @@
 # Usage: ./rebuild_glibc.sh [--arch ARCH] [-V VERSION]
 #   --arch  amd64 (default), 386 or arm64
 #   -V      the glibc version (default: the newest recipe)
+#   APKG_BUILD in the environment: the apkg-build binary to use
 #
 # The packages go to ~/.cache/apkg-build/rebuild/glibc-<version>.<arch>/{pass1,final},
 # and the final ones to /tmp/apkg, once the locale archive is checked.
@@ -16,14 +17,14 @@
 set -o pipefail
 cd "$(dirname "$0")" || exit 1
 
-B=/pkg/main/azusa.apkg-build.core.linux.amd64/bin/apkg-build
+B="${APKG_BUILD:-/pkg/main/azusa.apkg-build.core.linux.amd64/bin/apkg-build}"
 ARCH=amd64
 VER=""
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--arch) ARCH="$2"; shift ;;
 		-V) VER="$2"; shift ;;
-		-h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+		-h|--help) sed -n '2,15p' "$0"; exit 0 ;;
 		*) echo "unknown option $1" >&2; exit 1 ;;
 	esac
 	shift
