@@ -11,6 +11,9 @@ else
 	CC="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin/clang"
 	CXX="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin/clang++"
 	export PATH="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/bin:$PATH"
+	# the bootstrap clang++ links its own libc++, but the ld.so cache may pick an
+	# older installed one (llvm-full) for the tools run during the build (tblgen)
+	export LD_LIBRARY_PATH="/pkg/main/sys-devel.llvm-bootstrap.data.${PV}.${OS}.${ARCH}/lib$LIB_SUFFIX/${CHOST}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 	echo "llvm: using bootstrap for clang: $CC"
 fi
 export CC CXX
