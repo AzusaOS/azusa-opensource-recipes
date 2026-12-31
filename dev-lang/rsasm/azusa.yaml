@@ -1,0 +1,3 @@
+description: Multi-architecture, multi-syntax assembler in Rust, checked byte for byte against GNU as, llvm-mc, NASM and vasm
+homepage: https://github.com/KarpelesLab/rsasm
+license: MIT
