@@ -1,0 +1,3 @@
+description: Fast parallel linker in pure Rust, argv-compatible with GNU ld, gold, lld and mold (ELF, PE/COFF and Mach-O)
+homepage: https://github.com/KarpelesLab/qld
+license: MIT
