@@ -125,12 +125,15 @@ nvidia_process() {
 	for bindir in bin sbin; do
 		mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/$bindir"
 		for foo in $bindir/*; do
-			case "$foo" in
-				*.sh)
-					:
+			[ -e "$foo" ] || continue
+			case "$(file -b "$foo")" in
+				ELF*)
+					patchelf --add-rpath "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "$foo"
 					;;
 				*)
-					patchelf --add-rpath "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "$foo"
+					# scripts (nvidia-bug-report.sh, and from 620.70 the 0644
+					# nvidia-networking-bug-report.py): run by the wrapper below
+					chmod +x "$foo"
 			esac
 			bfoo="$(basename "$foo")"
 
