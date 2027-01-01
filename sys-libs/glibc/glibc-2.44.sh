@@ -36,6 +36,13 @@ CONFIGURE=(
 # ac_cv_path_PERL=/pkg/main/dev-lang.perl.core/bin/perl
 # libc_cv_complocaledir=...?
 
+if [ "$ARCH" == "arm" ]; then
+	# arm is bootstrapped on Debian (apkg-build --bootstrap), with no Azusa
+	# systemtap: its sys/sdt.h in /usr/include is found by configure, but
+	# glibc builds with -nostdinc and cannot use it
+	CONFIGURE=("${CONFIGURE[@]/--enable-systemtap/--disable-systemtap}")
+fi
+
 if [ "$ARCH" == "amd64" ]; then
 	CONFIGURE+=(--enable-cet)
 fi
@@ -48,7 +55,7 @@ if [ "$ARCH" == "386" ]; then
 fi
 
 # configure & build
-doconf "${CONFIGURE[@]}" || /bin/bash -i
+doconf "${CONFIGURE[@]}" || die
 
 make -j"$NPROC"
 make install DESTDIR="${D}"
@@ -69,23 +76,24 @@ sed -e "/^#/d" -e "/SUPPORTED-LOCALES=/d" -e "s: \\\\::g" -e "s:/: :g" "${S}"/lo
 
 locale_list=`echo "C.UTF-8 UTF-8"; cat "${D}/pkg/main/${PKG}.core.${PVRF}/share/i18n/SUPPORTED"`
 
-mkdir -p "${D}/pkg/main/${PKG}.data.locale.${PVRF}"
-
-# we create this link temporarily this way so we can grab the generated files in the right location
-ln -snfT "${D}/pkg/main/${PKG}.data.locale.${PVRF}" "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/locale"
+# generate in a real lib/locale directory (localedef's compiled-in path, under
+# --prefix), then move it to the data.locale package: going through a symlink
+# to it made localedef --add-to-archive fail under nixvm (apkg-build)
 
 # install "C" locale
 cp -vT "${FILESDIR}/C-locale" "${D}/pkg/main/${PKG}.core.${PVRF}/share/i18n/locales/C"
 
 localedef() {
-	# run newly installed localedef
-	# this trick allows running it against the new glibc even before new glibc is installed
+	# run the new localedef with the new glibc, before it is installed: through
+	# its own ld.so (its interpreter is the not yet installed versioned path),
+	# with its locales and charmaps from ${D} rather than the compiled-in paths
 	local NEWLIBDIR="${D}/pkg/main/${PKG}.libs.${PVRF}/lib${LIB_SUFFIX}"
-	#LD_LIBRARY_PATH="$NEWLIBDIR" "${NEWLIBDIR}/ld-linux-x86-64.so.2" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@"
-	LD_LIBRARY_PATH="$NEWLIBDIR" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@" || /bin/bash -i
+	local NEWLDSO
+	NEWLDSO="$(echo "${NEWLIBDIR}"/ld-linux*.so.*)"
+	I18NPATH="${D}/pkg/main/${PKG}.core.${PVRF}/share/i18n" \
+		"${NEWLDSO}" --library-path "${NEWLIBDIR}" "${D}/pkg/main/${PKG}.core.${PVRF}/bin/localedef" "$@" || die "localedef $*"
 }
 
-if [ -d "/pkg/main/${PKG}.core.${PVRF}" ]; then
 # generate locales
 mkdir -p "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/locale"
 OIFS="$IFS"
@@ -107,11 +115,9 @@ done
 
 # fix link to point to symlinks, this way we can generate locale-archive with other i18n paths
 echo "Fixing locale symlink..."
+mv -T "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/locale" "${D}/pkg/main/${PKG}.data.locale.${PVRF}"
 ln -snfT "/pkg/main/${PKG}.data.locale.${PVRF}" "${D}/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX/locale"
 
-else
-	echo "Cannot build locales without installation done once first"
-fi
 
 # make dev a sysroot for gcc
 ln -snfTv "/pkg/main/${PKG}.libs.${PVRF}/lib$LIB_SUFFIX" "${D}/pkg/main/${PKG}.dev.${PVRF}/lib$LIB_SUFFIX"
@@ -121,7 +127,7 @@ fi
 ln -snfTv . "${D}/pkg/main/${PKG}.dev.${PVRF}/usr"
 
 # linux includes
-for foo in /pkg/main/sys-kernel.linux.dev/include/*; do
+for foo in /pkg/main/sys-kernel.linux.dev.${OS}.${ARCH}/include/*; do
 	BASE=`basename "$foo"`
 	if [ -d "${D}/pkg/main/${PKG}.dev.${PVRF}/include/$BASE" ]; then
 		# already a dir there, need to do a cp operation
@@ -142,7 +148,7 @@ ln -snf /pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/ld.so.* "${D}/pkg/main/${PKG
 # move etc/rpc
 mv -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/rpc" "${D}/pkg/main/${PKG}.dev.${PVRF}/etc/"
 rm -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc/ld.so.cache" || true
-rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc" || /bin/bash -i
+rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}/etc" || die
 rmdir -v "${D}/pkg/main/azusa.ldso.data.${OS}.${ARCH}"
 
 # add a link to /pkg in sysroot, because binutils will always prefix sysroot to paths found in ld.so.conf
