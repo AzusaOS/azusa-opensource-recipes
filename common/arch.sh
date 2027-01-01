@@ -1,5 +1,14 @@
 ARCH=`uname -m`
-BITS=`getconf LONG_BIT`
+BITS=`getconf LONG_BIT 2>/dev/null` || true
+if [ -z "$BITS" ]; then
+	# getconf can fail during a glibc bump: an older glibc's getconf (from
+	# azusa/symlinks) with the new libc. The ELF class of a userland program
+	# (od itself, through /proc/self/exe) tells the same: 1 is 32-bit
+	case "$(od -An -tu1 -j4 -N1 /proc/self/exe | tr -d ' ')" in
+		1) BITS=32 ;;
+		*) BITS=64 ;;
+	esac
+fi
 OS=`uname -s | tr A-Z a-z`
 MULTILIB=no
 
