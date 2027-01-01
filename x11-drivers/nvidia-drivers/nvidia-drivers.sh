@@ -20,6 +20,57 @@ nvidia_process_redist() {
 
 	nvidia_process
 	finalize
+	nvidia_also_arm64 redist
+}
+
+# On amd64, also package the arm64 driver of the same version when NVIDIA has
+# one: its files are only copied and patched, which this machine's tools can
+# do, while an emulated arm64 sandbox takes hours per version.
+nvidia_also_arm64() {
+	[ "$ARCH" = amd64 ] || return 0
+
+	local url
+	case "$1" in
+		redist)
+			url="https://developer.download.nvidia.com/compute/nvidia-driver/redist/nvidia_driver/linux-sbsa/nvidia_driver-linux-sbsa-${PV}-archive.tar.xz"
+			;;
+		xfree86)
+			url="https://download.nvidia.com/XFree86/Linux-aarch64/${PV}/NVIDIA-Linux-aarch64-${PV}.run"
+			;;
+	esac
+	if ! curl -sfIL -o /dev/null "$url"; then
+		echo "nvidia: no aarch64 driver ${PV} upstream, amd64 only"
+		return 0
+	fi
+
+	local BUILD_ARCH="$ARCH"
+	ARCH=arm64
+	LIB_SUFFIX=
+	MULTILIB=no
+	CHOST=aarch64-unknown-linux-gnu
+	PVRF="${PVR}.${OS}.${ARCH}"
+	PVF="${PV}.${OS}.${ARCH}"
+
+	# a directory of its own: get sets S to the first one it finds
+	rm -rf "${D}"
+	mkdir -p "${WORKDIR}/arm64"
+	cd "${WORKDIR}/arm64"
+	S=
+	nvidia_download_$1
+	if [ "$1" = xfree86 ]; then
+		nvidia_organize_xfree86
+	fi
+	nvidia_process
+
+	# the kernel module sources and firmware (.any.any) came with amd64
+	rm -rf "${D}/pkg/main/${PKG}.src.${PVR}.any.any" "${D}/pkg/main/${PKG}.data.${PVR}.any.any"
+
+	# this machine's patchelf (fixelf) and ldconfig (archive). The latter
+	# can't index aarch64 libraries: the package's .ld.so.cache is empty, as in
+	# earlier arm64 packages, and azusa/ldso indexes them on arm64
+	ARCH="$BUILD_ARCH" fixelf
+	organize
+	ARCH="$BUILD_ARCH" archive
 }
 
 nvidia_download_xfree86() {
@@ -69,6 +120,7 @@ nvidia_process_xfree86() {
 
 	nvidia_process
 	finalize
+	nvidia_also_arm64 xfree86
 }
 
 nvidia_mvto() {
