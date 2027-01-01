@@ -1,0 +1,30 @@
+From 7635c22155ae55d2a8c0583fafb31e35b314a667
+Subject: resolv: Context leak and assert after res_nsend with RES_NOAAAA (bug 35149)
+
+Fixes commit f282cdbe7f436c75864e5640a409a10485e9abb2 ("resolv:
+Implement no-aaaa stub resolver option").
+
+Reviewed-by: Adhemerval Zanella  adhemerval.zanella@linaro.org
+(cherry picked from commit 10e53d4be6a8b73cc82653d69b005f6cdb9538ed)
+
+(code only: NEWS, test and Makefile test hunks left out)
+---
+diff --git a/resolv/res_send.c b/resolv/res_send.c
+index cf27fa7a..4e39ac9d 100644
+--- a/resolv/res_send.c
++++ b/resolv/res_send.c
+@@ -440,11 +440,9 @@ context_send_common (struct resolv_context *ctx,
+     }
+ 
+   int result;
+-  if (__res_handle_no_aaaa (ctx, buf, buflen, ans, anssiz, &result))
+-    return result;
+-
+-  result = __res_context_send (ctx, buf, buflen, NULL, 0, ans, anssiz,
+-			       NULL, NULL, NULL, NULL, NULL);
++  if (!__res_handle_no_aaaa (ctx, buf, buflen, ans, anssiz, &result))
++    result = __res_context_send (ctx, buf, buflen, NULL, 0, ans, anssiz,
++				 NULL, NULL, NULL, NULL, NULL);
+   __resolv_context_put (ctx);
+   return result;
+ }

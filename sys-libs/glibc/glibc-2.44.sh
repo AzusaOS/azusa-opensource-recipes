@@ -5,6 +5,12 @@ source "../../common/init.sh"
 get https://ftp.jaist.ac.jp/pub/GNU/libc/${P}.tar.xz
 acheck
 
+# security fixes from release/2.44/master (code only), in branch order
+cd "${S}"
+apatch "$FILESDIR/glibc-2.44-CVE-2026-121757.patch" "$FILESDIR/glibc-2.44-bz35149-resolv-noaaaa-leak.patch" \
+	"$FILESDIR/glibc-2.44-CVE-2026-148716.patch" "$FILESDIR/glibc-2.44-CVE-2026-145112.patch" \
+	"$FILESDIR/glibc-2.44-CVE-2026-146837.patch" "$FILESDIR/glibc-2.44-CVE-2026-136270.patch"
+
 cd "${T}"
 
 # sysconfdir defines where ld.so.cache is found:

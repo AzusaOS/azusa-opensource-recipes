@@ -5,6 +5,15 @@ stable = "2.44"
 [[build]]
 version = "*"
 source = ["https://ftp.jaist.ac.jp/pub/GNU/libc/${P}.tar.xz"]
+# security fixes from release/2.44/master (code only), in branch order
+patches = [
+	"glibc-2.44-CVE-2026-121757.patch",
+	"glibc-2.44-bz35149-resolv-noaaaa-leak.patch",
+	"glibc-2.44-CVE-2026-148716.patch",
+	"glibc-2.44-CVE-2026-145112.patch",
+	"glibc-2.44-CVE-2026-146837.patch",
+	"glibc-2.44-CVE-2026-136270.patch",
+]
 engine = "none"
 options = ["no_fixelf", "no_organize"]
 script = '''
