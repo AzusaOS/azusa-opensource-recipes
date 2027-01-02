@@ -1,0 +1,25 @@
+[versions]
+list = ["4.2.2"]
+stable = "4.2.2"
+
+[[build]]
+version = "*"
+import = [
+	"zlib",
+	"app-arch/bzip2",
+	"app-arch/xz",
+	"app-arch/zstd",
+	"dev-libs/openssl",
+]
+source = ["https://github.com/zlib-ng/minizip-ng/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"]
+engine = "cmake"
+arguments = [
+	"-DBUILD_SHARED_LIBS=ON",
+	# the compat layer installs libminizip and unzip.h/zip.h, which clash with
+	# zlib's contrib minizip; OpenColorIO wants the minizip-ng name
+	"-DMZ_COMPAT=OFF",
+	"-DMZ_ZLIB_FLAVOR=zlib",
+	"-DMZ_FETCH_LIBS=OFF",
+	"-DMZ_BUILD_TESTS=OFF",
+	"-DMZ_BUILD_UNIT_TESTS=OFF",
+]

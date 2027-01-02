@@ -1,0 +1,8 @@
+[files."minizip-ng-4.2.2.tar.gz"]
+size = 611941
+added = "2027-01-02T02:18:21Z"
+
+[files."minizip-ng-4.2.2.tar.gz".hashes]
+sha1 = "d6594859546e030a6ead5c6417fd74948ad97ec0"
+sha256 = "71af7b9799856d8b03619df3949e9c1be9703f8de0795af71399ba283cb27aac"
+sha3-256 = "37cc259fef5cfb11c2f2852e015541ffe319ade3a5771e98f359f76a23cec20f"
