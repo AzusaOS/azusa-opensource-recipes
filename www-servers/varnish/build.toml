@@ -1,0 +1,15 @@
+[versions]
+list = ["8.0.0"]
+stable = "8.0.0"
+
+# 8.0.0 is the last release under this name: the project is Vinyl Cache since
+# 9.0 (https://vinyl-cache.org/)
+[[build]]
+version = "*"
+import = ["jemalloc"]
+source = ["https://vinyl-cache.org/_downloads/${P}.tgz"]
+engine = "autoconf"
+arguments = [
+	"--enable-pcre2-jit",
+	"--with-jemalloc",
+]

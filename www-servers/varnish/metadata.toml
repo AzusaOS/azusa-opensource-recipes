@@ -1,0 +1,33 @@
+[files."varnish-6.6.1.tgz"]
+size = 3518308
+
+[files."varnish-6.6.1.tgz".hashes]
+sha1 = "b5036538ea05cc57afbfabeabdb2f284349c648d"
+sha256 = "ab1a6884332731f983c8dab675c636deb3883a206c8a0127a7c663af2422e628"
+sha3-256 = "e734216776d34decab3734c3aacb0385a71ecdda6032c6d718ecd21a7db708b8"
+
+[files."varnish-7.0.2.tgz"]
+size = 3703686
+
+[files."varnish-7.0.2.tgz".hashes]
+sha1 = "84e5da9f2ed20a60d85c4ce9fe432859cf9acb82"
+sha256 = "524a495a6ad2bf5b7e4092b0907ed1d283dd270af426efa82b70714c630c3f61"
+sha3-256 = "c5f75fef729e4c04af2227e4b15891e91d299e94c8c8ec3bbbece853b075f750"
+
+[files."varnish-7.1.0.tgz"]
+size = 3787588
+added = "2026-12-15T07:54:02Z"
+
+[files."varnish-7.1.0.tgz".hashes]
+sha1 = "f678f15f3b4eab0a5663e3878955a72bf4fe0957"
+sha256 = "f54ab88685667664e5b3c39eb56ac8c624b6c1093436a7f8c555491144c69eba"
+sha3-256 = "544fab14c55f44647abfa1f3e3254ddf5185fa0fab5c057bbcbd5516cf47ca22"
+
+[files."varnish-8.0.0.tgz"]
+size = 4385715
+added = "2027-01-02T02:36:45Z"
+
+[files."varnish-8.0.0.tgz".hashes]
+sha1 = "da311716bfd9fb12ce8164db4ec654eed1bb41a5"
+sha256 = "633b8c4706591ceae241c8432ef84f7c5ef9787f4eea535babf5fc6c6111ad5b"
+sha3-256 = "32ea6de695aca7773e515c9bd6952e3ae8822bb10767cc4f5fc4653978c2196f"
