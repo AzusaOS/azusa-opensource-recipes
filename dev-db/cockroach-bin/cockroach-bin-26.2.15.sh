@@ -8,7 +8,7 @@ mkdir -p "${D}/pkg/main/${PKG}.core.${PVRF}/bin"
 mv -v "${S}" "${D}/pkg/main/${PKG}.data.${PVRF}"
 
 cat >"${D}/pkg/main/${PKG}.core.${PVRF}/bin/cockroach" <<EOF
-#!/pkg/main/app-shells.bash.core/bin/bash
+#!/pkg/main/app-shells.bash.core.${OS}.${ARCH}/bin/bash
 exec "/pkg/main/${PKG}.data.${PVRF}/cockroach" "\$@"
 EOF
 chmod -v +x "${D}/pkg/main/${PKG}.core.${PVRF}/bin/cockroach"
